@@ -7,13 +7,13 @@
         "state": "ok",
         "repo_id": 678716433,
         "owner_id": 361377415,
-        "full_name": "Vialibrex/FlClash",
+        "full_name": "concord-net/FlClash",
         "last_activity_at": "2026-11-26T07:58:26Z",
         "scope": "sha256:57603ccb6b4313954bad34fbefa67748e7704ddee845f950f4f3b673187f7006",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-27T23:57:36Z",
-        "last_success_at": "2026-11-28T22:25:42Z",
+        "observed_at": "2026-11-29T13:05:48Z",
+        "last_success_at": "2026-11-29T13:05:48Z",
         "confirmed_archived": false
       },
       "release": {
@@ -33,17 +33,17 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/Vialibrex/FlClash/deba70d80d2af509171f9c6465de9d14719f0399/core/config.go",
+            "url": "https://raw.githubusercontent.com/concord-net/FlClash/deba70d80d2af509171f9c6465de9d14719f0399/core/config.go",
             "sha256": "3ecb23c30490470325fa3436e6789b309e0387f5212a2820b9430d7521b0770d"
           }
         ],
         "repo_id": 678716433,
-        "repo_full_name": "Vialibrex/FlClash",
+        "repo_full_name": "concord-net/FlClash",
         "scope": "sha256:6bf785a1ced89cbed246238daea2abb4b1463881d3eb071529bcb06d8e3fd75d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-11-28T22:25:42Z",
-        "observed_at": "2026-11-27T23:57:36Z"
+        "last_success_at": "2026-11-29T13:05:48Z",
+        "observed_at": "2026-11-29T13:05:48Z"
       }
     },
     "clash-verge-rev": {
@@ -52,12 +52,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-11-28T22:24:17Z",
+        "last_activity_at": "2026-11-29T08:43:06Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-28T22:25:42Z",
-        "last_success_at": "2026-11-28T22:25:42Z",
+        "observed_at": "2026-11-29T13:05:48Z",
+        "last_success_at": "2026-11-29T13:05:48Z",
         "confirmed_archived": false
       },
       "release": {
@@ -78,11 +78,11 @@
         "scope": "sha256:d03d777f723bc2cb2761e2eebe03667aac5a2b4795eab5c8d8ccbcd111d26eed",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-28T22:25:42Z",
-        "last_success_at": "2026-11-28T22:25:42Z",
+        "observed_at": "2026-11-29T13:05:48Z",
+        "last_success_at": "2026-11-29T13:05:48Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/9724aa6d4d6c0cf992113eb7f320cab39109464e/docs/README_en.md",
+            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/8d242b57329d992de2fd7ac98e6b1b60051086e5/docs/README_en.md",
             "sha256": "7beb89da0519b75bd4f2de081440991a65526df57b93878ba36f9f46d9a2f377"
           }
         ],
@@ -250,12 +250,12 @@
         "repo_id": 500719319,
         "owner_id": 84378451,
         "full_name": "MetaCubeX/ClashMetaForAndroid",
-        "last_activity_at": "2026-11-27T15:22:53Z",
+        "last_activity_at": "2026-11-29T01:00:09Z",
         "scope": "sha256:4543876f0b18d44b652905be8ccb5c577ac38a64a5c1dd93a0dbab67be2a9c6a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-27T23:57:36Z",
-        "last_success_at": "2026-11-28T22:25:42Z",
+        "observed_at": "2026-11-29T13:05:48Z",
+        "last_success_at": "2026-11-29T13:05:48Z",
         "confirmed_archived": false
       },
       "release": {
@@ -294,12 +294,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-11-28T22:16:21Z",
+        "last_activity_at": "2026-11-29T07:59:25Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-28T22:25:42Z",
-        "last_success_at": "2026-11-28T22:25:42Z",
+        "observed_at": "2026-11-29T13:05:48Z",
+        "last_success_at": "2026-11-29T13:05:48Z",
         "confirmed_archived": false
       },
       "release": {
@@ -319,7 +319,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/e903c0debfe5635095f7a3efd72592b6d26417a4/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/f5206db26c49e54d8e9185ea66d8bde210fec199/backend/tauri/tauri.conf.json",
             "sha256": "05d6083889c87d9eca8910b4a4c73dbc1dbfb3e584dc41ac722063b72d5d76a1"
           }
         ],
@@ -328,8 +328,8 @@
         "scope": "sha256:afbabdfba2697f8ae4cc2ca58155bb0544e39cc781a992d8f0b32b592ca519bb",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-11-28T22:25:42Z",
-        "observed_at": "2026-11-28T22:25:42Z"
+        "last_success_at": "2026-11-29T13:05:48Z",
+        "observed_at": "2026-11-29T13:05:48Z"
       }
     },
     "clash-party": {
@@ -915,13 +915,13 @@
         "repo_id": 509091576,
         "owner_id": 83217677,
         "full_name": "SagerNet/sing-box",
-        "last_activity_at": "2026-11-28T01:01:38Z",
+        "last_activity_at": "2026-11-29T04:55:25Z",
         "rediscovered_repo": false,
         "scope": "sha256:d43580a20948f70665c6a6dc980ed9fee8e5a57efedc0aeb9c3150331bd399d3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-11-28T22:25:42Z",
-        "observed_at": "2026-11-28T12:48:49Z",
+        "last_success_at": "2026-11-29T13:05:48Z",
+        "observed_at": "2026-11-29T13:05:48Z",
         "confirmed_archived": false
       },
       "release": {
@@ -942,11 +942,11 @@
         "scope": "sha256:923cb51e8e03c6292e4a5d8ac0f2eda72cf0e3ac999ff4fe39cf64e16d698978",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-11-28T22:25:42Z",
-        "observed_at": "2026-11-27T23:57:36Z",
+        "last_success_at": "2026-11-29T13:05:48Z",
+        "observed_at": "2026-11-29T13:05:48Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/SagerNet/sing-box/64417bc8e802367a2fb25edaddf6dee06bbed29c/README.md",
+            "url": "https://raw.githubusercontent.com/SagerNet/sing-box/725409714cdf5fbe60a987b0691e1a801a99973c/README.md",
             "sha256": "6f1cd1e2a47fdb431c0ea18c45b355056530b635112de106f58ed2db477b93ed"
           }
         ],

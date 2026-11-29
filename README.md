@@ -26,7 +26,7 @@
 | Clash | 🟢 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | [官方仓库](https://github.com/ProjectClash/Clash) | [App Store](https://apps.apple.com/app/id6794257189) |
 | ClashMi | 🟢 | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/clashmi) | [下载页](https://github.com/KaringX/clashmi/releases) |
 | Bettbox | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/appshubcc/Bettbox) | [下载页](https://github.com/appshubcc/Bettbox/releases) |
-| FlClash | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/Vialibrex/FlClash) | [下载页](https://github.com/Vialibrex/FlClash/releases) |
+| FlClash | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | [下载页](https://github.com/concord-net/FlClash/releases) |
 | Clash Verge Rev | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/clash-verge-rev/clash-verge-rev) | [下载页](https://github.com/clash-verge-rev/clash-verge-rev/releases) |
 | MetaCubeXD | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/MetaCubeX/metacubexd) | [下载页](https://github.com/MetaCubeX/metacubexd/releases) |
 | Sparkle | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/xishang0128/sparkle) | [下载页](https://github.com/xishang0128/sparkle/releases) |
@@ -144,8 +144,8 @@
 - 状态：🟢 近半年有更新
 - 平台：macOS / Windows / Android / Linux
 - 内核：Mihomo
-- 官方来源：[https://github.com/Vialibrex/FlClash](https://github.com/Vialibrex/FlClash)
-- 下载：[https://github.com/Vialibrex/FlClash/releases](https://github.com/Vialibrex/FlClash/releases)
+- 官方来源：[https://github.com/concord-net/FlClash](https://github.com/concord-net/FlClash)
+- 下载：[https://github.com/concord-net/FlClash/releases](https://github.com/concord-net/FlClash/releases)
 - 版本：v0.9.5（2026-11-26）
 
 ### MetaCubeXD
