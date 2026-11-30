@@ -52,12 +52,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-11-29T17:51:11Z",
+        "last_activity_at": "2026-11-30T14:23:19Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-29T22:35:37Z",
-        "last_success_at": "2026-11-29T22:35:37Z",
+        "observed_at": "2026-11-30T15:03:43Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
         "confirmed_archived": false
       },
       "release": {
@@ -78,11 +78,11 @@
         "scope": "sha256:d03d777f723bc2cb2761e2eebe03667aac5a2b4795eab5c8d8ccbcd111d26eed",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-29T22:35:37Z",
-        "last_success_at": "2026-11-29T22:35:37Z",
+        "observed_at": "2026-11-30T15:03:43Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/e04fae62d961e2fda8dd71b1e792499828e8e0cd/docs/README_en.md",
+            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/074aaee18c50a4768fd1e4ea66df80ebdc76f6ad/docs/README_en.md",
             "sha256": "7beb89da0519b75bd4f2de081440991a65526df57b93878ba36f9f46d9a2f377"
           }
         ],
@@ -96,13 +96,13 @@
         "repo_id": 966153123,
         "owner_id": 131734194,
         "full_name": "KaringX/clashmi",
-        "last_activity_at": "2026-11-27T05:16:35Z",
+        "last_activity_at": "2026-11-30T01:41:54Z",
         "rediscovered_repo": false,
         "scope": "sha256:c6d635e584c29b3325ecd25a64a7a4f1ba14892cdb04034886c005cdd21c7c1d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-11-29T22:35:37Z",
-        "observed_at": "2026-11-27T13:38:14Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
+        "observed_at": "2026-11-30T15:03:43Z",
         "confirmed_archived": false
       },
       "release": {
@@ -123,11 +123,11 @@
         "scope": "sha256:539d0dae6ea8918247c0359585c6bfc893a0926135aea89a3b15210b4d6a11bb",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-11-29T22:35:37Z",
-        "observed_at": "2026-11-27T13:38:14Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
+        "observed_at": "2026-11-30T15:03:43Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/KaringX/clashmi/b4cec63703c3ff736af235fcde0d44fa74b2e160/README.md",
+            "url": "https://raw.githubusercontent.com/KaringX/clashmi/15b11308dc8da55250ab4a80743fbc51a09907d6/README.md",
             "sha256": "09aebeb1841c85319ac5ab1e0d0869bd355cd9775cd664b73d396462e50743c4"
           }
         ],
@@ -250,12 +250,12 @@
         "repo_id": 500719319,
         "owner_id": 84378451,
         "full_name": "MetaCubeX/ClashMetaForAndroid",
-        "last_activity_at": "2026-11-29T01:00:09Z",
+        "last_activity_at": "2026-11-30T10:51:03Z",
         "scope": "sha256:4543876f0b18d44b652905be8ccb5c577ac38a64a5c1dd93a0dbab67be2a9c6a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-29T13:05:48Z",
-        "last_success_at": "2026-11-29T22:35:37Z",
+        "observed_at": "2026-11-30T15:03:43Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
         "confirmed_archived": false
       },
       "release": {
@@ -294,12 +294,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-11-29T22:16:21Z",
+        "last_activity_at": "2026-11-30T13:13:38Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-29T22:35:37Z",
-        "last_success_at": "2026-11-29T22:35:37Z",
+        "observed_at": "2026-11-30T15:03:43Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
         "confirmed_archived": false
       },
       "release": {
@@ -319,7 +319,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/5b6b8fd3e3bb8d878516b510d967b38883a66f26/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/91987f1da21f39616c3bbe88f066574a77938558/backend/tauri/tauri.conf.json",
             "sha256": "05d6083889c87d9eca8910b4a4c73dbc1dbfb3e584dc41ac722063b72d5d76a1"
           }
         ],
@@ -328,8 +328,8 @@
         "scope": "sha256:afbabdfba2697f8ae4cc2ca58155bb0544e39cc781a992d8f0b32b592ca519bb",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-11-29T22:35:37Z",
-        "observed_at": "2026-11-29T22:35:37Z"
+        "last_success_at": "2026-11-30T15:03:43Z",
+        "observed_at": "2026-11-30T15:03:43Z"
       }
     },
     "clash-party": {
@@ -338,12 +338,12 @@
         "repo_id": 836976013,
         "owner_id": 181477152,
         "full_name": "mihomo-party-org/clash-party",
-        "last_activity_at": "2026-11-29T15:04:30Z",
+        "last_activity_at": "2026-11-30T03:00:44Z",
         "scope": "sha256:9812e1fa09efc3deaf6302785129fb60e57f2631f52559d22ced794ab780b986",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-29T22:35:37Z",
-        "last_success_at": "2026-11-29T22:35:37Z",
+        "observed_at": "2026-11-30T15:03:43Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
         "confirmed_archived": false
       },
       "release": {
@@ -364,11 +364,11 @@
         "scope": "sha256:66275462b3789475b7cc6edce3d0244488598c8c1fb1517cd4dd570a53ec7a0e",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-29T22:35:37Z",
-        "last_success_at": "2026-11-29T22:35:37Z",
+        "observed_at": "2026-11-30T15:03:43Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/mihomo-party-org/clash-party/50c06804fc520482a57a41e2fe120254756e4774/README.md",
+            "url": "https://raw.githubusercontent.com/mihomo-party-org/clash-party/bcaa5956a42e01bda61743309fb1091da91f355f/README.md",
             "sha256": "b0765998e798cdb43048b1a09ff0d7bd6b4ee6e262fdcedc3267f3a051669974"
           }
         ],
@@ -470,12 +470,12 @@
         "repo_id": 1088809592,
         "owner_id": 197630331,
         "full_name": "appshubcc/Bettbox",
-        "last_activity_at": "2026-11-26T13:07:36Z",
+        "last_activity_at": "2026-11-30T10:57:11Z",
         "scope": "sha256:97360f56419b3ed41fe10f6a1c57e3e56fb4e1b7118fd46a81269abef008dd64",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-26T13:40:34Z",
-        "last_success_at": "2026-11-29T22:35:37Z",
+        "observed_at": "2026-11-30T15:03:43Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
         "confirmed_archived": false
       },
       "release": {
@@ -607,13 +607,13 @@
         "repo_id": 714929749,
         "owner_id": 131734194,
         "full_name": "KaringX/karing",
-        "last_activity_at": "2026-11-27T10:29:28Z",
+        "last_activity_at": "2026-11-30T07:47:00Z",
         "rediscovered_repo": false,
         "scope": "sha256:c39ea26d192b995e29a69563fc67c8c3e7678eb2e92e6d1995c2cca14bb0edab",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-11-29T22:35:37Z",
-        "observed_at": "2026-11-27T13:38:14Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
+        "observed_at": "2026-11-30T15:03:43Z",
         "confirmed_archived": false
       },
       "release": {
@@ -652,12 +652,12 @@
         "repo_id": 199570071,
         "owner_id": 31833384,
         "full_name": "2dust/v2rayN",
-        "last_activity_at": "2026-11-28T06:15:03Z",
+        "last_activity_at": "2026-11-30T08:29:52Z",
         "scope": "sha256:16df62b9c2eec50e4de675c72aea322e5cbac09da39c1470ae760e2a6b0f8be1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-28T12:48:49Z",
-        "last_success_at": "2026-11-29T22:35:37Z",
+        "observed_at": "2026-11-30T15:03:43Z",
+        "last_success_at": "2026-11-30T15:03:43Z",
         "confirmed_archived": false
       },
       "release": {
