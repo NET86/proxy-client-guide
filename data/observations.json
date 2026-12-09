@@ -52,12 +52,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-12-08T15:50:30Z",
+        "last_activity_at": "2026-12-09T02:57:33Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-08T21:49:50Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
+        "observed_at": "2026-12-09T06:32:13Z",
+        "last_success_at": "2026-12-09T06:32:13Z",
         "confirmed_archived": false
       },
       "release": {
@@ -78,11 +78,11 @@
         "scope": "sha256:d03d777f723bc2cb2761e2eebe03667aac5a2b4795eab5c8d8ccbcd111d26eed",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-08T21:49:50Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
+        "observed_at": "2026-12-09T06:32:13Z",
+        "last_success_at": "2026-12-09T06:32:13Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/99222af0f8f7ae541390759a05d371def058e8c6/docs/README_en.md",
+            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/3960c9048826acc035e5fffa973fdf01b22b2715/docs/README_en.md",
             "sha256": "5d3fb6501bc77a1b6f75b1f8cca96d374c179bf83de45df7dd71319de2ec91e8"
           }
         ],
@@ -107,15 +107,15 @@
       },
       "release": {
         "state": "ok",
-        "version": "v1.0.33.1905",
-        "published_at": "2026-11-22T06:38:43Z",
-        "release_id": 454250812,
+        "version": "v1.0.34.2003",
+        "published_at": "2026-12-07T05:34:48Z",
+        "release_id": 471848123,
         "asset_count": 10,
         "scope": "sha256:3afcc460803a2f71177d4512747c5ce13ceea2ae4c10aae56f75aa6d4dd8655c",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "observed_at": "2026-11-22T12:23:15Z",
+        "last_success_at": "2026-12-09T06:32:13Z",
+        "observed_at": "2026-12-09T06:32:13Z",
         "repo_id": 966153123
       },
       "core_evidence": {
@@ -294,12 +294,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-08T19:44:16Z",
+        "last_activity_at": "2026-12-09T02:20:40Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-08T21:49:50Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
+        "observed_at": "2026-12-09T06:32:13Z",
+        "last_success_at": "2026-12-09T06:32:13Z",
         "confirmed_archived": false
       },
       "release": {
@@ -319,7 +319,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/4973447c34ae18317771acfedda4b67c93f2172d/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/b303bea354e525fa509d0f235cf299af12fd322d/backend/tauri/tauri.conf.json",
             "sha256": "87a3170cf5e63c5b5e6b8aa9bc9b0627ce7f35c75f1cdb91b842bc6dafff7f78"
           }
         ],
@@ -328,8 +328,8 @@
         "scope": "sha256:afbabdfba2697f8ae4cc2ca58155bb0544e39cc781a992d8f0b32b592ca519bb",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "observed_at": "2026-12-08T21:49:50Z"
+        "last_success_at": "2026-12-09T06:32:13Z",
+        "observed_at": "2026-12-09T06:32:13Z"
       }
     },
     "clash-party": {
@@ -338,12 +338,12 @@
         "repo_id": 836976013,
         "owner_id": 181477152,
         "full_name": "mihomo-party-org/clash-party",
-        "last_activity_at": "2026-12-07T19:57:11Z",
+        "last_activity_at": "2026-12-09T05:23:08Z",
         "scope": "sha256:9812e1fa09efc3deaf6302785129fb60e57f2631f52559d22ced794ab780b986",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-08T04:52:53Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
+        "observed_at": "2026-12-09T06:32:13Z",
+        "last_success_at": "2026-12-09T06:32:13Z",
         "confirmed_archived": false
       },
       "release": {
@@ -364,11 +364,11 @@
         "scope": "sha256:66275462b3789475b7cc6edce3d0244488598c8c1fb1517cd4dd570a53ec7a0e",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-08T04:52:53Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
+        "observed_at": "2026-12-09T06:32:13Z",
+        "last_success_at": "2026-12-09T06:32:13Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/mihomo-party-org/clash-party/052b111868ddfa2cab3d56b8041a1a5e6291d12e/README.md",
+            "url": "https://raw.githubusercontent.com/mihomo-party-org/clash-party/793162caecf4eaeafd60e89e395f0cfeeb639b8a/README.md",
             "sha256": "b0765998e798cdb43048b1a09ff0d7bd6b4ee6e262fdcedc3267f3a051669974"
           }
         ],
@@ -505,7 +505,7 @@
         "observation_state": "verified_negative",
         "consecutive_failures": 0,
         "last_success_at": "2026-12-08T04:52:53Z",
-        "observed_at": "2026-12-08T21:49:50Z",
+        "observed_at": "2026-12-09T06:32:13Z",
         "observed_missing_patterns": [
           "Mihomo.*内核"
         ]
@@ -610,13 +610,13 @@
         "repo_id": 714929749,
         "owner_id": 131734194,
         "full_name": "KaringX/karing",
-        "last_activity_at": "2026-12-08T07:32:10Z",
+        "last_activity_at": "2026-12-09T01:21:35Z",
         "rediscovered_repo": false,
         "scope": "sha256:c39ea26d192b995e29a69563fc67c8c3e7678eb2e92e6d1995c2cca14bb0edab",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "observed_at": "2026-12-08T21:49:50Z",
+        "last_success_at": "2026-12-09T06:32:13Z",
+        "observed_at": "2026-12-09T06:32:13Z",
         "confirmed_archived": false
       },
       "release": {
@@ -637,11 +637,11 @@
         "scope": "sha256:56368b69986b483d3fd2529393349b100b7e009f53bc7c3a2c9860947b931368",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "observed_at": "2026-12-07T14:54:45Z",
+        "last_success_at": "2026-12-09T06:32:13Z",
+        "observed_at": "2026-12-09T06:32:13Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/KaringX/karing/060a0f252c0b85527652e3c42e25b8b72f49f7ee/README.md",
+            "url": "https://raw.githubusercontent.com/KaringX/karing/92c71f7dedca62108e97a8178b6ffb8ccc61fa7a/README.md",
             "sha256": "13ebff27d894aebf71a721ee72a6e5f2ba074f708072c8a47b2e2f21ec808e2c"
           }
         ],
@@ -655,12 +655,12 @@
         "repo_id": 199570071,
         "owner_id": 31833384,
         "full_name": "2dust/v2rayN",
-        "last_activity_at": "2026-12-08T18:45:22Z",
+        "last_activity_at": "2026-12-09T01:33:24Z",
         "scope": "sha256:16df62b9c2eec50e4de675c72aea322e5cbac09da39c1470ae760e2a6b0f8be1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-08T21:49:50Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
+        "observed_at": "2026-12-09T06:32:13Z",
+        "last_success_at": "2026-12-09T06:32:13Z",
         "confirmed_archived": false
       },
       "release": {
