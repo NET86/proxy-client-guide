@@ -4,7 +4,7 @@
 
 <!-- 本 README 由 scripts/build_readme.py 从 data/clients.json 与 data/observations.json 生成。 -->
 
-收录基于 Clash、Mihomo 或 sing-box 的代理客户端，以及多内核和闭源项目。各条目列出官方来源、支持平台、版本和维护状态。
+主流代理客户端目录，收录基于 Clash、Mihomo 或 sing-box 的客户端，以及多内核和闭源项目。列出各项目支持的平台，自动核验官方来源和发布版本，持续跟踪维护状态。
 
 核验：最近成功日期 2026-12-09（北京时间，下同）。
 
