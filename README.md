@@ -1,28 +1,12 @@
-# Clash、Mihomo 与 sing-box 代理客户端下载指南
+# 代理客户端目录
 
 <a name="代理客户端导航"></a>
 
 <!-- 本 README 由 scripts/build_readme.py 从 data/clients.json 与 data/observations.json 生成。 -->
 
-查找适用于 Windows、Mac（macOS）、Linux、安卓（Android）、iPhone（iOS）和 Apple TV（tvOS）的代理客户端。比较支持平台、内核和维护状态，再前往原项目的 GitHub 发布页、官网或 App Store 下载。
+收录基于 Clash、Mihomo 或 sing-box 的代理客户端，以及多内核和闭源项目。各条目列出官方来源、支持平台、版本和维护状态。
 
 核验：最近成功日期 2026-12-09（北京时间，下同）。
-
-## 按设备查找代理客户端
-
-每行列出支持同一组系统、且官方下载来源已核验的客户端。点击名称查看版本和下载地址。
-
-| 支持的系统 | 客户端 |
-| --- | --- |
-| Android | [AsteriskMETA](#client-asteriskmeta)、[Clash Meta for Android](#client-clash-meta-android) |
-| macOS | [ClashX Meta](#client-clashx-meta) |
-| macOS、iOS | [Egern](#client-egern) |
-| macOS、Windows、Linux | [Clash Nyanpasu](#client-clash-nyanpasu)、[Clash Verge Rev](#client-clash-verge-rev)、[Clash-Party](#client-clash-party)、[MetaCubeXD](#client-metacubexd)、[Sparkle](#client-sparkle)、[v2rayN](#client-v2rayn) |
-| macOS、iOS、tvOS | [Clash](#client-hako)、[Loon](#client-loon)、[Quantumult X](#client-quantumult-x)、[Shadowrocket](#client-shadowrocket)、[Surge](#client-surge) |
-| macOS、Windows、Android、Linux | [Bettbox](#client-bettbox)、[FlClash](#client-flclash) |
-| macOS、iOS、Windows、Android、Linux | [ClashMi](#client-clashmi)、[Hiddify](#client-hiddify) |
-| macOS、iOS、tvOS、Windows、Android | [Stash](#client-stash) |
-| macOS、iOS、tvOS、Windows、Android、Linux | [Karing](#client-karing)、[sing-box](#client-sing-box) |
 
 停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。
 
@@ -30,40 +14,40 @@
 
 ## Mihomo / Clash 内核客户端
 
-| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 下载 |
+| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 发布渠道 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
 | [Clash](#client-hako) | 🟢 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | [官方仓库](https://github.com/ProjectClash/Clash) | [Clash App Store](https://apps.apple.com/app/id6794257189) |
-| [ClashMi](#client-clashmi) | 🟢 | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/clashmi) | [ClashMi 官方下载](https://github.com/KaringX/clashmi/releases) |
-| [Bettbox](#client-bettbox) | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/appshubcc/Bettbox) | [Bettbox 官方下载](https://github.com/appshubcc/Bettbox/releases) |
-| [FlClash](#client-flclash) | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | [FlClash 官方下载](https://github.com/concord-net/FlClash/releases) |
-| [Clash Verge Rev](#client-clash-verge-rev) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/clash-verge-rev/clash-verge-rev) | [Clash Verge Rev 官方下载](https://github.com/clash-verge-rev/clash-verge-rev/releases) |
-| [MetaCubeXD](#client-metacubexd) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/MetaCubeX/metacubexd) | [MetaCubeXD 官方下载](https://github.com/MetaCubeX/metacubexd/releases) |
-| [Sparkle](#client-sparkle) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/xishang0128/sparkle) | [Sparkle 官方下载](https://github.com/xishang0128/sparkle/releases) |
-| [ClashX Meta](#client-clashx-meta) | 🟢 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashX.Meta) | [ClashX Meta 官方下载](https://github.com/MetaCubeX/ClashX.Meta/releases) |
-| [Clash Meta for Android](#client-clash-meta-android) | 🟢 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashMetaForAndroid) | [Clash Meta for Android 官方下载](https://github.com/MetaCubeX/ClashMetaForAndroid/releases) |
+| [ClashMi](#client-clashmi) | 🟢 | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/clashmi) | [ClashMi GitHub 发布页](https://github.com/KaringX/clashmi/releases) |
+| [Bettbox](#client-bettbox) | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/appshubcc/Bettbox) | [Bettbox GitHub 发布页](https://github.com/appshubcc/Bettbox/releases) |
+| [FlClash](#client-flclash) | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | [FlClash GitHub 发布页](https://github.com/concord-net/FlClash/releases) |
+| [Clash Verge Rev](#client-clash-verge-rev) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/clash-verge-rev/clash-verge-rev) | [Clash Verge Rev GitHub 发布页](https://github.com/clash-verge-rev/clash-verge-rev/releases) |
+| [MetaCubeXD](#client-metacubexd) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/MetaCubeX/metacubexd) | [MetaCubeXD GitHub 发布页](https://github.com/MetaCubeX/metacubexd/releases) |
+| [Sparkle](#client-sparkle) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/xishang0128/sparkle) | [Sparkle GitHub 发布页](https://github.com/xishang0128/sparkle/releases) |
+| [ClashX Meta](#client-clashx-meta) | 🟢 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashX.Meta) | [ClashX Meta GitHub 发布页](https://github.com/MetaCubeX/ClashX.Meta/releases) |
+| [Clash Meta for Android](#client-clash-meta-android) | 🟢 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashMetaForAndroid) | [Clash Meta for Android GitHub 发布页](https://github.com/MetaCubeX/ClashMetaForAndroid/releases) |
 
 ## sing-box 内核客户端
 
-| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 下载 |
+| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 发布渠道 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
-| [Karing](#client-karing) | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/karing) | [Karing 官方下载](https://github.com/KaringX/karing/releases) |
-| [sing-box](#client-sing-box) | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/SagerNet/sing-box) | [sing-box 官方下载](https://github.com/SagerNet/sing-box/releases) |
-| [Hiddify](#client-hiddify) | 🟢 | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/hiddify/hiddify-app) | [Hiddify 官方下载](https://github.com/hiddify/hiddify-app/releases) |
+| [Karing](#client-karing) | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/karing) | [Karing GitHub 发布页](https://github.com/KaringX/karing/releases) |
+| [sing-box](#client-sing-box) | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/SagerNet/sing-box) | [sing-box GitHub 发布页](https://github.com/SagerNet/sing-box/releases) |
+| [Hiddify](#client-hiddify) | 🟢 | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/hiddify/hiddify-app) | [Hiddify GitHub 发布页](https://github.com/hiddify/hiddify-app/releases) |
 
 ## 多内核客户端
 
-| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 下载 |
+| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 发布渠道 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
-| [Clash Nyanpasu](#client-clash-nyanpasu) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/libnyanpasu/clash-nyanpasu) | [Clash Nyanpasu 官方下载](https://github.com/libnyanpasu/clash-nyanpasu/releases) |
-| [Clash-Party](#client-clash-party) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/mihomo-party-org/clash-party) | [Clash-Party 官方下载](https://github.com/mihomo-party-org/clash-party/releases) |
-| [v2rayN](#client-v2rayn) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/2dust/v2rayN) | [v2rayN 官方下载](https://github.com/2dust/v2rayN/releases) |
-| [AsteriskMETA](#client-asteriskmeta) | 🟢 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/Asterisk4Magisk/AsteriskMETA) | [AsteriskMETA 官方下载](https://github.com/Asterisk4Magisk/AsteriskMETA/releases) |
+| [Clash Nyanpasu](#client-clash-nyanpasu) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/libnyanpasu/clash-nyanpasu) | [Clash Nyanpasu GitHub 发布页](https://github.com/libnyanpasu/clash-nyanpasu/releases) |
+| [Clash-Party](#client-clash-party) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/mihomo-party-org/clash-party) | [Clash-Party GitHub 发布页](https://github.com/mihomo-party-org/clash-party/releases) |
+| [v2rayN](#client-v2rayn) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/2dust/v2rayN) | [v2rayN GitHub 发布页](https://github.com/2dust/v2rayN/releases) |
+| [AsteriskMETA](#client-asteriskmeta) | 🟢 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/Asterisk4Magisk/AsteriskMETA) | [AsteriskMETA GitHub 发布页](https://github.com/Asterisk4Magisk/AsteriskMETA/releases) |
 
 ## 闭源客户端
 
-| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 下载 |
+| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 发布渠道 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
-| [Stash](#client-stash) | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | [官网](https://stash.ws/) | [Stash 官方下载](https://stash.ws/download) |
+| [Stash](#client-stash) | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | [官网](https://stash.ws/) | [Stash 发布入口](https://stash.ws/download) |
 | [Loon](#client-loon) | 🟢 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | [官网](https://docs.nsloon.com/) | [Loon App Store](https://apps.apple.com/us/app/id1373567447) |
 | [Quantumult X](#client-quantumult-x) | 🟢 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | [官网](https://quantumult.app/) | [Quantumult X App Store](https://apps.apple.com/us/app/id1443988620) |
 | [Shadowrocket](#client-shadowrocket) | 🟢 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | [官网](https://shadowlaunch.com/) | [Shadowrocket App Store](https://apps.apple.com/us/app/shadowrocket/id932747118) |
@@ -74,15 +58,15 @@
 
 表中列出可追溯的原项目来源。第三方下载仅作历史资料，未与原官方版本核对。
 
-| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 下载 |
+| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 发布渠道 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
 | [Clash for Windows](#client-cfw-legacy) | 🔴 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [作者提交记录](https://github.com/microsoft/winget-pkgs/pull/123200) | — |
-| [Clash Verge](#client-clash-verge-legacy) | 🔴 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [原官方仓库](https://github.com/zzzgydi/clash-verge) | [Clash Verge 原官方下载页](https://github.com/zzzgydi/clash-verge/releases/tag/v1.3.8) |
+| [Clash Verge](#client-clash-verge-legacy) | 🔴 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [原官方仓库](https://github.com/zzzgydi/clash-verge) | [Clash Verge 原项目发布页](https://github.com/zzzgydi/clash-verge/releases/tag/v1.3.8) |
 | [ClashX](#client-clashx-legacy) | 🔴 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | — | — |
 | [ClashX Pro](#client-clashx-pro-legacy) | 🔴 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | — | — |
-| [ClashN](#client-clashn-legacy) | 🔴 | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | [原官方仓库](https://github.com/2dust/clashN) | [ClashN 原官方下载页](https://github.com/2dust/clashN/releases/tag/2.22) |
+| [ClashN](#client-clashn-legacy) | 🔴 | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | [原官方仓库](https://github.com/2dust/clashN) | [ClashN 原项目发布页](https://github.com/2dust/clashN/releases/tag/2.22) |
 | [Clash for Android](#client-cfa-legacy) | 🔴 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [原官方仓库](https://github.com/Kr328/ClashForAndroidDeprecated) | — |
-| [NekoBox for Android](#client-nekobox-android) | 🔴 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [原官方仓库](https://github.com/MatsuriDayo/NekoBoxForAndroid) | [NekoBox for Android 原官方下载页](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases) |
+| [NekoBox for Android](#client-nekobox-android) | 🔴 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [原官方仓库](https://github.com/MatsuriDayo/NekoBoxForAndroid) | [NekoBox for Android 原项目发布页](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases) |
 
 ## 项目详情
 

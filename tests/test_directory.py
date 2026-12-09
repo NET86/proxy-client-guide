@@ -2188,20 +2188,15 @@ class RenderTests(unittest.TestCase):
         row = next(line for line in text.splitlines() if line.startswith("| [FlClash](#client-flclash) |"))
         self.assertIn("| — | — |", row)
 
-    def test_device_index_groups_verified_downloads_by_actual_platforms(self):
-        clients = [self.by_id[key] for key in (
-            "bettbox", "flclash", "shadowrocket", "clash-verge-rev", "clashx-legacy",
-        )]
-        observations = self.base_observations()
-        observations["clients"]["clash-verge-rev"]["source"]["observation_state"] = "error"
-        text = d.render_readme(clients, observations, NOW)
-        index = text.split("## 按设备查找代理客户端\n", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("| macOS、Windows、Android、Linux | [Bettbox](#client-bettbox)、[FlClash](#client-flclash) |", index)
-        self.assertIn("| macOS、iOS、tvOS | [Shadowrocket](#client-shadowrocket) |", index)
-        self.assertEqual(index.count("](#client-"), 3)
-        self.assertIn("| [Clash Verge Rev](#client-clash-verge-rev) | ❓ |", text)
+    def test_directory_opens_with_categories_and_links_once_to_each_client(self):
+        text = d.render_readme(self.clients, self.base_observations(), NOW)
+        self.assertEqual(text.splitlines()[0], "# 代理客户端目录")
+        first_section = next(line for line in text.splitlines() if line.startswith("## "))
+        self.assertEqual(first_section, "## Mihomo / Clash 内核客户端")
+        self.assertNotIn("## 按设备查找代理客户端", text)
         self.assertIn("[Shadowrocket App Store](https://apps.apple.com/us/app/shadowrocket/id932747118)", text)
-        for client in clients:
+        for client in self.clients:
+            self.assertEqual(text.count(f'](#client-{client["id"]})'), 1)
             self.assertEqual(text.count(f'<a name="client-{client["id"]}"></a>\n\n### {client["name"]}\n'), 1)
 
     def test_history_only_has_stable_detail_links_after_display_name_changes(self):
@@ -2210,7 +2205,6 @@ class RenderTests(unittest.TestCase):
         anchor = "client-id_" + client["id"].encode().hex()
         self.assertIn(f'<a name="{anchor}"></a>\n\n### 旧版 [Mac]\n', text)
         self.assertIn(r"[旧版 \[Mac\]]" + f"(#{anchor})", text)
-        self.assertNotIn("## 按设备查找代理客户端", text)
         renamed = d.render_readme([dict(client, name="Mac 历史版")], self.base_observations(), NOW)
         self.assertIn(f"[Mac 历史版](#{anchor})", renamed)
 
@@ -2224,7 +2218,7 @@ class RenderTests(unittest.TestCase):
         row = next(line for line in text.splitlines() if line.startswith("| [FlClash](#client-flclash) |"))
         self.assertIn("| ❓ |", row)
         self.assertIn("[官方仓库](https://github.com/chen08209/FlClash)", row)
-        self.assertIn("[FlClash 下载页](https://github.com/chen08209/FlClash/releases)", row)
+        self.assertIn("[FlClash GitHub 发布页](https://github.com/chen08209/FlClash/releases)", row)
 
     def test_confirmed_missing_source_keeps_configured_links_but_marks_pending(self):
         observations = self.base_observations()
@@ -2235,7 +2229,7 @@ class RenderTests(unittest.TestCase):
         row = next(line for line in text.splitlines() if line.startswith("| [FlClash](#client-flclash) |"))
         self.assertIn("| ❓ |", row)
         self.assertIn("[官方仓库](https://github.com/chen08209/FlClash)", row)
-        self.assertIn("[FlClash 下载页](https://github.com/chen08209/FlClash/releases)", row)
+        self.assertIn("[FlClash GitHub 发布页](https://github.com/chen08209/FlClash/releases)", row)
 
     def test_archived_active_entry_renders_in_history_with_last_release(self):
         observations = self.base_observations()
@@ -2348,7 +2342,7 @@ class RenderTests(unittest.TestCase):
         self.assertIn("开源许可请查阅各项目的许可证", text)
         stash_row = next(line for line in text.splitlines() if line.startswith("| [Stash](#client-stash) |"))
         self.assertIn("[官网](https://stash.ws/)", stash_row)
-        self.assertIn("[Stash 官方下载](https://stash.ws/download)", stash_row)
+        self.assertIn("[Stash 发布入口](https://stash.ws/download)", stash_row)
         flclash_row = next(line for line in text.splitlines() if line.startswith("| [FlClash](#client-flclash) |"))
         self.assertIn("[官方仓库](https://github.com/chen08209/FlClash)", flclash_row)
         legacy = text.split("### ClashX Pro\n", 1)[1].split("\n### ", 1)[0]
@@ -2369,9 +2363,9 @@ class RenderTests(unittest.TestCase):
         verge = next(line for line in text.splitlines() if line.startswith("| [Clash Verge](#client-clash-verge-legacy) |"))
         clashn = next(line for line in text.splitlines() if line.startswith("| [ClashN](#client-clashn-legacy) |"))
         self.assertIn("[原官方仓库]", verge)
-        self.assertIn("[Clash Verge 原官方下载页]", verge)
+        self.assertIn("[Clash Verge 原项目发布页]", verge)
         self.assertIn("[原官方仓库]", clashn)
-        self.assertIn("[ClashN 原官方下载页](https://github.com/2dust/clashN/releases/tag/2.22)", clashn)
+        self.assertIn("[ClashN 原项目发布页](https://github.com/2dust/clashN/releases/tag/2.22)", clashn)
 
     def test_detail_sections_keep_bare_urls(self):
         text = d.render_readme(self.clients, self.base_observations(), NOW)

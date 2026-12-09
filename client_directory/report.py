@@ -152,7 +152,7 @@ def status_detail(status: str, reason: str) -> str:
     return display if reason == label else f"{display}｜{reason}"
 
 
-def platform_names(client: dict[str, Any]) -> tuple[str, ...]:
+def platform_summary(client: dict[str, Any]) -> str:
     labels = {
         "macos": "macOS",
         "ios": "iOS",
@@ -161,11 +161,7 @@ def platform_names(client: dict[str, Any]) -> tuple[str, ...]:
         "android": "Android",
         "linux": "Linux",
     }
-    return tuple(labels[key] for key in PLATFORMS if client["platforms"][key])
-
-
-def platform_summary(client: dict[str, Any]) -> str:
-    return " / ".join(platform_names(client))
+    return " / ".join(labels[key] for key in PLATFORMS if client["platforms"][key])
 
 
 def evidence_summary(
@@ -337,39 +333,18 @@ def sort_key(client: dict[str, Any], record: dict[str, Any], now: dt.datetime) -
     return (CATEGORY_ORDER[row.category], *row.table_order())
 
 
-def device_index(rows: list[DirectoryRow]) -> list[str]:
-    groups: dict[tuple[str, ...], list[str]] = {}
-    for row in sorted(rows, key=lambda item: item.client["name"].casefold()):
-        if row.category != "legacy" and row.status != "❓" and row.download:
-            systems = platform_names(row.client)
-            groups.setdefault(systems, []).append(row.detail_link())
-    if not groups:
-        return []
-    lines = [
-        "## 按设备查找代理客户端",
-        "",
-        "每行列出支持同一组系统、且官方下载来源已核验的客户端。点击名称查看版本和下载地址。",
-        "",
-        "| 支持的系统 | 客户端 |",
-        "| --- | --- |",
-    ]
-    for systems in sorted(groups, key=lambda item: (len(item), item)):
-        lines.append(f"| {'、'.join(systems)} | {'、'.join(groups[systems])} |")
-    return [*lines, ""]
-
-
 def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], now: dt.datetime | None = None) -> str:
     current = now or utc_now()
     records = observations.get("clients", {})
     lines = [
-        "# Clash、Mihomo 与 sing-box 代理客户端下载指南",
+        "# 代理客户端目录",
         "",
         '<a name="代理客户端导航"></a>',
         "",
         "<!-- 本 README 由 scripts/build_readme.py 从 data/clients.json 与 data/observations.json 生成。 -->",
         "",
-        "查找适用于 Windows、Mac（macOS）、Linux、安卓（Android）、iPhone（iOS）和 Apple TV（tvOS）的代理客户端。"
-        "比较支持平台、内核和维护状态，再前往原项目的 GitHub 发布页、官网或 App Store 下载。",
+        "收录基于 Clash、Mihomo 或 sing-box 的代理客户端，以及多内核和闭源项目。"
+        "各条目列出官方来源、支持平台、版本和维护状态。",
         "",
         evidence_summary(clients, observations, current),
         "",
@@ -378,7 +353,6 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
     groups: dict[str, list[DirectoryRow]] = {category: [] for category in CATEGORY_ORDER}
     for row in rows:
         groups[row.category].append(row)
-    lines.extend(device_index(rows))
     if groups["legacy"]:
         lines.extend(["停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。", ""])
     lines.extend([
@@ -392,7 +366,7 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
         if category == "legacy":
             lines.extend(["表中列出可追溯的原项目来源。第三方下载仅作历史资料，未与原官方版本核对。", ""])
         lines.extend([
-            "| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 下载 |",
+            "| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 发布渠道 |",
             "| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |",
         ])
         for row in sorted(group, key=DirectoryRow.table_order):
@@ -405,14 +379,15 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
             else:
                 source_host = urllib.parse.urlparse(repository).hostname if repository else None
                 source_label = "官方仓库" if client["source_type"] == "github" or source_host == "github.com" else "官网"
+            download_host = urllib.parse.urlparse(download).hostname
             if category == "legacy" and client["source_type"] == "github":
-                download_label = "原官方下载页"
-            elif urllib.parse.urlparse(download).hostname == "apps.apple.com":
+                download_label = "原项目发布页"
+            elif download_host == "apps.apple.com":
                 download_label = "App Store"
-            elif row.status == "❓":
-                download_label = "下载页"
+            elif download_host == "github.com":
+                download_label = "GitHub 发布页"
             else:
-                download_label = "官方下载"
+                download_label = "发布入口"
             platform = client["platforms"]
             lines.append(
                 f"| {row.detail_link()} | {row.status} | {icon(platform['macos'])} | {icon(platform['ios'])} | {icon(platform['tvos'])} | "
