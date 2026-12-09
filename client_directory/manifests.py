@@ -158,6 +158,43 @@ def bundled_cores(text: str, rule: dict[str, Any], minimum: int) -> list[str]:
     return labels
 
 
+WIKI_CORE = re.compile(
+    r"[-*+][ \t]+(?:([A-Za-z0-9_-]+)[ \t]+core[ \t]+\[(https://github\.com/[^()\s\]]+)\]\(\2\)"
+    r"|\[([A-Za-z0-9_-]+)[ \t]+core\]\((https://github\.com/[^()\s\]]+)\))", re.IGNORECASE | re.ASCII,
+)
+
+
+def documented_cores(text: str, rules: dict[str, Any]) -> list[str]:
+    """Read the official list bounded by its title and the separate geodata section."""
+    lines = [line.rstrip() for line in text.removeprefix("\ufeff").splitlines() if line.strip()]
+    # Up to three leading spaces are ordinary Markdown. Four form a code example.
+    lines = [line.lstrip(" ") if not line.startswith("    ") else line for line in lines]
+    if not lines or lines[0] != "## 支持的核心列表" or lines.count("### GEO") != 1:
+        raise ManifestMismatch("supported-core list boundaries changed")
+    end = lines.index("### GEO")
+    if any(not re.fullmatch(r"[-*+][ \t]+https://github\.com/[\w.-]+/[\w.-]+/?", line) for line in lines[end + 1:]):
+        raise ManifestMismatch("unrecognized content after the supported-core list")
+    found = set()
+    section = False
+    for line in lines[1:end]:
+        if re.fullmatch(r"### [\w -]+", line):
+            section = True
+            continue
+        row = WIKI_CORE.fullmatch(line)
+        if not section or row is None:
+            raise ManifestMismatch("unrecognized entry in the official supported-core list")
+        key = (row[1] or row[3]).casefold()
+        entry = rules.get(key)
+        link = row[2] or row[4]
+        repository = link[len("https://github.com/"):].casefold().removesuffix("/releases")
+        if not entry or repository != entry["repository"].casefold() or key in found:
+            raise ManifestMismatch(f"unreviewed or duplicate external core identity: {key}")
+        found.add(key)
+    if len(found) < 2:
+        raise ManifestMismatch("official list no longer establishes multiple external cores")
+    return [entry["label"] for key, entry in rules.items() if key in found]
+
+
 def validate_manifest_rule(item: dict[str, Any], client: dict[str, Any]) -> None:
     name = client["name"]
     if len(set(item) - {"external_repo_id", "submodule_repo"}) != 2 or "url" not in item:

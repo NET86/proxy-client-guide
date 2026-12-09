@@ -113,7 +113,10 @@ class ResponseIsolationTests(unittest.TestCase):
                         if url.startswith(repo_url + "/commits/"):
                             return self.json_response({"sha": "a" * 40})
                         if url == repo_url + "/releases/latest":
-                            return self.json_response(helpers.release("v2", d.iso(later), rid=2))
+                            release = helpers.release("v2", d.iso(later), rid=2)
+                            if client["id"] == "clashx-meta":
+                                release["assets"][0]["name"] = "ClashX.Meta.zip"
+                            return self.json_response(release)
                         pinned_urls = set()
                         for item in client.get("core_evidence", []):
                             parts = item["url"].split("/")

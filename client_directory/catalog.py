@@ -117,6 +117,17 @@ def load_clients(path: Path = DEFAULT_CATALOG) -> list[dict[str, Any]]:
             raise ValueError(f"{name}: invalid release_source")
         if source_type != "github" and release_source != source_type:
             raise ValueError(f"{name}: {source_type} sources require a matching release source")
+        if "release_packages" in client:
+            rules = client["release_packages"]
+            if (source_type != "github" or release_source != "github" or client.get("historical_release")
+                    or not isinstance(rules, dict) or not rules):
+                raise ValueError(f"{name}: package rules require official GitHub Latest")
+            for label, pattern in rules.items():
+                if not isinstance(label, str) or not re.fullmatch(r"[\w][\w .-]{0,31}", label):
+                    raise ValueError(f"{name}: invalid package label")
+                if not isinstance(pattern, str) or not pattern:
+                    raise ValueError(f"{name}: invalid package filename expression")
+                validate_patterns([pattern.replace("{version}", "1.2.3")], name, "release_packages")
         if release_source == "app_store":
             if (re.fullmatch(r"[1-9][0-9]*", str(client.get("app_store_id", ""))) is None
                     or not isinstance(client.get("app_store_seller"), str) or not client["app_store_seller"].strip()):
@@ -228,7 +239,7 @@ def load_clients(path: Path = DEFAULT_CATALOG) -> list[dict[str, Any]]:
         if source_type == "app_store" and "core" in client and client["core"] != "未公开":
             if not core_evidence and not app_store_core_patterns:
                 raise ValueError(f"{name}: active App Store core claim requires evidence")
-        bundle_rules = 0
+        core_list_sources = 0
         for evidence in core_evidence:
             if not isinstance(evidence, dict):
                 raise ValueError(f"{name}: invalid core evidence")
@@ -245,6 +256,21 @@ def load_clients(path: Path = DEFAULT_CATALOG) -> list[dict[str, Any]]:
                 if set(evidence) != {"url", "patterns"}:
                     raise ValueError(f"{name}: specify exactly one core evidence rule per URL")
                 validate_patterns(patterns, name, "core evidence")
+            elif "wiki_core_list" in evidence:
+                rules = evidence["wiki_core_list"]
+                if (set(evidence) != {"url", "wiki_core_list"} or source_type != "github"
+                        or client["category"] != "multi_core" or url.casefold() != (
+                            "https://raw.githubusercontent.com/wiki/" + client["github_repo"] + "/List-of-supported-cores.md"
+                        ).casefold() or not isinstance(rules, dict) or len(rules) < 2):
+                    raise ValueError(f"{name}: external core list must use the project's official supported-cores wiki")
+                for key, entry in rules.items():
+                    if (not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", key) or not isinstance(entry, dict)
+                            or set(entry) != {"repository", "label"} or not canonical_repository(entry["repository"])
+                            or not isinstance(entry["label"], str) or not re.fullmatch(r"[\w][\w .-]{0,31}", entry["label"])):
+                        raise ValueError(f"{name}: invalid documented core identity")
+                if len({entry["label"] for entry in rules.values()}) != len(rules):
+                    raise ValueError(f"{name}: each documented core needs a distinct label")
+                core_list_sources += 1
             else:
                 validate_manifest_rule(evidence, client)
                 if "submodule_repo" in evidence:
@@ -254,9 +280,9 @@ def load_clients(path: Path = DEFAULT_CATALOG) -> list[dict[str, Any]]:
                             or not positive_integer(pin["id"])
                             or not canonical_repository(pin["repository"])):
                         raise ValueError(f"{name}: Go submodule evidence requires a pinned repository and ID")
-                bundle_rules += int("tauri_bundle" in evidence)
-        if bundle_rules > 1:
-            raise ValueError(f"{name}: declare one authoritative bundle for the core list")
+                core_list_sources += int("tauri_bundle" in evidence)
+        if core_list_sources > 1:
+            raise ValueError(f"{name}: declare one authoritative source for the core list")
         for archive in client.get("third_party_archives", []):
             if not isinstance(archive, dict) or not str(archive.get("url", "")).startswith("https://"):
                 raise ValueError(f"{name}: invalid third-party archive")

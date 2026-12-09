@@ -111,6 +111,12 @@ def historical_release_scope(client: dict[str, Any]) -> str:
     return _scope_hash(payload)
 
 
+def release_packages_scope(client: dict[str, Any], release: dict[str, Any]) -> str:
+    return _scope_hash({"release": release_scope(client), "repo_id": release.get("repo_id"),
+                        "release_id": release.get("release_id"), "version": release.get("version"),
+                        "package_patterns": client["release_packages"]})
+
+
 def core_evidence_scope(client: dict[str, Any]) -> str:
     payload = {
         "v": EVIDENCE_SCOPE_VERSION,
@@ -123,7 +129,7 @@ def core_evidence_scope(client: dict[str, Any]) -> str:
         payload["app_store_core_patterns"] = client["app_store_core_patterns"]
     if client.get("app_store_core_repo"):
         payload["app_store_core_repo"] = client["app_store_core_repo"]
-    if any("tauri_bundle" in item for item in client.get("core_evidence", [])):
+    if any("tauri_bundle" in item or "wiki_core_list" in item for item in client.get("core_evidence", [])):
         payload["category"] = client["category"]
     return _scope_hash(payload)
 
@@ -290,6 +296,12 @@ def scoped_component(client: dict[str, Any], record: dict[str, Any], name: str) 
     """Read only evidence belonging to this catalog configuration."""
     component = record.get(name)
     if isinstance(component, dict) and component.get("scope") == component_scope(client, name):
+        # A stricter package policy requires fresh evidence. Its release ID still
+        # belongs to the same repository and must continue to guard against tag reuse.
+        if (name == "release" and client.get("release_packages") and component.get("state") == "ok"
+                and (not isinstance(component.get("package_examples"), dict) or not component["package_examples"]
+                     or component.get("package_scope") != release_packages_scope(client, component))):
+            return {}
         return component
     return {}
 

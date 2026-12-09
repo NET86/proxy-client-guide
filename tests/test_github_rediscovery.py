@@ -28,7 +28,7 @@ class GithubRediscoveryTests(unittest.TestCase):
             "assets": [
                 {
                     "id": rid * 10 + 1,
-                    "name": "client.bin",
+                    "name": f"karing_{version.removeprefix('v')}_windows_x64.exe",
                     "size": 100,
                     "state": "uploaded",
                 }
