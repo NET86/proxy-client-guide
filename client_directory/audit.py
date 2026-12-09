@@ -25,6 +25,7 @@ from .evidence import (
 from .manifests import ManifestMismatch, bundled_cores, declared_module, documented_cores, local_dependency, local_module_url
 from .packages import uploaded_package_examples
 from .transport import DiscoveryBudget, DiscoveryBudgetExceeded, GitHubAuditSession, request_json, request_text
+from .winget import audit_winget_history
 
 MAX_AUDIT_WORKERS = 6
 MAX_DISCOVERY_CANDIDATES = 32
@@ -862,6 +863,8 @@ def audit_github(
             return result, [f"{client['id']}: official repository returned 404 by path and pinned repository ID"], False
         require_repo_schema(metadata)
         identity_mismatch = not recovered_by_discovery and metadata["id"] != client["official_repo_id"]
+        if "historical_source_owner_id" in client and metadata["owner"]["id"] != client["historical_source_owner_id"]:
+            identity_mismatch = True
         if identity_mismatch:
             result["source"] = negative_record(
                 previous_source,
@@ -1259,6 +1262,8 @@ def audit(
         old = previous.get(client["id"], {})
         if client["source_type"] == "github":
             return audit_github(client, old, token, current, request, fetch_text)
+        if client["source_type"] == "winget_history":
+            return audit_winget_history(client, old, current, token, request)
         return audit_app_store_source(client, old, current, request, fetch_text, token)
 
     succeeded = 0

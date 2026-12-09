@@ -55,7 +55,16 @@ v2rayN 的外部内核清单来自官方 Wiki。每一项都要同时匹配登�
 
 正式发布与附件的 ID 必须是正整数，版本须能作为单行文字展示。同一发布内的附件名称和 ID 均须唯一。歧义数据保留上次成功版本，固定历史发布的附件有歧义时隐藏下载入口。版本读取期间发现仓库被归档或禁用，会先记录新状态并停止从这次读取确认版本。
 
-ClashN 与 Clash Verge 的历史发布使用固定标签、发布 ID 和附件信息。目录校验要求历史下载页与覆盖地址都指向已登记仓库的确切标签。入口经首次正向核验后展示，之后继续检查标签、发布状态和附件身份。另有 7 个客户端通过 App Store 获取版本，4 个仅有第三方存档的历史条目按人工资料展示。
+ClashN 与 Clash Verge 的历史发布使用固定标签、发布 ID 和附件信息。目录校验要求历史下载页与覆盖地址都指向已登记仓库的确切标签。入口经首次正向核验后展示，之后继续检查标签、发布状态和附件身份。另有 7 个客户端通过 App Store 获取版本。
+
+### 原发行渠道已下线的历史客户端
+
+2026-12-09 复核了以下四项。它们的第三方下载仍按人工资料展示。
+
+- **Clash for Windows** 的 Windows 历史版本可自动核验。Refresh 从微软 WinGet 仓库的固定数字 ID 查询 Fndroid 本人的已合并 PR，核对作者 ID、PR 身份、合并提交，再读取该提交下的安装清单，校验路径、包标识、版本和完整文件的 SHA-256。清单列有三个 Windows 架构的安装包摘要。原下载下线后，微软已从当前目录移除该版本。此记录不验证镜像文件。[作者的提交](https://github.com/microsoft/winget-pkgs/pull/123200) · [固定版本安装清单](https://github.com/microsoft/winget-pkgs/blob/dbbef7426349d920a81c75d6d3046481ea727e87/manifests/f/Fndroid/ClashForWindows/0.20.39/Fndroid.ClashForWindows.installer.yaml) · [WinGet 移除记录](https://github.com/microsoft/winget-pkgs/pull/124703)
+- **Clash for Android** 可自动核验早期源码仓库。Refresh 同时固定 Kr328 的用户 ID 与仓库 ID。原作者在 2021 年归档了源码，复核时该仓库没有标签或 Release，原 Google Play 页面也已不可用。目录中的 2.5.12 APK 仍由第三方保存。[原作者历史源码](https://github.com/Kr328/ClashForAndroidDeprecated) · [发布记录](https://github.com/Kr328/ClashForAndroidDeprecated/releases)
+- **ClashX** 保留人工维护。原作者的 GitHub 仓库和 Sparkle 更新源均返回 404。同名维护仓说明其代码来自社区副本。[原仓库](https://github.com/yichengchen/clashX) · [原更新源](https://yichengchen.github.io/clashX/appcast.xml) · [社区仓库的来源说明](https://github.com/ClashX-Pro/ClashX#project-background)
+- **ClashX Pro** 保留人工维护。原项目通过 App Center 分发，微软已停止该服务。复核时旧网页仍能打开，公开分发接口未提供版本和安装清单。[原分发页](https://install.appcenter.ms/users/clashx/apps/clashx-pro/distribution_groups/public) · [微软退役公告](https://learn.microsoft.com/en-us/appcenter/retirement)
 
 ## 人工处理
 

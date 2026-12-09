@@ -133,7 +133,7 @@ def load_clients(path: Path = DEFAULT_CATALOG) -> list[dict[str, Any]]:
         names.add(name)
         if client.get("category") not in CATEGORY_ORDER:
             raise ValueError(f"{name}: invalid category")
-        if client.get("source_type") not in {"github", "app_store", "manual"}:
+        if client.get("source_type") not in {"github", "app_store", "manual", "winget_history"}:
             raise ValueError(f"{name}: invalid source_type")
         platforms = client.get("platforms")
         if not isinstance(platforms, dict) or any(type(platforms.get(key)) is not bool for key in PLATFORMS):
@@ -148,10 +148,28 @@ def load_clients(path: Path = DEFAULT_CATALOG) -> list[dict[str, Any]]:
             if not positive_integer(client.get("official_repo_id")):
                 raise ValueError(f"{name}: GitHub source requires official_repo_id")
         release_source = client.get("release_source", source_type)
-        if release_source not in {"github", "app_store", "manual"}:
+        if release_source not in {"github", "app_store", "manual", "winget_history"}:
             raise ValueError(f"{name}: invalid release_source")
-        if source_type != "github" and release_source != source_type:
+        if release_source != source_type and (source_type != "github" or release_source == "winget_history"):
             raise ValueError(f"{name}: {source_type} sources require a matching release source")
+        if source_type == "winget_history" or "winget_history" in client:
+            pin = client.get("winget_history")
+            numbers = ("pull_number", "pull_id", "author_id")
+            patterns = {"merge_commit": r"[0-9a-f]{40}", "manifest_sha256": r"[0-9a-f]{64}",
+                        "package_id": r"[A-Za-z0-9][A-Za-z0-9-]*(?:\.[A-Za-z0-9][A-Za-z0-9-]*)+",
+                        "version": r"[0-9][A-Za-z0-9._-]{0,63}"}
+            if (source_type != "winget_history" or client["category"] != "legacy" or not platforms["windows"]
+                    or any(client.get(key) for key in ("download_url", "download_page_url", "core_evidence"))
+                    or not isinstance(pin, dict) or set(pin) != set(numbers).union(patterns)
+                    or not all(positive_integer(pin[key]) for key in numbers)
+                    or not all(isinstance(pin[key], str) and re.fullmatch(pattern, pin[key]) for key, pattern in patterns.items())):
+                raise ValueError(f"{name}: invalid historical WinGet manifest or download configuration")
+        if "historical_source_owner_id" in client:
+            if (not positive_integer(client["historical_source_owner_id"]) or source_type != "github"
+                    or client["category"] != "legacy" or release_source != "manual"
+                    or any(client.get(key) for key in ("download_url", "download_page_url", "github_discovery",
+                                                       "historical_release", "core_evidence"))):
+                raise ValueError(f"{name}: historical source-only repositories require an owner and no release channel")
         if "release_packages" in client:
             rules = client["release_packages"]
             if (source_type != "github" or release_source != "github" or client.get("historical_release")

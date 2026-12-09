@@ -9,12 +9,13 @@ from dataclasses import dataclass
 import urllib.parse
 from typing import Any
 
-from .catalog import BLOCKED_TEXT, CATEGORY_ORDER, FORBIDDEN_AUTOMATIC_REPLACEMENTS, PLATFORMS, publishable_version
+from .catalog import BLOCKED_TEXT, CATEGORY_ORDER, FORBIDDEN_AUTOMATIC_REPLACEMENTS, PLATFORMS, canonical_repository, publishable_version
 from .evidence import (
     IDENTITY_CONFLICT_STATES, fresh_timestamp, positive_state, scoped_component,
     display_date, effective_category, effective_observation_components,
     expected_observation_components, parse_time, source_is_confirmed_archived, utc_now, verified_package_labels,
 )
+from .winget import submission_url
 
 ACTIVE_DAYS = 180
 RECENT_DAYS = 365
@@ -80,6 +81,17 @@ def links_for(client: dict[str, Any], record: dict[str, Any], now: dt.datetime |
         return client.get("repository_url", ""), ""
 
     source = scoped_component(client, record, "source")
+    if source_type == "winget_history":
+        success = parse_time(source.get("last_success_at"))
+        if source.get("state") == "ok" and success and success <= (now or utc_now()):
+            return submission_url(client["winget_history"]["pull_number"]), ""
+        return "", ""
+    if "historical_source_owner_id" in client:
+        full_name = source.get("full_name")
+        success = parse_time(source.get("last_success_at"))
+        if positive_state("source", source.get("state")) and canonical_repository(full_name) and success and success <= (now or utc_now()):
+            return f"https://github.com/{full_name}", ""
+        return "", ""
     if source.get("state") == "identity_mismatch":
         return "", ""
     download = client.get("download_url", "") if source else ""
@@ -258,6 +270,11 @@ def component_warning(component_name: str, component: dict[str, Any]) -> str | N
         return f"{component_name}核验结果不明确；保留已配置入口。{pending}"
     state = component.get("state")
     messages = {
+        ("WinGet 历史记录", "missing"): "原作者提交记录或该提交中的安装清单暂不可用。",
+        ("WinGet 历史记录", "identity_mismatch"): "原作者、合并记录或安装清单与已核验证据不一致，历史版本待确认。",
+        ("历史源码", "missing"): "原作者历史源码仓库暂不可用。",
+        ("历史源码", "disabled"): "原作者历史源码仓库已关闭。",
+        ("历史源码", "identity_mismatch"): "历史源码仓库或所有者身份已变化，原官方来源待确认。",
         ("项目来源", "missing"): "项目来源暂不可用；保留已配置入口。",
         ("项目来源", "disabled"): "项目来源已关闭；保留已配置入口。",
         ("项目来源", "identity_mismatch"): "项目身份与已确认记录不一致；下载入口已隐藏。",
@@ -351,6 +368,8 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
             repository, download = row.repository, row.download
             if category == "legacy":
                 source_label = "原官方仓库" if client["source_type"] == "github" else "原项目"
+                if client["source_type"] == "winget_history":
+                    source_label = "作者提交记录"
             else:
                 source_host = urllib.parse.urlparse(repository).hostname if repository else None
                 source_label = "官方仓库" if client["source_type"] == "github" or source_host == "github.com" else "官网"
@@ -390,6 +409,10 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
             "historical_release": "历史版本",
             "core_evidence": "内核说明",
         }
+        if client["source_type"] == "winget_history":
+            component_labels["source"] = "WinGet 历史记录"
+        elif "historical_source_owner_id" in client:
+            component_labels["source"] = "历史源码"
         for component_key in effective_observation_components(client, record):
             component_label = component_labels[component_key]
             component = scoped_component(client, record, component_key)
@@ -420,18 +443,24 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
         if rendered_category == "legacy":
             historical = scoped_component(client, record, "historical_release") if client.get("historical_release") else {}
             historical_version = historical.get("tag")
+            version_title = "已核验历史版本" if client.get("historical_release") else "最后版本"
+            if client["source_type"] == "winget_history" and repository:
+                source = scoped_component(client, record, "source")
+                historical_version = source["manifest"]["version"]
+                fresh = source.get("observation_state") == "fresh" and fresh_timestamp(parse_time(source.get("last_success_at")), current)
+                version_title = "已核验 Windows 历史版本" if fresh else "上次核验的 Windows 历史版本"
             if not historical_version and source_is_confirmed_archived(client, record):
                 release = scoped_component(client, record, "release")
                 if positive_state("release", release.get("state")):
                     historical_version = release.get("version")
             archives = client.get("third_party_archives", [])
             if repository:
-                lines.append(f"- 原官方来源：{markdown_link(repository, repository)}")
+                title = "原作者 WinGet 记录" if client["source_type"] == "winget_history" else "原官方来源"
+                lines.append(f"- {title}：{markdown_link(repository, repository)}")
             if download:
                 lines.append(f"- 原官方下载：{markdown_link(download, download)}")
             if rendered_version := version_label(historical_version):
-                label = "已核验历史版本" if client.get("historical_release") else "最后版本"
-                lines.append(f"- {label}：{rendered_version}")
+                lines.append(f"- {version_title}：{rendered_version}")
                 if packages := release_package_line(client, record, current):
                     lines.append(packages)
             if note_text:

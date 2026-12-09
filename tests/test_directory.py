@@ -2159,6 +2159,11 @@ class RenderTests(unittest.TestCase):
                 release["release_id"] = 1
                 record["source"]["repo_id"] = client["official_repo_id"]
                 set_package_evidence(client, release)
+            if client.get("winget_history"):
+                record["source"]["manifest"] = dict(client["winget_history"])
+            if client.get("historical_source_owner_id"):
+                record["source"].update(state="archived", full_name=client["github_repo"],
+                                        repo_id=client["official_repo_id"], owner_id=client["historical_source_owner_id"])
             if client.get("core_evidence") or client.get("app_store_core_patterns"):
                 record["core_evidence"] = {
                     "scope": d.core_evidence_scope(client),
@@ -2227,9 +2232,9 @@ class RenderTests(unittest.TestCase):
     def test_unverified_legacy_mirror_not_main_download(self):
         observations = self.base_observations()
         text = d.render_readme(self.clients, observations, NOW)
-        row = next(line for line in text.splitlines() if line.startswith("| Clash for Windows |"))
+        row = next(line for line in text.splitlines() if line.startswith("| ClashX |"))
         self.assertTrue(row.rstrip().endswith("| — | — |"))
-        detail = text.split("### Clash for Windows\n", 1)[1].split("\n### ", 1)[0]
+        detail = text.split("### ClashX\n", 1)[1].split("\n### ", 1)[0]
         self.assertIn("- 第三方下载：", detail)
         self.assertIn("第三方下载仅作历史资料，未与原官方版本核对。", text)
         self.assertNotIn("第三方历史资料", text)

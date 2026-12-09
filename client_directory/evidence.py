@@ -77,8 +77,12 @@ def source_scope(client: dict[str, Any]) -> str:
     payload: dict[str, Any] = {"v": EVIDENCE_SCOPE_VERSION, "component": "source", "source_type": source_type}
     if source_type == "github":
         payload.update(official_repo_id=client["official_repo_id"])
+        if "historical_source_owner_id" in client:
+            payload["historical_source_owner_id"] = client["historical_source_owner_id"]
         if client.get("github_discovery"):
             payload["github_discovery"] = client["github_discovery"]
+    elif source_type == "winget_history":
+        payload["winget_history"] = client["winget_history"]
     elif source_type == "app_store":
         payload.update(app_store_id=str(client["app_store_id"]), app_store_seller=client["app_store_seller"])
     else:
@@ -318,6 +322,14 @@ def scoped_component(client: dict[str, Any], record: dict[str, Any], name: str) 
     """Read only evidence belonging to this catalog configuration."""
     component = record.get(name)
     if isinstance(component, dict) and component.get("scope") == component_scope(client, name):
+        if name == "source" and positive_state(name, component.get("state")):
+            if client.get("source_type") == "winget_history" and (
+                    component.get("state") != "ok" or component.get("manifest") != client["winget_history"]):
+                return {}
+            if "historical_source_owner_id" in client and (
+                    component.get("repo_id") != client["official_repo_id"]
+                    or component.get("owner_id") != client["historical_source_owner_id"]):
+                return {}
         # A stricter package policy requires fresh evidence. Its release ID still
         # belongs to the same repository and must continue to guard against tag reuse.
         if name == "release" and client.get("release_packages") and component.get("state") == "ok":
