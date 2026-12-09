@@ -25,9 +25,32 @@
         "scope": "sha256:b810c04018aae749a6af7af58dbca28b6903dd892c149505e686489243cf5556",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-26T13:40:34Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 678716433
+        "observed_at": "2026-12-09T09:54:00Z",
+        "last_success_at": "2026-12-09T09:54:00Z",
+        "repo_id": 678716433,
+        "package_examples": {
+          "macOS": {
+            "id": 794960618,
+            "name": "FlClash-0.9.5-macos-amd64.dmg",
+            "size": 59803256
+          },
+          "Windows": {
+            "id": 794960605,
+            "name": "FlClash-0.9.5-windows-amd64-portable.zip",
+            "size": 69287213
+          },
+          "Android": {
+            "id": 794960604,
+            "name": "FlClash-0.9.5-android-amd64.apk",
+            "size": 63682033
+          },
+          "Linux": {
+            "id": 794960603,
+            "name": "FlClash-0.9.5-linux-amd64.AppImage",
+            "size": 69563584
+          }
+        },
+        "package_scope": "sha256:dcc28a5f107a40d413a35c80df410f41ed056e45b59b24761bced9d120ca2a0d"
       },
       "core_evidence": {
         "state": "ok",
@@ -69,9 +92,27 @@
         "scope": "sha256:aea21026dc65aa8eca5dc055b335403dda6bbfe4302033c817339bf8d6fa8f9f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-03T11:45:05Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 721767116
+        "observed_at": "2026-12-09T09:54:00Z",
+        "last_success_at": "2026-12-09T09:54:00Z",
+        "repo_id": 721767116,
+        "package_examples": {
+          "macOS": {
+            "id": 705104347,
+            "name": "Clash.Verge_2.5.10_aarch64.dmg",
+            "size": 80769307
+          },
+          "Windows": {
+            "id": 705104731,
+            "name": "Clash.Verge_2.5.10_arm64-setup.exe",
+            "size": 53759493
+          },
+          "Linux": {
+            "id": 705089312,
+            "name": "Clash.Verge-2.5.10-1.aarch64.rpm",
+            "size": 99578034
+          }
+        },
+        "package_scope": "sha256:1893e7b000796e219934c3fa4fe7ceac9c4fc868dcc9c99cce66d747404e3196"
       },
       "core_evidence": {
         "state": "ok",
@@ -342,12 +383,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-09T09:06:34Z",
+        "last_activity_at": "2026-12-09T09:47:00Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T09:20:38Z",
-        "last_success_at": "2026-12-09T09:20:38Z",
+        "observed_at": "2026-12-09T09:54:00Z",
+        "last_success_at": "2026-12-09T09:54:00Z",
         "confirmed_archived": false
       },
       "release": {
@@ -359,15 +400,33 @@
         "scope": "sha256:46a12bead5118ca8aa64a064869a8cd770faf158ceac067c0dca2037e6463439",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-10-31T19:48:38Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 716838500
+        "observed_at": "2026-12-09T09:54:00Z",
+        "last_success_at": "2026-12-09T09:54:00Z",
+        "repo_id": 716838500,
+        "package_examples": {
+          "macOS": {
+            "id": 694923228,
+            "name": "Clash.Nyanpasu_2.0.1_aarch64.dmg",
+            "size": 122471621
+          },
+          "Windows": {
+            "id": 694922811,
+            "name": "Clash.Nyanpasu_2.0.1_aarch64_fixed-webview_portable.zip",
+            "size": 364616375
+          },
+          "Linux": {
+            "id": 694921977,
+            "name": "Clash.Nyanpasu-2.0.1-1.aarch64.rpm",
+            "size": 134040318
+          }
+        },
+        "package_scope": "sha256:31d4798d00392ed0fb3c82021dcd98861e7775d0359afea6d3608664050177ac"
       },
       "core_evidence": {
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/e97bd861f79848d0d37f6c712e1a07f5767a2afa/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/1a8150727e3c1a61ce475cde35be1ce9d4f609eb/backend/tauri/tauri.conf.json",
             "sha256": "87a3170cf5e63c5b5e6b8aa9bc9b0627ce7f35c75f1cdb91b842bc6dafff7f78"
           }
         ],
@@ -381,8 +440,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-09T09:20:38Z",
-        "observed_at": "2026-12-09T09:20:38Z"
+        "last_success_at": "2026-12-09T09:54:00Z",
+        "observed_at": "2026-12-09T09:54:00Z"
       }
     },
     "clash-party": {
@@ -599,9 +658,32 @@
         "scope": "sha256:042e7d1b6adb0c8b6d4db3757751d13360fbac485c763f6b3a16f1f3fd4b2539",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-02T07:44:15Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 1088809592
+        "observed_at": "2026-12-09T09:54:00Z",
+        "last_success_at": "2026-12-09T09:54:00Z",
+        "repo_id": 1088809592,
+        "package_examples": {
+          "macOS": {
+            "id": 818232016,
+            "name": "Bettbox-1.20.3-macos-amd64-standard.dmg",
+            "size": 74667953
+          },
+          "Windows": {
+            "id": 818231988,
+            "name": "Bettbox-1.20.3-windows-amd64-compatible-portable.zip",
+            "size": 50303026
+          },
+          "Android": {
+            "id": 818231999,
+            "name": "Bettbox-1.20.3-android-arm64-v8a.apk",
+            "size": 48292807
+          },
+          "Linux": {
+            "id": 818232001,
+            "name": "Bettbox-1.20.3-linux-amd64-compatible-standard.AppImage",
+            "size": 63354048
+          }
+        },
+        "package_scope": "sha256:290da7904f5bede62e7c129429d8b31d4dde3a5796b5859dc67054b3f2ae01a7"
       },
       "core_evidence": {
         "state": "ok",
@@ -630,12 +712,12 @@
         "repo_id": 1262202400,
         "owner_id": 85885147,
         "full_name": "Asterisk4Magisk/AsteriskMETA",
-        "last_activity_at": "2026-12-09T07:01:19Z",
+        "last_activity_at": "2026-12-09T09:23:45Z",
         "scope": "sha256:8ade34b910b17740edcf145aadfb2b9f8e6994ea9bad5a670fd91760aff0ecc3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T07:43:09Z",
-        "last_success_at": "2026-12-09T07:43:09Z",
+        "observed_at": "2026-12-09T09:54:00Z",
+        "last_success_at": "2026-12-09T09:54:00Z",
         "confirmed_archived": false
       },
       "release": {
@@ -668,7 +750,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/4f858bd08523b56bd4fcc4c8f26881221d0c90aa/app/build.gradle.kts",
+            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/3bb4e21fb5578d973e66e6eb180ffa9f9b643e66/app/build.gradle.kts",
             "sha256": "54493d8ed8a16fe030404d62b8d2b3ac3accd3e661600fe4e98ae2d9d8cd3972"
           }
         ],
@@ -677,8 +759,8 @@
         "scope": "sha256:3ded82275b3579a8557fea9bade166557a7efcec5272ebabe4b0f6f3611ddee1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-09T07:43:09Z",
-        "observed_at": "2026-12-09T07:43:09Z"
+        "last_success_at": "2026-12-09T09:54:00Z",
+        "observed_at": "2026-12-09T09:54:00Z"
       }
     },
     "hiddify": {
@@ -705,9 +787,37 @@
         "scope": "sha256:866075ff72d1f1677b7c926dcd10d14b47546527ee4a2d0950fdde33cd23c50b",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "observed_at": "2026-11-22T21:38:09Z",
-        "repo_id": 643504282
+        "last_success_at": "2026-12-09T09:54:00Z",
+        "observed_at": "2026-12-09T09:54:00Z",
+        "repo_id": 643504282,
+        "package_examples": {
+          "macOS": {
+            "id": 766742708,
+            "name": "Hiddify-MacOS-Installer.pkg",
+            "size": 125540614
+          },
+          "Windows": {
+            "id": 766742720,
+            "name": "Hiddify-Windows-Portable-x64.zip",
+            "size": 70480719
+          },
+          "Android": {
+            "id": 766742724,
+            "name": "Hiddify-Android-arm64.apk",
+            "size": 67260345
+          },
+          "iOS IPA": {
+            "id": 766742715,
+            "name": "Hiddify-iOS.ipa",
+            "size": 117699653
+          },
+          "Linux": {
+            "id": 766742731,
+            "name": "Hiddify-Debian-arm64.deb",
+            "size": 54700510
+          }
+        },
+        "package_scope": "sha256:c17467c32e3f6b2dadc11b47a9c7af2a0f14fdf6507c1ae1a7185654ce516020"
       },
       "core_evidence": {
         "state": "ok",
@@ -903,9 +1013,17 @@
         "scope": "sha256:fe9888e0b47eb52aa6dd1b262a0b1fc7b912ef195f26ef185773433df785309b",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-10-07T03:24:17Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 609535399
+        "observed_at": "2026-12-09T09:54:00Z",
+        "last_success_at": "2026-12-09T09:54:00Z",
+        "repo_id": 609535399,
+        "package_examples": {
+          "Android": {
+            "id": 352906288,
+            "name": "NekoBox-1.4.2-arm64-v8a.apk",
+            "size": 15252519
+          }
+        },
+        "package_scope": "sha256:74b7ccc5a713fea351f6e0407003c0ca6abbd3a175b8f0e26915e8043ac52ea8"
       },
       "core_evidence": {
         "state": "ok",
@@ -1148,9 +1266,37 @@
         "scope": "sha256:9211d89c228ddb0377b6dfe44847f46f19c124f4fdcaecac4416b207962445e4",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "observed_at": "2026-12-06T13:03:53Z",
-        "repo_id": 509091576
+        "last_success_at": "2026-12-09T09:54:00Z",
+        "observed_at": "2026-12-09T09:54:00Z",
+        "repo_id": 509091576,
+        "package_examples": {
+          "macOS": {
+            "id": 839526320,
+            "name": "SFM-1.14.8-Apple.pkg",
+            "size": 48733139
+          },
+          "Windows": {
+            "id": 839526725,
+            "name": "SFW-1.14.8-arm64.exe",
+            "size": 118645352
+          },
+          "Android": {
+            "id": 839525457,
+            "name": "SFA-1.14.8-arm64-v8a.apk",
+            "size": 37059327
+          },
+          "iOS DEB": {
+            "id": 839525764,
+            "name": "SFI-1.14.8-iphoneos-arm64.deb",
+            "size": 30419160
+          },
+          "Linux": {
+            "id": 839525798,
+            "name": "SFL-1.14.8-aarch64.pkg.tar.zst",
+            "size": 120005261
+          }
+        },
+        "package_scope": "sha256:6d4437879df06dee3d3ffcf987cef968e07c9fbff39a81a2462066d8fa2b4b7b"
       },
       "core_evidence": {
         "state": "ok",
