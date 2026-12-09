@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check out repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -26,8 +26,8 @@ jobs:
       - name: Run tests
         run: PYTHONPATH=tests python3 -m unittest discover -s tests -v
 
-      - name: Compile scripts
-        run: python3 -m py_compile scripts/build_readme.py scripts/check_commit_identity.py
+      - name: Compile directory modules and scripts
+        run: python3 -m compileall -q client_directory scripts
 
       - name: Verify generated README
         run: python3 scripts/build_readme.py --check

@@ -134,7 +134,8 @@ class TransportEvidenceIntegrationTests(unittest.TestCase):
     def test_rediscovery_confirmation_rejects_changed_id_or_owner(self):
         client = next(c for c in d.load_clients() if c["id"] == "karing")
         name = "KaringX/karing-next"
-        for change in ({"id": 990002}, {"owner": {"id": 999999}}):
+        for change in ({"id": 990002}, {"owner": {"id": 999999}}, {"disabled": True},
+                       {"archived": True}, {"full_name": "KaringX/renamed-during-check"}):
             with self.subTest(change=change):
                 count = 0
 
@@ -153,6 +154,7 @@ class TransportEvidenceIntegrationTests(unittest.TestCase):
                 self.assertFalse(ok)
                 self.assertFalse(out["source"].get("rediscovered_repo"))
                 self.assertNotIn(name, d.links_for(client, out, rediscovery.NOW)[0])
+                self.assertNotEqual(out["github_discovery"].get("observation_state"), "fresh")
 
     def test_app_store_lookup_failure_does_not_renew_auxiliary_success(self):
         client = next(c for c in d.load_clients() if c["id"] == "hako")

@@ -27,6 +27,16 @@ class RefreshWorkflowTests(unittest.TestCase):
         self.assertNotIn("test_directory.ResponseLimitTests", workflow)
         self.assertNotIn("test_response_isolation.ResponseIsolationTests", workflow)
 
+    def test_only_current_completed_audits_reach_the_health_gate(self):
+        workflow = (ROOT / ".github/workflows/refresh-directory.yml").read_text(encoding="utf-8")
+        publish, health = workflow.split("- name: Publish generated changes", 1)[1].split("- name: Enforce audit health")
+        self.assertLess(publish.index("Superseded before publish"), publish.index("No generated directory changes"))
+        for marker in ("Superseded before publish", "Superseded during publish"):
+            early_exit = publish.split(marker, 1)[1].split("exit 0", 1)[0]
+            self.assertIn('echo "superseded=true" >> "$GITHUB_OUTPUT"', early_exit)
+        self.assertIn("steps.audit.outcome == 'success'", health)
+        self.assertIn("steps.publish.outputs.superseded != 'true'", health)
+
 
 if __name__ == "__main__":
     unittest.main()

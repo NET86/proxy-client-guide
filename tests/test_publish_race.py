@@ -38,7 +38,8 @@ class PublishRaceTests(unittest.TestCase):
             git(human, "push", "origin", "HEAD:main")
             trigger_sha = git(human, "rev-parse", "HEAD")
 
-            git(root, "clone", str(remote), str(bot))
+            git(root, "clone", "--depth=1", remote.as_uri(), str(bot))
+            self.assertEqual(git(bot, "rev-parse", "--is-shallow-repository"), "true")
             git(bot, "checkout", "--detach", trigger_sha)
             (human / "clients.json").write_text("human catalog correction\n", encoding="utf-8")
             (human / "README.md").write_text("new human-generated output\n", encoding="utf-8")
@@ -56,7 +57,7 @@ class PublishRaceTests(unittest.TestCase):
             self.assertEqual(git(root, "--git-dir", str(remote), "show", "main:README.md"), "new human-generated output")
 
             # The next run checks out the new main. No retry, rebase or force is needed.
-            git(root, "clone", str(remote), str(fresh))
+            git(root, "clone", "--depth=1", remote.as_uri(), str(fresh))
             git(fresh, "checkout", "--detach", human_sha)
             (fresh / "README.md").write_text("fresh generated output\n", encoding="utf-8")
             git(fresh, "add", "README.md")
