@@ -25,7 +25,7 @@ if not __package__:
 # Keep the established Python entry points available alongside the CLI.
 from client_directory.audit import (
     MAX_AUDIT_WORKERS, MAX_DISCOVERY_CANDIDATES, MAX_DISCOVERY_REQUESTS, MAX_DISCOVERY_SECONDS,
-    CoreRepoIdentityError, app_store_lookup_url, audit, audit_app_store_core_evidence,
+    AuditStats, CoreRepoIdentityError, app_store_lookup_url, audit, audit_app_store_core_evidence,
     audit_app_store_pinned_core_evidence, audit_app_store_release, audit_app_store_source,
     audit_core_evidence, audit_github, audit_github_discovery, discovery_source_identity,
     extract_github_repositories, github_candidate_matches, require_release_schema,
@@ -75,14 +75,29 @@ def main() -> int:
     observations = load_observations(args.observations)
     current = utc_now()
     if args.audit:
-        observations = audit(clients, observations, now=current)
+        stats = AuditStats()
+        observations = audit(clients, observations, now=current, stats=stats)
+        health = observations["health"]
+        summary = [
+            f"成功核验 {health['succeeded_last_run']}/{health['attempted_last_run']} 个客户端。",
+            f"GitHub 通过 HTTP 304 确认仓库元数据未变 {stats.unchanged_repo_checks} 次。",
+        ]
+        if stats.incomplete_clients:
+            summary.append("未完成核验的客户端：" + "、".join(stats.incomplete_clients) + "。")
+        print("\n".join(summary))
+        if destination := os.environ.get("GITHUB_STEP_SUMMARY"):
+            try:
+                with Path(destination).open("a", encoding="utf-8") as handle:
+                    handle.write("\n\n".join(summary) + "\n")
+            except OSError as exc:
+                print(f"Could not write the Actions job summary: {exc}", file=sys.stderr)
     rendered = render_readme(clients, observations, current)
     validate_readme(rendered, clients)
     if args.health_check:
         health_check(clients, observations, current)
     if args.check:
-        existing = args.output.read_text(encoding="utf-8") if args.output.exists() else None
-        if existing != rendered:
+        existing = args.output.read_bytes() if args.output.exists() else None
+        if existing != rendered.encode("utf-8"):
             print(f"{args.output} is not up to date.", file=sys.stderr)
             return 1
         if args.audit:

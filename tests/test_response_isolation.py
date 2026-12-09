@@ -1,6 +1,7 @@
 """Synthetic HTTP fixtures; no external requests or production data writes."""
 import argparse
 import copy
+import contextlib
 import datetime as dt
 import http.client
 import io
@@ -76,6 +77,12 @@ class ResponseIsolationTests(unittest.TestCase):
                         with self.assertRaises(type(error)):
                             request("https://example.invalid/response")
 
+    def test_json_decoder_depth_error_is_an_observation_error(self):
+        with patch.object(transport, "_open_request", return_value=self.json_response({})), \
+             patch.object(transport.json, "loads", side_effect=RecursionError):
+            with self.assertRaisesRegex(d.ObservationError, "nesting limit"):
+                d.request_json("https://example.invalid/response")
+
     def test_text_charset_success_still_decodes_and_replaces_invalid_bytes(self):
         for body, charset, expected in ((b"caf\xe9", "iso-8859-1", "caf\u00e9"), (b"x\xff", "utf-8", "x\ufffd")):
             with self.subTest(charset=charset):
@@ -109,7 +116,7 @@ class ResponseIsolationTests(unittest.TestCase):
                         if url == repo_url or url == f"https://api.github.com/repositories/{client['official_repo_id']}":
                             if client is bad and mode.startswith("json-"):
                                 return self.response(self.bad_wire(mode.removeprefix("json-")))
-                            return self.json_response(helpers.repo(client, id=-1 if client is conflict else client["official_repo_id"], pushed_at=d.iso(later)))
+                            return self.json_response(helpers.repo(client, id=1 if client is conflict else client["official_repo_id"], pushed_at=d.iso(later)))
                         if url.startswith(repo_url + "/commits/"):
                             return self.json_response({"sha": "a" * 40})
                         if url == repo_url + "/releases/latest":
@@ -130,8 +137,13 @@ class ResponseIsolationTests(unittest.TestCase):
                             return self.text_response(helpers.evidence(url).encode())
                     raise AssertionError(f"Unexpected fixture URL: {url}")
                 args = argparse.Namespace(catalog=home / "clients.json", observations=observations, output=output, audit=True, check=False, health_check=False)
-                with patch.object(d, "parse_args", return_value=args), patch.object(d, "load_clients", return_value=clients), patch.object(d, "utc_now", return_value=later), patch.object(transport, "_open_request", side_effect=opener):
+                summary = home / "summary.md"
+                with contextlib.redirect_stdout(io.StringIO()), patch.dict(d.os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}), patch.object(d, "parse_args", return_value=args), patch.object(d, "load_clients", return_value=clients), patch.object(d, "utc_now", return_value=later), patch.object(transport, "_open_request", side_effect=opener):
                     self.assertEqual(d.main(), 0)
+                report = summary.read_text(encoding="utf-8")
+                self.assertIn("1/3", report)
+                self.assertIn("clashx-meta、clash-verge-rev", report)
+                self.assertNotIn("flclash", report)
                 saved = json.loads(observations.read_text(encoding="utf-8"))
                 self.assertTrue(output.exists())
                 self.assertEqual(saved["clients"][good["id"]]["release"]["version"], "v2")

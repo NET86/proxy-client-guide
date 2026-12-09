@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import datetime as dt
+import re
 from collections import Counter
 from dataclasses import dataclass
 import urllib.parse
 from typing import Any
 
-from .catalog import CATEGORY_ORDER, PLATFORMS
+from .catalog import BLOCKED_TEXT, CATEGORY_ORDER, FORBIDDEN_AUTOMATIC_REPLACEMENTS, PLATFORMS, publishable_version
 from .evidence import (
     IDENTITY_CONFLICT_STATES, fresh_timestamp, positive_state, scoped_component,
     display_date, effective_category, effective_observation_components,
@@ -34,8 +35,6 @@ CATEGORY_TITLES = {
     "proprietary": "闭源客户端",
     "legacy": "历史项目",
 }
-BLOCKED_TEXT = ("orymi.net", "starlinkboost.com", "高速机场推荐")
-FORBIDDEN_AUTOMATIC_REPLACEMENTS = ("flclashx", "slothclash", "clashfest")
 
 
 def activity_status(client: dict[str, Any], record: dict[str, Any], now: dt.datetime | None = None) -> tuple[str, str]:
@@ -118,6 +117,16 @@ def icon(value: bool) -> str:
 
 def markdown_link(label: str, url: str) -> str:
     return f"[{label}]({url})" if url else "—"
+
+
+def version_label(value: object) -> str | None:
+    if not publishable_version(value):
+        return None
+    if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.+-]*", value) and not value.lower().startswith("www."):
+        return value
+    longest = max((len(run) for run in re.findall(r"`+", value)), default=0)
+    fence = "`" * (longest + 1)
+    return f"{fence} {value} {fence}"
 
 
 def status_display(status: str) -> str:
@@ -412,21 +421,19 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
             lines.append("- 内核：未确认")
         if rendered_category == "legacy":
             historical = scoped_component(client, record, "historical_release") if client.get("historical_release") else {}
-            historical_version = "未确认"
-            if historical.get("tag"):
-                historical_version = str(historical["tag"])
-            elif source_is_confirmed_archived(client, record):
+            historical_version = historical.get("tag")
+            if not historical_version and source_is_confirmed_archived(client, record):
                 release = scoped_component(client, record, "release")
-                if release.get("version") and positive_state("release", release.get("state")):
-                    historical_version = str(release["version"])
+                if positive_state("release", release.get("state")):
+                    historical_version = release.get("version")
             archives = client.get("third_party_archives", [])
             if repository:
                 lines.append(f"- 原官方来源：{markdown_link(repository, repository)}")
             if download:
                 lines.append(f"- 原官方下载：{markdown_link(download, download)}")
-            if historical_version != "未确认":
+            if rendered_version := version_label(historical_version):
                 label = "已核验历史版本" if client.get("historical_release") else "最后版本"
-                lines.append(f"- {label}：{historical_version}")
+                lines.append(f"- {label}：{rendered_version}")
             if note_text:
                 lines.append(f"- 说明：{note_text}")
             if archives:
@@ -437,10 +444,10 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
         else:
             release = scoped_component(client, record, "release")
             version_text = "待确认"
-            if release.get("version") and release.get("published_at"):
-                published = parse_time(release.get("published_at"))
-                published_label = display_date(published).isoformat() if published else str(release["published_at"])
-                version_text = f"{release['version']}（{published_label}）"
+            published = parse_time(release.get("published_at"))
+            rendered_version = version_label(release.get("version"))
+            if rendered_version and published:
+                version_text = f"{rendered_version}（{display_date(published).isoformat()}）"
             lines.extend([
                 f"- 官方来源：{markdown_link(repository, repository) if repository else '待确认'}",
                 f"- 下载：{markdown_link(download, download) if download else '待确认'}",

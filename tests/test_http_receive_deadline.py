@@ -143,6 +143,16 @@ class ReceiveDeadlineTests(unittest.TestCase):
         self.assertIsInstance(error, OSError)
         self.assertIn("Incomplete", str(error))
 
+    def test_normal_metadata_reads_bound_continuously_arriving_headers_and_body(self):
+        head = b"HTTP/1.1 200 OK\r\nContent-Length: 70\r\n\r\n"
+        for start in (0, len(head)):
+            with self.subTest(start=start):
+                result, error, elapsed, _ = self.exercise(
+                    head + b"x" * 70, tick=1.0, slow_after=start, budgeted=False)
+                self.assertIsNone(result)
+                self.assertIsInstance(error, (TimeoutError, d.urllib.error.URLError))
+                self.assertLessEqual(elapsed, 45.0)
+
 
 if __name__ == "__main__":
     unittest.main()

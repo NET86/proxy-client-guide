@@ -790,7 +790,7 @@ class AuditTests(unittest.TestCase):
                 return {"sha": "a" * 40}
             if "/releases/latest" in url:
                 return self.release()
-            return self.repo(client, id=-1)
+            return self.repo(client, id=1)
         out, issues, ok = d.audit_github(client, {}, None, NOW, api, self.evidence)
         self.assertFalse(ok)
         self.assertEqual(out["source"]["state"], "identity_mismatch")
@@ -803,12 +803,12 @@ class AuditTests(unittest.TestCase):
                 return {"sha": "a" * 40}
             if "/releases/latest" in url:
                 return self.release()
-            return self.repo(client, owner={"id": -1}, full_name="new-owner/FlClash")
+            return self.repo(client, owner={"id": 321}, full_name="new-owner/FlClash")
         out, issues, ok = d.audit_github(client, {}, None, NOW, api, self.evidence)
         self.assertTrue(ok)
         self.assertEqual(issues, [])
         self.assertEqual(out["source"]["state"], "ok")
-        self.assertEqual(out["source"]["owner_id"], -1)
+        self.assertEqual(out["source"]["owner_id"], 321)
         self.assertEqual(out["source"]["full_name"], "new-owner/FlClash")
 
     def test_repo_canonical_name_change_updates_rendered_links(self):
@@ -818,7 +818,7 @@ class AuditTests(unittest.TestCase):
                 return {"sha": "a" * 40}
             if "/releases/latest" in url:
                 return self.release()
-            return self.repo(client, owner={"id": -1}, full_name="new-owner/FlClash")
+            return self.repo(client, owner={"id": 321}, full_name="new-owner/FlClash")
         out, _, ok = d.audit_github(client, {}, None, NOW, api, self.evidence)
         self.assertTrue(ok)
         repository, download = d.links_for(client, out, NOW)
@@ -883,7 +883,7 @@ class AuditTests(unittest.TestCase):
             if url == f"https://api.github.com/repos/{client['github_repo']}":
                 return None
             if url == f"https://api.github.com/repositories/{client['official_repo_id']}":
-                return self.repo(client, id=-1)
+                return self.repo(client, id=1)
             self.fail(f"unexpected API URL: {url}")
         out, issues, ok = d.audit_github(client, {}, None, NOW, api, self.evidence)
         self.assertFalse(ok)
