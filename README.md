@@ -96,7 +96,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/appshubcc/Bettbox](https://github.com/appshubcc/Bettbox)
 - 下载：[https://github.com/appshubcc/Bettbox/releases](https://github.com/appshubcc/Bettbox/releases)
-- 版本：v1.20.3（2026-12-02）
+- 版本：v1.20.4（2026-12-09）
 - 本版已核验发布包：macOS / Windows / Android / Linux
 
 <a name="client-hako"></a>

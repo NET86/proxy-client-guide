@@ -8,12 +8,12 @@
         "repo_id": 678716433,
         "owner_id": 361377415,
         "full_name": "concord-net/FlClash",
-        "last_activity_at": "2026-12-09T11:34:18Z",
+        "last_activity_at": "2026-12-09T13:11:58Z",
         "scope": "sha256:57603ccb6b4313954bad34fbefa67748e7704ddee845f950f4f3b673187f7006",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T11:34:47Z",
-        "last_success_at": "2026-12-09T11:34:47Z",
+        "observed_at": "2026-12-09T13:21:04Z",
+        "last_success_at": "2026-12-09T13:21:04Z",
         "confirmed_archived": false
       },
       "release": {
@@ -56,7 +56,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/concord-net/FlClash/deba70d80d2af509171f9c6465de9d14719f0399/core/config.go",
+            "url": "https://raw.githubusercontent.com/concord-net/FlClash/3a209900f81149df978c3daa5052bc05b38975d1/core/config.go",
             "sha256": "3ecb23c30490470325fa3436e6789b309e0387f5212a2820b9430d7521b0770d"
           }
         ],
@@ -65,8 +65,8 @@
         "scope": "sha256:6bf785a1ced89cbed246238daea2abb4b1463881d3eb071529bcb06d8e3fd75d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "observed_at": "2026-11-29T13:05:48Z"
+        "last_success_at": "2026-12-09T13:21:04Z",
+        "observed_at": "2026-12-09T13:21:04Z"
       }
     },
     "clash-verge-rev": {
@@ -75,12 +75,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-12-09T02:57:33Z",
+        "last_activity_at": "2026-12-09T13:11:36Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T06:32:13Z",
-        "last_success_at": "2026-12-09T06:32:13Z",
+        "observed_at": "2026-12-09T13:21:04Z",
+        "last_success_at": "2026-12-09T13:21:04Z",
         "confirmed_archived": false
       },
       "release": {
@@ -383,12 +383,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-09T10:36:24Z",
+        "last_activity_at": "2026-12-09T11:55:43Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T11:34:47Z",
-        "last_success_at": "2026-12-09T11:34:47Z",
+        "observed_at": "2026-12-09T13:21:04Z",
+        "last_success_at": "2026-12-09T13:21:04Z",
         "confirmed_archived": false
       },
       "release": {
@@ -426,7 +426,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/25eda09e7e714203a62c4f4936bf5de634ec8661/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/fbe09d55c3ea7b94662c01aff3138028c1a7a971/backend/tauri/tauri.conf.json",
             "sha256": "87a3170cf5e63c5b5e6b8aa9bc9b0627ce7f35c75f1cdb91b842bc6dafff7f78"
           }
         ],
@@ -440,8 +440,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-09T11:34:47Z",
-        "observed_at": "2026-12-09T11:34:47Z"
+        "last_success_at": "2026-12-09T13:21:04Z",
+        "observed_at": "2026-12-09T13:21:04Z"
       }
     },
     "clash-party": {
@@ -450,12 +450,12 @@
         "repo_id": 836976013,
         "owner_id": 181477152,
         "full_name": "mihomo-party-org/clash-party",
-        "last_activity_at": "2026-12-09T05:23:08Z",
+        "last_activity_at": "2026-12-09T12:59:59Z",
         "scope": "sha256:9812e1fa09efc3deaf6302785129fb60e57f2631f52559d22ced794ab780b986",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T06:32:13Z",
-        "last_success_at": "2026-12-09T06:32:13Z",
+        "observed_at": "2026-12-09T13:21:04Z",
+        "last_success_at": "2026-12-09T13:21:04Z",
         "confirmed_archived": false
       },
       "release": {
@@ -494,11 +494,11 @@
         "scope": "sha256:66275462b3789475b7cc6edce3d0244488598c8c1fb1517cd4dd570a53ec7a0e",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T06:32:13Z",
-        "last_success_at": "2026-12-09T06:32:13Z",
+        "observed_at": "2026-12-09T13:21:04Z",
+        "last_success_at": "2026-12-09T13:21:04Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/mihomo-party-org/clash-party/793162caecf4eaeafd60e89e395f0cfeeb639b8a/README.md",
+            "url": "https://raw.githubusercontent.com/mihomo-party-org/clash-party/623ebd68f7fcb3f94eed9e3ff0a3f262a9cc702d/README.md",
             "sha256": "b0765998e798cdb43048b1a09ff0d7bd6b4ee6e262fdcedc3267f3a051669974"
           }
         ],
@@ -641,59 +641,59 @@
         "repo_id": 1088809592,
         "owner_id": 197630331,
         "full_name": "appshubcc/Bettbox",
-        "last_activity_at": "2026-12-08T13:56:28Z",
+        "last_activity_at": "2026-12-09T11:36:36Z",
         "scope": "sha256:97360f56419b3ed41fe10f6a1c57e3e56fb4e1b7118fd46a81269abef008dd64",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-08T21:49:50Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
+        "observed_at": "2026-12-09T13:21:04Z",
+        "last_success_at": "2026-12-09T13:21:04Z",
         "confirmed_archived": false
       },
       "release": {
         "state": "ok",
-        "version": "v1.20.3",
-        "published_at": "2026-12-01T16:26:08Z",
-        "release_id": 465054938,
+        "version": "v1.20.4",
+        "published_at": "2026-12-09T12:14:59Z",
+        "release_id": 475135850,
         "asset_count": 35,
         "scope": "sha256:042e7d1b6adb0c8b6d4db3757751d13360fbac485c763f6b3a16f1f3fd4b2539",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T09:54:00Z",
-        "last_success_at": "2026-12-09T09:54:00Z",
+        "observed_at": "2026-12-09T13:21:04Z",
+        "last_success_at": "2026-12-09T13:21:04Z",
         "repo_id": 1088809592,
         "package_examples": {
           "macOS": {
-            "id": 818232016,
-            "name": "Bettbox-1.20.3-macos-amd64-standard.dmg",
-            "size": 74667953
+            "id": 855244869,
+            "name": "Bettbox-1.20.4-macos-amd64-standard.dmg",
+            "size": 75214616
           },
           "Windows": {
-            "id": 818231988,
-            "name": "Bettbox-1.20.3-windows-amd64-compatible-portable.zip",
-            "size": 50303026
+            "id": 855244882,
+            "name": "Bettbox-1.20.4-windows-amd64-compatible-portable.zip",
+            "size": 50556304
           },
           "Android": {
-            "id": 818231999,
-            "name": "Bettbox-1.20.3-android-arm64-v8a.apk",
-            "size": 48292807
+            "id": 855244875,
+            "name": "Bettbox-1.20.4-android-arm64-v8a.apk",
+            "size": 48542935
           },
           "Linux": {
-            "id": 818232001,
-            "name": "Bettbox-1.20.3-linux-amd64-compatible-standard.AppImage",
-            "size": 63354048
+            "id": 855244871,
+            "name": "Bettbox-1.20.4-linux-amd64-compatible-standard.AppImage",
+            "size": 63612096
           }
         },
-        "package_scope": "sha256:290da7904f5bede62e7c129429d8b31d4dde3a5796b5859dc67054b3f2ae01a7"
+        "package_scope": "sha256:0fa5441e01dfd170eda6f2ac4627574ee125191ef7cefe1be6a4f2ceb7884a20"
       },
       "core_evidence": {
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/acf2dec2e869bda67d9c548bca2be69da0cd1339/core/go.mod",
-            "sha256": "88214ea6bddd1f73f778d8e4edad9199ddbb09b6ecb5973015d9c4520f060e08"
+            "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/5ddc7f0f8d041179435c34584c7caf422c345044/core/go.mod",
+            "sha256": "6de7e6b5e9d2070a9f8c1e5eaa959bf1fac7f264364a788d627d3a57d7ef9169"
           },
           {
-            "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/acf2dec2e869bda67d9c548bca2be69da0cd1339/core/Clash.Meta/go.mod",
+            "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/5ddc7f0f8d041179435c34584c7caf422c345044/core/Clash.Meta/go.mod",
             "sha256": "933d7e550f773dfcf61bf28c9e528e0d30fc4ea18c51dbf323bfa503bec83760"
           }
         ],
@@ -702,8 +702,8 @@
         "scope": "sha256:41f674e3b0315ef564168abfdcc031346eb51e467e5b8a92b9e347bb49ce1461",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-09T07:43:09Z",
-        "observed_at": "2026-12-09T07:43:09Z"
+        "last_success_at": "2026-12-09T13:21:04Z",
+        "observed_at": "2026-12-09T13:21:04Z"
       }
     },
     "asteriskmeta": {
