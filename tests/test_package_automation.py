@@ -116,6 +116,29 @@ class PackageAutomationTests(unittest.TestCase):
             record["source"]["state"] = "identity_mismatch"
             self.assertEqual(report.links_for(client, record), ("", ""))
 
+    def test_archived_client_shows_last_package_and_restores_current_label_on_reactivation(self):
+        client = self.clients["nekobox-android"]
+        source = self.helper.scoped_source(client, state="archived", confirmed_archived=True)
+        record = {"source": source, "release": self.helper.scoped_release(client)}
+        observations = {"clients": {client["id"]: record}}
+
+        def fields():
+            page = report.render_readme([client], observations, NOW)
+            return page.split("### NekoBox for Android\n", 1)[1].split("\n## ", 1)[0].splitlines()
+
+        historical = "- 上次已核验发布包：Android"
+        current = "- 本版已核验发布包：Android"
+        self.assertIn("- 最后版本：v10", fields())
+        self.assertIn(historical, fields())
+        self.assertNotIn(current, fields())
+        for component in ("source", "release"):
+            with self.subTest(component=component), patch.dict(record[component], {"state": "identity_mismatch"}):
+                self.assertNotIn(historical, fields())
+                self.assertNotIn(current, fields())
+        source.update(state="ok", confirmed_archived=False)
+        self.assertIn(current, fields())
+        self.assertNotIn(historical, fields())
+
 
 class PartialPublicationTests(unittest.TestCase):
     def setUp(self):

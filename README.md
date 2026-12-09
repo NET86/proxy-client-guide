@@ -376,6 +376,7 @@
 - 原官方来源：[https://github.com/MatsuriDayo/NekoBoxForAndroid](https://github.com/MatsuriDayo/NekoBoxForAndroid)
 - 原官方下载：[https://github.com/MatsuriDayo/NekoBoxForAndroid/releases](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases)
 - 最后版本：1.4.2
+- 上次已核验发布包：Android
 - 说明：Google Play 版本自 2024 年 5 月起不再由原项目维护；GitHub 官方仓库已归档，已自动归入历史项目。
 
 ## 核验规则

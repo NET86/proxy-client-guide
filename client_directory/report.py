@@ -432,6 +432,8 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
             if rendered_version := version_label(historical_version):
                 label = "已核验历史版本" if client.get("historical_release") else "最后版本"
                 lines.append(f"- {label}：{rendered_version}")
+                if packages := release_package_line(client, record, current):
+                    lines.append(packages)
             if note_text:
                 lines.append(f"- 说明：{note_text}")
             if archives:
