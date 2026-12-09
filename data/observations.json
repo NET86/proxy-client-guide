@@ -492,23 +492,20 @@
         "repo_id": 1088809592
       },
       "core_evidence": {
-        "state": "mismatch",
+        "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/84fa28168412576359eb72349a8825d42087f70f/README.md",
-            "sha256": "02a8a3c4a546f608daac8ef2ef83e72bb66bf13eaf9fc6d2030f647de29c91d6"
+            "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/acf2dec2e869bda67d9c548bca2be69da0cd1339/core/go.mod",
+            "sha256": "88214ea6bddd1f73f778d8e4edad9199ddbb09b6ecb5973015d9c4520f060e08"
           }
         ],
         "repo_id": 1088809592,
         "repo_full_name": "appshubcc/Bettbox",
-        "scope": "sha256:d896f89dd0e098cdfce51a43cd8e8af8574f8118914103c6ead6c26f036f6e55",
-        "observation_state": "verified_negative",
+        "scope": "sha256:7e98b444ab72b48c4cd983578b9794ba3413f38ef85fc63f190292912e7aa2c2",
+        "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-08T04:52:53Z",
-        "observed_at": "2026-12-09T06:32:13Z",
-        "observed_missing_patterns": [
-          "Mihomo.*内核"
-        ]
+        "last_success_at": "2026-12-09T06:38:16Z",
+        "observed_at": "2026-12-09T06:38:16Z"
       }
     },
     "asteriskmeta": {
@@ -960,12 +957,10 @@
   },
   "health": {
     "attempted": 24,
-    "succeeded": 23,
-    "coverage": 0.9583,
-    "anomalies": [
-      "bettbox: unresolved core_evidence state mismatch"
-    ],
+    "succeeded": 24,
+    "coverage": 1.0,
+    "anomalies": [],
     "attempted_last_run": 24,
-    "succeeded_last_run": 23
+    "succeeded_last_run": 24
   }
 }
