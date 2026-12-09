@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_readme as d
 from client_directory import audit as source_audit, transport
+from client_directory.report import core_description
 
 NOW = dt.datetime(2026, 9, 15, 8, 0, tzinfo=dt.timezone.utc)
 STAMP = d.iso(NOW)
@@ -116,7 +117,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(self.by_id["loon"]["core"], "未公开")
         self.assertEqual(self.by_id["egern"]["core"], "未公开")
         self.assertEqual(self.by_id["sing-box"]["core"], "sing-box")
-        self.assertEqual(self.by_id["clash-nyanpasu"]["core"], "多内核（Mihomo / Clash Rust / Meow）")
+        self.assertEqual(self.by_id["clash-nyanpasu"]["core"], "多内核")
         self.assertEqual(self.by_id["clash-party"]["core"], "多内核（Mihomo / Smart Core）")
         self.assertEqual(self.by_id["v2rayn"]["core"], "多内核（Xray / v2fly / Mihomo / sing-box 等）")
         self.assertEqual(self.by_id["nekobox-android"]["source_note"], "Google Play 版本自 2024 年 5 月起不再由原项目维护。")
@@ -146,7 +147,11 @@ class CatalogTests(unittest.TestCase):
         app = "https://raw.githubusercontent.com/hiddify/hiddify-app/main/Makefile"
         core = "https://raw.githubusercontent.com/hiddify/hiddify-core/main/go.mod"
         build = "\tCORE_URL=https://github.com/hiddify/hiddify-core/releases/download/v$(core.version)\n"
-        module = "require (\n\tgithub.com/sagernet/sing-box v1.13.0\n)\n"
+        module = "module github.com/hiddify/hiddify-core\nrequire (\n\tgithub.com/sagernet/sing-box v1.13.0\n)\n"
+
+        def verify(repository, repo_id):
+            self.assertEqual((repository, repo_id), ("hiddify/hiddify-core", 679221314))
+
         for build_text, module_text, expected in (
             (build, module, True),
             (build.replace("CORE_URL", "# CORE_URL"), module, False),
@@ -154,13 +159,14 @@ class CatalogTests(unittest.TestCase):
         ):
             with self.subTest(build_text=build_text, module_text=module_text):
                 evidence = {app: build_text, core: module_text}
-                record, issues, ok = d.audit_core_evidence(client, {}, NOW, evidence.__getitem__)
+                record, issues, ok = d.audit_core_evidence(client, {}, NOW, evidence.__getitem__, verify_external=verify)
                 self.assertEqual(ok, expected, issues)
                 self.assertEqual(record["state"], "ok" if expected else "mismatch")
 
     def test_bettbox_core_evidence_requires_direct_build_dependency(self):
         client = self.by_id["bettbox"]
         url = "https://raw.githubusercontent.com/appshubcc/Bettbox/main/core/go.mod"
+        pinned = url.replace("/main/", "/" + "a" * 40 + "/")
         dependency = "github.com/metacubex/mihomo v0.0.0-00010101000000-000000000000"
         replacement = "replace github.com/metacubex/mihomo => ./Clash.Meta\n"
         for module, expected in (
@@ -171,14 +177,20 @@ class CatalogTests(unittest.TestCase):
             ("Bettbox 基于 Mihomo 内核。\n[Mihomo](https://github.com/MetaCubeX/mihomo)\n", False),
         ):
             with self.subTest(module=module):
-                record, issues, ok = d.audit_core_evidence(client, {}, NOW, {url: module}.__getitem__)
+                files = {
+                    pinned: module,
+                    pinned.replace("/core/go.mod", "/core/Clash.Meta/go.mod"): "module github.com/metacubex/mihomo\n",
+                }
+                record, issues, ok = d.audit_core_evidence(
+                    client, {}, NOW, files.__getitem__, resolve_evidence_url=lambda value: pinned if value == url else value,
+                )
                 self.assertEqual(ok, expected, issues)
                 self.assertEqual(record["state"], "ok" if expected else "mismatch")
 
     def test_core_labels_follow_display_convention(self):
         simple = {"Mihomo", "Clash", "sing-box", "Clash（基于 Mihomo）", "未公开"}
         for client in self.clients:
-            core = client.get("core")
+            core = core_description(client, {}, NOW)
             if not core:
                 continue
             self.assertTrue(
@@ -202,7 +214,7 @@ class CatalogTests(unittest.TestCase):
                 expected = "mihomo"
             elif core == "sing-box":
                 expected = "sing_box"
-            elif str(core).startswith("多内核（"):
+            elif core == "多内核" or str(core).startswith("多内核（"):
                 expected = "multi_core"
             elif core == "未公开":
                 expected = "proprietary"
@@ -1189,8 +1201,8 @@ class AuditTests(unittest.TestCase):
             if url == "https://clash.md/":
                 return "Official core: https://github.com/ProjectClash/Clash"
             self.assertTrue(url.startswith(f"https://raw.githubusercontent.com/ProjectClash/Clash/{sha}/"))
-            if url.endswith("/README.md"):
-                return "# Clash\nClash is a proxy kernel based on **mihomo v1.19.32**."
+            if url.endswith("/NOTICE"):
+                return "This product is built on and statically links the mihomo proxy kernel:\n  mihomo — https://github.com/MetaCubeX/mihomo\n"
             if url.endswith("/UPSTREAM_VERSION"):
                 return "v1.19.32\n"
             self.fail(f"unknown immutable evidence: {url}")
@@ -2309,7 +2321,12 @@ class RenderTests(unittest.TestCase):
             self.assertNotIn(jargon, text)
 
     def test_multicore_table_stays_compact_and_details_expose_supported_cores(self):
-        text = d.render_readme(self.clients, self.base_observations(), NOW)
+        observations = self.base_observations()
+        client = next(c for c in self.clients if c["id"] == "clash-nyanpasu")
+        record = observations["clients"][client["id"]]
+        record["source"]["repo_id"] = client["official_repo_id"]
+        record["core_evidence"].update(repo_id=client["official_repo_id"], bundled_cores=["Mihomo", "Clash Rust", "Meow"])
+        text = d.render_readme(self.clients, observations, NOW)
         section = text.split("## 多内核客户端\n", 1)[1].split("\n## 闭源客户端", 1)[0]
         self.assertIn("| 客户端 | 状态 | macOS |", section)
         self.assertNotIn("| 客户端 | 状态 | 内核 |", section)

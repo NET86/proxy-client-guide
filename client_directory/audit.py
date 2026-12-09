@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 from typing import Any, Callable
@@ -16,16 +17,18 @@ from typing import Any, Callable
 from .catalog import OBSERVATION_VERSION, canonical_repository
 from .evidence import (
     ObservationError, component_fresh, confirmed_github_latest_rollback, core_evidence_scope,
-    derive_health, display_date, failure_record, github_discovery_scope, historical_release_scope,
+    derive_health, display_date, failure_record, fresh_timestamp, github_discovery_scope, historical_release_scope,
     iso, negative_record, parse_time, positive_record, release_scope, require_not_future,
     scoped_lkg, source_scope, unverified_record, utc_now,
 )
+from .manifests import ManifestMismatch, bundled_cores, declared_module, local_dependency, local_module_url
 from .transport import DiscoveryBudget, DiscoveryBudgetExceeded, request_json, request_text
 
 MAX_AUDIT_WORKERS = 6
 MAX_DISCOVERY_CANDIDATES = 32
 MAX_DISCOVERY_REQUESTS = 24
 MAX_DISCOVERY_SECONDS = 15.0
+RELEASE_RECHECK_SECONDS = 15
 
 GITHUB_REPO_URL_RE = re.compile(
     r"https?://github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))/([A-Za-z0-9_.-]+)",
@@ -35,6 +38,10 @@ GITHUB_REPO_URL_RE = re.compile(
 
 class CoreRepoIdentityError(ObservationError):
     """A pinned core repository changed identity or became inactive."""
+
+
+class CoreFileMissing(ObservationError):
+    """An identity-checked read returned 404."""
 
 
 def require_repo_schema(value: dict[str, Any]) -> None:
@@ -70,6 +77,61 @@ def require_release_schema(value: dict[str, Any]) -> None:
 
 def usable_release_asset_count(value: dict[str, Any]) -> int:
     return sum(1 for asset in value["assets"] if asset["state"] == "uploaded" and asset["size"] > 0)
+
+
+def original_tag_id(previous: dict[str, Any], tag: str) -> int | None:
+    if previous.get("state") == "identity_mismatch" and previous.get("observed_conflict_tag") == tag:
+        return previous.get("observed_original_release_id")
+    if previous.get("version") == tag:
+        return previous.get("release_id")
+    if previous.get("state") in {"assets_missing", "rollback"} and previous.get("observed_version") == tag:
+        return previous.get("observed_release_id")
+    return None
+
+
+def read_latest_release(
+    repo: str, repo_id: int, previous: dict[str, Any], now: dt.datetime, token: str | None,
+    request: Callable[..., dict[str, Any] | None], verify_identity: Callable[[], None],
+) -> tuple[dict[str, Any] | None, int | None]:
+    """Recheck a publication gap once. Both reads are fenced by repository identity."""
+    url = f"https://api.github.com/repos/{repo}/releases/latest"
+    verify_identity()
+    first = request(url, token)
+    verify_identity()
+    if (previous.get("state") != "ok" or previous.get("repo_id") != repo_id
+            or type(previous.get("release_id")) is not int or not previous.get("version")
+            or type(previous.get("asset_count")) is not int or previous["asset_count"] < 1
+            or not fresh_timestamp(parse_time(previous.get("last_success_at")), now)):
+        return first, None
+    if first is not None:
+        require_release_schema(first)
+        if first["draft"] or first["prerelease"] or usable_release_asset_count(first):
+            return first, None
+        published = require_not_future(first["published_at"], now, "GitHub release published_at")
+        prior_date = parse_time(previous.get("published_at"))
+        expected_id = original_tag_id(previous, first["tag_name"])
+        if (prior_date and published < prior_date) or (expected_id is not None and first["id"] != expected_id):
+            return first, None
+
+    time.sleep(RELEASE_RECHECK_SECONDS)
+    verify_identity()
+    try:
+        second = request(url, token)
+        if second is not None:
+            require_release_schema(second)
+    except (OSError, ValueError, ObservationError):
+        # A failed second read cannot erase the identity-checked gap we already saw.
+        second = first
+    verify_identity()
+    if first is not None:
+        if second is None:
+            return first, None
+        if first["tag_name"] == second["tag_name"]:
+            return second, first["id"]
+        # A stale replica serving an older complete release cannot clear the upload gap.
+        if parse_time(second["published_at"]) <= published or first["id"] == second["id"]:
+            return first, None
+    return second, None
 
 
 def app_store_lookup_url(app_id: str, now: dt.datetime) -> str:
@@ -195,6 +257,8 @@ def audit_core_evidence(
     canonical_repo_id: int | None = None,
     verify_identity: Callable[[], None] | None = None,
     resolve_evidence_url: Callable[[str], str] | None = None,
+    verify_external: Callable[[str, int], None] | None = None,
+    fetch_gitlink: Callable[[str], dict[str, Any] | None] | None = None,
 ) -> tuple[dict[str, Any] | None, list[str], bool]:
     evidence = client.get("core_evidence", [])
     if not evidence:
@@ -210,13 +274,71 @@ def audit_core_evidence(
         if type(previous_repo_id) is int and previous_repo_id != canonical_repo_id:
             previous = None
     scope = core_evidence_scope(client)
-    snapshots: list[dict[str, str]] = []
+    snapshots: list[dict[str, Any]] = []
     identity_fields: dict[str, Any] = {}
     if canonical_repo_id is not None:
         identity_fields["repo_id"] = canonical_repo_id
     if canonical_repo is not None:
         identity_fields["repo_full_name"] = canonical_repo
     configured_repo = client.get("github_repo") or client.get("app_store_core_repo", {}).get("repository")
+    observed: dict[str, Any] = {}
+    diagnostics: dict[str, Any] = {}
+    derived: dict[str, Any] = {}
+
+    def check_identity(url: str, external_id: int | None) -> None:
+        if verify_identity is not None:
+            verify_identity()
+        if external_id is not None:
+            if verify_external is None:
+                raise ObservationError("external core evidence requires a repository identity check")
+            repository = "/".join(urllib.parse.urlsplit(url).path.strip("/").split("/")[:2])
+            verify_external(repository, external_id)
+
+    def read(url: str, external_id: int | None = None) -> str:
+        nonlocal observed
+        check_identity(url, external_id)
+        if resolve_evidence_url is not None:
+            url = resolve_evidence_url(url)
+        text = fetch_text(url)
+        check_identity(url, external_id)
+        observed = {"url": url}
+        if external_id is not None:
+            observed["repo_id"] = external_id
+        if text is None:
+            raise CoreFileMissing()
+        observed["sha256"] = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        snapshots.append(observed)
+        return text
+
+    def read_local_module(target: str, item: dict[str, Any]) -> str:
+        nonlocal observed
+        external_id = item.get("external_repo_id")
+        pin = item.get("submodule_repo")
+        if pin is None:
+            return read(target, external_id)
+        if fetch_gitlink is None:
+            raise ObservationError("submodule evidence requires an immutable Git tree entry")
+        owner, name, revision, path = urllib.parse.urlsplit(target).path.strip("/").split("/", 3)
+        directory = path.rpartition("/")[0]
+        if not directory:
+            raise ManifestMismatch("repository root cannot be its own submodule")
+        api = f"https://api.github.com/repos/{owner}/{name}/contents/{directory}?ref={revision}"
+        check_identity(target, external_id)
+        entry = fetch_gitlink(api)
+        check_identity(target, external_id)
+        observed = {"url": api}
+        if entry is None:
+            raise CoreFileMissing()
+        git_url, commit = entry.get("submodule_git_url"), entry.get("sha")
+        if (entry.get("type") != "submodule" or entry.get("path") != directory
+                or not isinstance(git_url, str) or not isinstance(commit, str)
+                or git_url.removesuffix(".git").casefold() != f"https://github.com/{pin['repository']}".casefold()
+                or not re.fullmatch(r"[0-9a-fA-F]{40}", commit)):
+            raise ManifestMismatch("local replacement does not point to the approved submodule and commit")
+        text = read(f"https://raw.githubusercontent.com/{pin['repository']}/{commit}/go.mod", pin["id"])
+        observed["gitlink_url"] = api
+        return text
+
     try:
         for item in evidence:
             evidence_url = item["url"]
@@ -226,34 +348,38 @@ def audit_core_evidence(
                     if evidence_url.casefold().startswith(configured.casefold()):
                         evidence_url = f"{base}{canonical_repo}/{evidence_url[len(configured):]}"
                         break
-            if verify_identity is not None:
-                verify_identity()
-            if resolve_evidence_url is not None:
-                evidence_url = resolve_evidence_url(evidence_url)
-            text = fetch_text(evidence_url)
-            if verify_identity is not None:
-                verify_identity()
-            if text is None:
-                record = negative_record(
-                    previous, stamp, scope, "missing", observed_evidence={"url": evidence_url}, **identity_fields,
-                )
-                return record, [f"{client['id']}: core evidence URL returned 404"], False
-            snapshots.append({"url": evidence_url, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()})
-            missing = [pattern for pattern in item["patterns"] if re.search(pattern, text, re.IGNORECASE) is None]
-            if missing:
-                record = negative_record(
-                    previous,
-                    stamp,
-                    scope,
-                    "mismatch",
-                    observed_missing_patterns=missing,
-                    observed_evidence=snapshots[-1],
-                    **identity_fields,
-                )
-                return record, [f"{client['id']}: core evidence no longer matches"], False
-        return positive_record(previous, stamp, scope, state="ok", evidence_snapshots=snapshots, **identity_fields), [], True
+            external_id = item.get("external_repo_id")
+            text = read(evidence_url, external_id)
+            if "patterns" in item:
+                missing = [pattern for pattern in item["patterns"] if re.search(pattern, text, re.IGNORECASE) is None]
+                if missing:
+                    diagnostics["observed_missing_patterns"] = missing
+                    raise ManifestMismatch("core evidence no longer matches")
+            elif "tauri_bundle" in item:
+                minimum = 2 if client["category"] == "multi_core" else 1
+                derived["bundled_cores"] = bundled_cores(text, item["tauri_bundle"], minimum)
+            elif "go_require" in item:
+                module = item["go_require"]
+                replacement = local_dependency(text, module)
+                if replacement is not None:
+                    target = read_local_module(local_module_url(observed["url"], replacement), item)
+                    if declared_module(target) != module:
+                        raise ManifestMismatch(f"local replacement does not declare {module}")
+            elif "go_module" in item and declared_module(text) == item["go_module"]:
+                continue
+            else:
+                raise ManifestMismatch("core manifest does not establish the configured module")
+        return positive_record(previous, stamp, scope, state="ok", evidence_snapshots=snapshots, **identity_fields, **derived), [], True
+    except CoreFileMissing:
+        record = negative_record(previous, stamp, scope, "missing", observed_evidence=observed, **identity_fields)
+        return record, [f"{client['id']}: core evidence URL returned 404"], False
+    except ManifestMismatch as exc:
+        record = negative_record(previous, stamp, scope, "mismatch", observed_evidence=observed,
+                                 observed_reason=str(exc), **diagnostics, **identity_fields)
+        return record, [f"{client['id']}: {exc}"], False
     except CoreRepoIdentityError as exc:
-        return negative_record(previous, stamp, scope, "identity_mismatch"), [f"{client['id']}: {exc}"], False
+        record = negative_record(previous, stamp, scope, "identity_mismatch", observed_reason=str(exc))
+        return record, [f"{client['id']}: {exc}"], False
     except (OSError, urllib.error.URLError, urllib.error.HTTPError, UnicodeError, re.error, ObservationError, ValueError) as exc:
         return failure_record(previous, stamp, str(exc), scope), [], False
 
@@ -596,6 +722,41 @@ def audit_github_discovery(
     )
 
 
+def official_repository_metadata(
+    repo: str, repo_id: int, previous: dict[str, Any], token: str | None,
+    request: Callable[..., dict[str, Any] | None],
+) -> dict[str, Any] | None:
+    pinned_url = f"https://api.github.com/repositories/{repo_id}"
+
+    def lookup(url: str) -> dict[str, Any] | None:
+        metadata = request(url, token)
+        if metadata is not None:
+            require_repo_schema(metadata)
+        return metadata
+
+    known_name = previous.get("full_name")
+    moved = (previous.get("repo_id") == repo_id and previous.get("state") in {"ok", "archived"}
+             and canonical_repository(known_name) and known_name.casefold() != repo.casefold())
+    if moved:
+        pinned = lookup(pinned_url)
+        if pinned is not None:
+            return pinned
+    try:
+        by_path = lookup(f"https://api.github.com/repos/{repo}")
+    except urllib.error.HTTPError as exc:
+        # A rename can redirect to the numeric endpoint without credentials.
+        if moved or not token or exc.code != 403 or exc.geturl() != pinned_url:
+            raise
+        pinned = lookup(pinned_url)
+        if pinned is None:
+            raise
+        return pinned
+    if moved or (by_path is not None and by_path["id"] == repo_id):
+        return by_path
+    pinned = lookup(pinned_url)
+    return pinned if pinned is not None else by_path
+
+
 def audit_github(
     client: dict[str, Any],
     old: dict[str, Any],
@@ -620,19 +781,7 @@ def audit_github(
     anomalies: list[str] = []
     ok = True
     try:
-        metadata = request(f"https://api.github.com/repos/{repo}", token)
-        if metadata is not None:
-            require_repo_schema(metadata)
-            if metadata["id"] != client["official_repo_id"]:
-                pinned_metadata = request(f"https://api.github.com/repositories/{client['official_repo_id']}", token)
-                if pinned_metadata is not None:
-                    require_repo_schema(pinned_metadata)
-                    metadata = pinned_metadata
-        else:
-            metadata = request(f"https://api.github.com/repositories/{client['official_repo_id']}", token)
-            if metadata is not None:
-                require_repo_schema(metadata)
-
+        metadata = official_repository_metadata(repo, client["official_repo_id"], scoped_previous, token, request)
         recovered_by_discovery = False
         needs_discovery = metadata is None or metadata["id"] != client["official_repo_id"]
         if client.get("github_discovery") and not needs_discovery:
@@ -760,9 +909,10 @@ def audit_github(
             previous_release_effective = None
             previous_release_scoped = {}
         try:
-            verify_canonical_repo_identity()
-            release = request(f"https://api.github.com/repos/{canonical_repo}/releases/latest", token)
-            verify_canonical_repo_identity()
+            release, first_tag_id = read_latest_release(
+                canonical_repo, canonical_repo_id, previous_release_scoped if state == "ok" else {},
+                now, token, request, verify_canonical_repo_identity,
+            )
             if release is None:
                 result["release"] = negative_record(
                     previous_release_effective,
@@ -784,15 +934,18 @@ def audit_github(
                 version = release["tag_name"]
                 asset_count = usable_release_asset_count(release)
                 old_published = parse_time(previous_release_scoped.get("published_at"))
-                old_version = previous_release_scoped.get("version")
-                old_release_id = previous_release_scoped.get("release_id")
-                if old_version == version and type(old_release_id) is int and release["id"] != old_release_id:
+                old_release_id = original_tag_id(previous_release_scoped, version)
+                if old_release_id is None:
+                    old_release_id = first_tag_id
+                if type(old_release_id) is int and release["id"] != old_release_id:
                     result["release"] = negative_record(
                         previous_release_effective,
                         stamp,
                         release_scope_value,
                         "identity_mismatch",
                         observed_repo_id=canonical_repo_id,
+                        observed_conflict_tag=version,
+                        observed_original_release_id=old_release_id,
                         observed_release_id=release["id"],
                         observed_asset_count=asset_count,
                     )
@@ -921,6 +1074,17 @@ def audit_github(
             result["historical_release"] = failure_record(previous_history, stamp, str(exc), history_scope_value)
             ok = False
 
+    def verify_external(repository: str, expected_id: int) -> None:
+        metadata = request(f"https://api.github.com/repos/{repository}", token)
+        if metadata is None:
+            raise ObservationError("external core repository path unavailable")
+        require_repo_schema(metadata)
+        if metadata["id"] != expected_id or metadata["archived"] or metadata["disabled"]:
+            raise CoreRepoIdentityError(
+                f"external core repository {repository}: expected ID {expected_id}, found {metadata['id']}, "
+                f"archived={metadata['archived']}, disabled={metadata['disabled']}"
+            )
+
     core, issues, core_ok = audit_core_evidence(
         client,
         old,
@@ -930,6 +1094,8 @@ def audit_github(
         canonical_repo_id,
         verify_canonical_repo_identity,
         core_url_resolver(request, token),
+        verify_external,
+        lambda url: request(url, token),
     )
     if core is not None:
         result["core_evidence"] = core

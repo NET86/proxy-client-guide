@@ -123,6 +123,8 @@ def core_evidence_scope(client: dict[str, Any]) -> str:
         payload["app_store_core_patterns"] = client["app_store_core_patterns"]
     if client.get("app_store_core_repo"):
         payload["app_store_core_repo"] = client["app_store_core_repo"]
+    if any("tauri_bundle" in item for item in client.get("core_evidence", [])):
+        payload["category"] = client["category"]
     return _scope_hash(payload)
 
 

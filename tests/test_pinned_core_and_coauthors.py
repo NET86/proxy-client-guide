@@ -50,8 +50,8 @@ class PinnedCoreAndCoauthorTests(unittest.TestCase):
                     self.assertTrue(url.startswith(
                         f"https://raw.githubusercontent.com/{pin['repository']}/{sha}/",
                     ))
-                    if url.endswith("/README.md"):
-                        return "# Clash\nClash is a proxy kernel based on mihomo v1.19.32.\n"
+                    if url.endswith("/NOTICE"):
+                        return "This product is built on and statically links the mihomo proxy kernel:\n  mihomo — https://github.com/MetaCubeX/mihomo\n"
                     if url.endswith("/UPSTREAM_VERSION"):
                         return "v1.19.32\n"
                     self.fail(f"unexpected evidence URL: {url}")
@@ -99,7 +99,7 @@ class PinnedCoreAndCoauthorTests(unittest.TestCase):
                     nonlocal read_started
                     read_started = True
                     reads.append(url)
-                    return "# Clash\nClash is a proxy kernel based on mihomo v1.19.32.\n"
+                    return "This product is built on and statically links the mihomo proxy kernel:\n  mihomo — https://github.com/MetaCubeX/mihomo\n"
 
                 record, issues, ok = d.audit_app_store_pinned_core_evidence(
                     client, {"core_evidence": previous}, NOW, api, fetch, None,

@@ -4,11 +4,11 @@
 
 ## 目录分层
 
-- `data/clients.json`：静态目录与可信身份。GitHub repository ID、App Store ID/seller、平台、内核等经人工审核后通过 PR 修改；GitHub owner/name 自动观察。
+- `data/clients.json` 保存经 PR 审核的仓库或商店身份、平台、内核证据来源与二进制名称映射。仓库当前名称和打包清单中实际出现的已知内核由 Refresh 读取。
 - `data/observations.json`：Refresh 自动生成的核验状态，不手工修改 `ok`、时间戳或 scope。
 - `README.md`：根据上述两份数据自动生成，不直接手改。
 
-`scripts/build_readme.py` 是命令行入口。`client_directory/catalog.py` 校验目录和快照格式，`transport.py` 处理 HTTPS 请求，`audit.py` 核验官方来源，`evidence.py` 定义证据的适用范围与有效期，`report.py` 生成 README。
+`scripts/build_readme.py` 是命令行入口。`client_directory/catalog.py` 校验目录和快照格式，`transport.py` 处理 HTTPS 请求，`audit.py` 核验官方来源，`manifests.py` 解析 Go 模块和 Tauri 打包清单，`evidence.py` 定义证据的适用范围与有效期，`report.py` 生成 README。
 
 ## 自动更新闭环
 
@@ -38,18 +38,25 @@ Refresh 自动处理新版本、同一 GitHub repository ID 的改名或迁移�
 
 任一已配置官方页面读取出错时，该轮不能确认候选唯一性。GitHub 来源恢复要求本轮发现成功，并再次核对候选仓库的 ID、路径、开发者、项目特征与归档状态。
 
+近期已核验过正式发布且有可用附件的活动仓库，若官方 Latest 返回 404 或附件尚未上传完成，Refresh 会等待 15 秒，再查询同一接口一次。每次读取前后都核对仓库身份。复查仍缺失时保留上次确认的版本并报告异常。同一轮复查不能确认版本回退或同名标签重建。
+
+Go 内核证据读取指定模块声明或直接依赖。若 `replace` 指向仓库内的目录，还会在同一提交读取目标的 `go.mod`。Hiddify 使用 Git 子模块，核验器从父仓库固定提交读取子模块指针，核对登记的子仓库和实际提交，再读取该提交的模块声明。跨仓库的读取前后都核对登记的 repository ID。成功记录保留提交地址、正文摘要和所用子模块指针的地址。
+
+Tauri 内核证据读取官方配置的 `bundle.externalBin`。Clash Nyanpasu 以主分支为准，已登记的稳定内核可自动增减，README 随结果更新。出现未知二进制、只有预览版、或剩余内核数量不足以支持现有分类时，保留上次成功核验的清单并报告原因。每个客户端独立核验，其他客户端的可靠变化仍会写回。
+
 ## 人工处理
 
 以下情况修改 `data/clients.json` 并走正常 PR，不直接修改 observations：
 
 - GitHub repository ID 或 App Store app ID/seller 与已确认身份冲突。
 - 无结构化证据可判断的合并、停更或继任关系；新建仓库若既不是已信任开发者身份，也没有两个不同官方来源域共同指向，只记录候选，不自动接管。
-- 新增/删除客户端，或修改平台、内核、官方下载入口。
+- 新增或删除客户端，调整平台、内核分类或官方下载入口，或确认一个此前未登记的二进制所代表的内核。
 - App Store 发布者迁移，需要更新固定 seller。
 
 ## 安全边界
 
 - GitHub 固定 repository ID；owner/name 返回 404 时再按固定 repository ID 查询后才视为缺失；App Store 固定 app ID 与 sellerName。同一 GitHub 仓库改名或迁移自动跟随。
+- GitHub 旧路径重定向后可能耗尽匿名配额。若 403 的最终地址正是该项目固定的数字 ID 接口，Refresh 使用认证直接查询该接口。已核验迁移的仓库在后续刷新中优先按固定 ID 查询，再检查实际用于读取的仓库路径。
 - 身份冲突会隐藏下载入口；404、Latest 缺失或短期失败只标记待确认。已确认的身份冲突只能由同一 scope 的正向核验或人工更新配置恢复。
 - `scope` 绑定核验所依据的身份和下载目标；相关配置变化后不沿用旧核验结果。
 - 对经过人工核准的 App Store 内核源码，可用 `app_store_core_repo` 固定真实 GitHub repository ID，再以该仓库实际 commit SHA 读取 `core_evidence`；每次正文读取前后同时核对数字 ID 和实际仓库路径，路径缺失或网络失败保留旧证据但不刷新成功时间，身份或生命周期冲突记录为拒绝确认。营销文案不作为唯一内核证据。`github_discovery.target_repo_id` 仅允许指定 ID 的候选成为官方来源，防止将内核、客户端及历史仓库混淆。
