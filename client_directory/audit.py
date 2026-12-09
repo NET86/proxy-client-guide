@@ -20,9 +20,10 @@ from .evidence import (
     ObservationError, component_fresh, confirmed_github_latest_rollback, core_evidence_scope,
     derive_health, display_date, failure_record, fresh_timestamp, github_discovery_scope, historical_release_scope,
     iso, negative_record, parse_time, positive_record, release_packages_scope, release_scope, require_not_future,
-    scoped_lkg, source_scope, unverified_record, utc_now,
+    scoped_lkg, source_scope, unverified_record, utc_now, verified_package_labels,
 )
 from .manifests import ManifestMismatch, bundled_cores, declared_module, documented_cores, local_dependency, local_module_url
+from .packages import uploaded_package_examples
 from .transport import DiscoveryBudget, DiscoveryBudgetExceeded, GitHubAuditSession, request_json, request_text
 
 MAX_AUDIT_WORKERS = 6
@@ -96,21 +97,6 @@ def usable_release_asset_count(value: dict[str, Any]) -> int:
     return sum(1 for asset in value["assets"] if asset["state"] == "uploaded" and asset["size"] > 0)
 
 
-def uploaded_package_examples(release: dict[str, Any], rules: dict[str, str]) -> dict[str, Any]:
-    tag = release["tag_name"]
-    version = re.sub(r"^v(?=[0-9])", "", tag)
-    patterns = {label: re.compile(expr.replace("{version}", re.escape(version)), re.ASCII | re.IGNORECASE)
-                for label, expr in rules.items()}
-    examples = {}
-    for asset in sorted(release["assets"], key=lambda a: (a["name"], a["id"])):
-        if asset["state"] != "uploaded" or asset["size"] <= 0 or asset["id"] <= 0:
-            continue
-        labels = [label for label, pattern in patterns.items() if pattern.fullmatch(asset["name"])]
-        if len(labels) == 1 and labels[0] not in examples:
-            examples[labels[0]] = {key: asset[key] for key in ("id", "name", "size")}
-    return {label: examples[label] for label in rules if label in examples}
-
-
 def original_tag_id(previous: dict[str, Any], tag: str) -> int | None:
     if previous.get("state") == "identity_mismatch" and previous.get("observed_conflict_tag") == tag:
         return previous.get("observed_original_release_id")
@@ -125,6 +111,7 @@ def read_latest_release(
     repo: str, repo_id: int, previous: dict[str, Any], now: dt.datetime, token: str | None,
     request: Callable[..., dict[str, Any] | None], verify_identity: Callable[[], None],
     package_rules: dict[str, str] | None = None,
+    previous_labels: tuple[str, ...] = (),
 ) -> tuple[dict[str, Any] | None, int | None]:
     """Recheck a publication gap once. Both reads are fenced by repository identity."""
     url = f"https://api.github.com/repos/{repo}/releases/latest"
@@ -136,12 +123,19 @@ def read_latest_release(
             or type(previous.get("asset_count")) is not int or previous["asset_count"] < 1
             or not fresh_timestamp(parse_time(previous.get("last_success_at")), now)):
         return first, None
+    partial = False
     if first is not None:
         require_release_schema(first)
         if first["draft"] or first["prerelease"]:
             return first, None
-        ready = bool(uploaded_package_examples(first, package_rules)) if package_rules else usable_release_asset_count(first) > 0
-        if ready:
+        if package_rules:
+            found = uploaded_package_examples(first, package_rules)
+            ready = bool(found)
+            partial = (ready and previous.get("observation_state") == "fresh" and first["id"] != previous["release_id"]
+                       and bool(set(previous_labels).difference(found)))
+        else:
+            ready = usable_release_asset_count(first) > 0
+        if ready and not partial:
             return first, None
         published = require_not_future(first["published_at"], now, "GitHub release published_at")
         prior_date = parse_time(previous.get("published_at"))
@@ -156,16 +150,21 @@ def read_latest_release(
         if second is not None:
             require_release_schema(second)
     except (OSError, ValueError, ObservationError):
-        # A failed second read cannot erase the identity-checked gap we already saw.
+        if partial:
+            raise
+        # An unavailable recheck cannot erase an already observed full publication gap.
         second = first
-    verify_identity()
+    finally:
+        verify_identity()
     if first is not None:
         if second is None:
-            return first, None
+            return (None if partial else first), None
         if first["tag_name"] == second["tag_name"]:
             return second, first["id"]
         # A stale replica serving an older complete release cannot clear the upload gap.
         if parse_time(second["published_at"]) <= published or first["id"] == second["id"]:
+            if partial:
+                raise ObservationError("GitHub Latest changed during the package recheck")
             return first, None
     return second, None
 
@@ -951,6 +950,7 @@ def audit_github(
             release, first_tag_id = read_latest_release(
                 canonical_repo, canonical_repo_id, previous_release_scoped if state == "ok" else {},
                 now, token, request, verify_canonical_repo_identity, client.get("release_packages"),
+                verified_package_labels(client, previous_release_scoped),
             )
             if release is None:
                 result["release"] = negative_record(

@@ -128,6 +128,7 @@ class ReleaseIntegrityTests(unittest.TestCase):
         for version in ("v2_(preview)", "版本 2", "build`2"):
             record = copy.deepcopy(raw)
             record["release"]["version"] = version
+            fixtures.set_package_evidence(client, record["release"])
             rendered = d.render_readme([client], {"clients": {client["id"]: record}}, NOW)
             fence = "``" if "`" in version else "`"
             self.assertIn("- 版本：" + fence + " " + version + " " + fence, rendered)

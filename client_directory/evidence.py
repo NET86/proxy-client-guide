@@ -8,8 +8,12 @@ import hashlib
 import json
 from typing import Any
 
+from .packages import saved_examples_match
+
 FRESH_DAYS = 7
 MIN_COVERAGE = 0.95
+PERSISTENT_ERROR_COUNT = 3
+PERSISTENT_ERROR_SPAN = dt.timedelta(hours=12)
 
 IDENTITY_CONFLICT_STATES = {"identity_mismatch", "asset_mismatch"}
 
@@ -117,6 +121,14 @@ def release_packages_scope(client: dict[str, Any], release: dict[str, Any]) -> s
                         "package_patterns": client["release_packages"]})
 
 
+def verified_package_labels(client: dict[str, Any], release: dict[str, Any]) -> tuple[str, ...]:
+    rules = client.get("release_packages")
+    if (not rules or release.get("package_scope") != release_packages_scope(client, release)
+            or not saved_examples_match(release, rules)):
+        return ()
+    return tuple(label for label in rules if label in release["package_examples"])
+
+
 def core_evidence_scope(client: dict[str, Any]) -> str:
     payload = {
         "v": EVIDENCE_SCOPE_VERSION,
@@ -171,6 +183,7 @@ RECORD_META_KEYS = {
     "last_success_at",
     "consecutive_failures",
     "last_error_at",
+    "first_error_at",
     "error",
     "unverified_reason",
 }
@@ -188,18 +201,26 @@ def _clear_observation_diagnostics(record: dict[str, Any]) -> None:
     for key in list(record):
         if key.startswith("observed_") and key != "observed_at":
             record.pop(key, None)
-    for key in ("last_error_at", "error", "unverified_reason"):
+    for key in ("first_error_at", "last_error_at", "error", "unverified_reason"):
         record.pop(key, None)
 
 
 def failure_record(old: dict[str, Any] | None, stamp: str, error: str, scope: str) -> dict[str, Any]:
     record = scoped_lkg(old, scope)
+    last = parse_time(record.get("last_error_at"))
+    # Older snapshots can establish a streak starting at their most recent failure.
+    first = parse_time(record.get("first_error_at")) or last
+    count = record.get("consecutive_failures")
+    current = parse_time(stamp)
+    continuing = (record.get("observation_state") == "error" and type(count) is int and count > 0
+                  and first is not None and last is not None and current is not None and first <= last <= current)
     record.setdefault("state", "unknown")
     record["scope"] = scope
     record["observation_state"] = "error"
+    record["first_error_at"] = iso(first) if continuing else stamp
     record["last_error_at"] = stamp
     record["error"] = error
-    record["consecutive_failures"] = int(record.get("consecutive_failures", 0)) + 1
+    record["consecutive_failures"] = count + int(last < current) if continuing else 1
     return record
 
 
@@ -275,7 +296,8 @@ def unverified_record(old: dict[str, Any] | None, stamp: str, scope: str, reason
     record["observation_state"] = "unverified"
     record["observed_at"] = stamp
     record["unverified_reason"] = reason
-    record["consecutive_failures"] = int(record.get("consecutive_failures", 0))
+    record.pop("first_error_at", None)
+    record["consecutive_failures"] = 0
     return record
 
 
@@ -298,10 +320,14 @@ def scoped_component(client: dict[str, Any], record: dict[str, Any], name: str) 
     if isinstance(component, dict) and component.get("scope") == component_scope(client, name):
         # A stricter package policy requires fresh evidence. Its release ID still
         # belongs to the same repository and must continue to guard against tag reuse.
-        if (name == "release" and client.get("release_packages") and component.get("state") == "ok"
-                and (not isinstance(component.get("package_examples"), dict) or not component["package_examples"]
-                     or component.get("package_scope") != release_packages_scope(client, component))):
-            return {}
+        if name == "release" and client.get("release_packages") and component.get("state") == "ok":
+            if not verified_package_labels(client, component):
+                return {}
+            source = record.get("source")
+            if (isinstance(source, dict) and source.get("state") in {"ok", "archived"}
+                    and source.get("scope") == source_scope(client)):
+                if type(source.get("repo_id")) is not int or source["repo_id"] != component["repo_id"]:
+                    return {}
         return component
     return {}
 
@@ -368,13 +394,19 @@ def derive_health(clients: list[dict[str, Any]], observations: dict[str, Any], n
         for component_name in effective_observation_components(client, record):
             component = scoped_component(client, record, component_name)
             if not component:
-                anomalies.append(f"{cid}: {component_name} evidence missing or scope mismatch")
+                anomalies.append(f"{cid}: {component_name} evidence missing, invalid or scope mismatch")
                 all_current = False
                 continue
             state = component.get("state")
             # LKG retention is not proof this run observed the upstream.
             if component.get("observation_state") == "error":
                 all_current = False
+                first = parse_time(component.get("first_error_at"))
+                last = parse_time(component.get("last_error_at"))
+                count = component.get("consecutive_failures")
+                if (type(count) is int and count >= PERSISTENT_ERROR_COUNT and first and last
+                        and last <= current and last - first >= PERSISTENT_ERROR_SPAN):
+                    anomalies.append(f"{cid}: {component_name} failed {count} consecutive checks over at least 12 hours")
             if not positive_state(component_name, state):
                 anomalies.append(f"{cid}: unresolved {component_name} state {state}")
                 all_current = False

@@ -4,7 +4,7 @@
 
 收录常见代理客户端，并按主要内核或实现方式分类。
 状态基于官方来源与维护时间，仅用于导航参考，不代表安全背书。
-核验：最近成功日期 2026-12-09（北京时间，下同）。
+核验：最近成功日期 2026-12-09；6 项待成功核验（北京时间，下同）。
 > 核验异常会标记为待确认；除身份冲突或配置变更外，保留已配置官方入口。
 
 > 🟢 近半年有更新；🟡 最近更新距今半年至一年；🕒 最近更新距今一年以上；❓ 待确认；🔴 历史项目。
@@ -25,30 +25,30 @@
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
 | Clash | 🟢 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | [官方仓库](https://github.com/ProjectClash/Clash) | [App Store](https://apps.apple.com/app/id6794257189) |
 | ClashMi | 🟢 | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/clashmi) | [下载页](https://github.com/KaringX/clashmi/releases) |
-| Bettbox | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/appshubcc/Bettbox) | [下载页](https://github.com/appshubcc/Bettbox/releases) |
-| FlClash | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | [下载页](https://github.com/concord-net/FlClash/releases) |
-| Clash Verge Rev | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/clash-verge-rev/clash-verge-rev) | [下载页](https://github.com/clash-verge-rev/clash-verge-rev/releases) |
 | MetaCubeXD | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/MetaCubeX/metacubexd) | [下载页](https://github.com/MetaCubeX/metacubexd/releases) |
 | Sparkle | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/xishang0128/sparkle) | [下载页](https://github.com/xishang0128/sparkle/releases) |
 | ClashX Meta | 🟢 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashX.Meta) | [下载页](https://github.com/MetaCubeX/ClashX.Meta/releases) |
 | Clash Meta for Android | 🟢 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashMetaForAndroid) | [下载页](https://github.com/MetaCubeX/ClashMetaForAndroid/releases) |
+| Bettbox | ❓ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/appshubcc/Bettbox) | — |
+| FlClash | ❓ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | — |
+| Clash Verge Rev | ❓ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/clash-verge-rev/clash-verge-rev) | — |
 
 ## sing-box 内核客户端
 
 | 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 下载 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
 | Karing | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/karing) | [下载页](https://github.com/KaringX/karing/releases) |
-| sing-box | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/SagerNet/sing-box) | [下载页](https://github.com/SagerNet/sing-box/releases) |
-| Hiddify | 🟢 | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/hiddify/hiddify-app) | [下载页](https://github.com/hiddify/hiddify-app/releases) |
+| sing-box | ❓ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/SagerNet/sing-box) | — |
+| Hiddify | ❓ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/hiddify/hiddify-app) | — |
 
 ## 多内核客户端
 
 | 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 下载 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
-| Clash Nyanpasu | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/libnyanpasu/clash-nyanpasu) | [下载页](https://github.com/libnyanpasu/clash-nyanpasu/releases) |
 | Clash-Party | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/mihomo-party-org/clash-party) | [下载页](https://github.com/mihomo-party-org/clash-party/releases) |
 | v2rayN | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/2dust/v2rayN) | [下载页](https://github.com/2dust/v2rayN/releases) |
 | AsteriskMETA | 🟢 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/Asterisk4Magisk/AsteriskMETA) | [下载页](https://github.com/Asterisk4Magisk/AsteriskMETA/releases) |
+| Clash Nyanpasu | ❓ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/libnyanpasu/clash-nyanpasu) | — |
 
 ## 闭源客户端
 
@@ -71,19 +71,19 @@
 | ClashX Pro | 🔴 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | — | — |
 | ClashN | 🔴 | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | [原官方仓库](https://github.com/2dust/clashN) | [原官方下载页](https://github.com/2dust/clashN/releases/tag/2.22) |
 | Clash for Android | 🔴 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | — | — |
-| NekoBox for Android | 🔴 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [原官方仓库](https://github.com/MatsuriDayo/NekoBoxForAndroid) | [原官方下载页](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases) |
+| NekoBox for Android | 🔴 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [原官方仓库](https://github.com/MatsuriDayo/NekoBoxForAndroid) | — |
 
 ## 项目详情
 
 ### Bettbox
 
 - 分类：Mihomo / Clash 内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜配置已变更，待重新核验
 - 平台：macOS / Windows / Android / Linux
 - 内核：Mihomo
 - 官方来源：[https://github.com/appshubcc/Bettbox](https://github.com/appshubcc/Bettbox)
-- 下载：[https://github.com/appshubcc/Bettbox/releases](https://github.com/appshubcc/Bettbox/releases)
-- 版本：v1.20.3（2026-12-02）
+- 下载：待确认
+- 版本：待确认
 
 ### Clash
 
@@ -112,12 +112,12 @@
 ### Clash Verge Rev
 
 - 分类：Mihomo / Clash 内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜配置已变更，待重新核验
 - 平台：macOS / Windows / Linux
 - 内核：Mihomo
 - 官方来源：[https://github.com/clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev)
-- 下载：[https://github.com/clash-verge-rev/clash-verge-rev/releases](https://github.com/clash-verge-rev/clash-verge-rev/releases)
-- 版本：v2.5.10（2026-11-03）
+- 下载：待确认
+- 版本：待确认
 
 ### ClashMi
 
@@ -144,12 +144,12 @@
 ### FlClash
 
 - 分类：Mihomo / Clash 内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜配置已变更，待重新核验
 - 平台：macOS / Windows / Android / Linux
 - 内核：Mihomo
 - 官方来源：[https://github.com/concord-net/FlClash](https://github.com/concord-net/FlClash)
-- 下载：[https://github.com/concord-net/FlClash/releases](https://github.com/concord-net/FlClash/releases)
-- 版本：v0.9.5（2026-11-26）
+- 下载：待确认
+- 版本：待确认
 
 ### MetaCubeXD
 
@@ -176,12 +176,12 @@
 ### Hiddify
 
 - 分类：sing-box 内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜配置已变更，待重新核验
 - 平台：macOS / iOS / Windows / Android / Linux
 - 内核：sing-box
 - 官方来源：[https://github.com/hiddify/hiddify-app](https://github.com/hiddify/hiddify-app)
-- 下载：[https://github.com/hiddify/hiddify-app/releases](https://github.com/hiddify/hiddify-app/releases)
-- 版本：v5.9.15（2026-11-19）
+- 下载：待确认
+- 版本：待确认
 
 ### Karing
 
@@ -198,12 +198,12 @@
 ### sing-box
 
 - 分类：sing-box 内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜配置已变更，待重新核验
 - 平台：macOS / iOS / tvOS / Windows / Android / Linux
 - 内核：sing-box
 - 官方来源：[https://github.com/SagerNet/sing-box](https://github.com/SagerNet/sing-box)
-- 下载：[https://github.com/SagerNet/sing-box/releases](https://github.com/SagerNet/sing-box/releases)
-- 版本：v1.14.8（2026-12-06）
+- 下载：待确认
+- 版本：待确认
 
 ### AsteriskMETA
 
@@ -220,12 +220,12 @@
 ### Clash Nyanpasu
 
 - 分类：多内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜配置已变更，待重新核验
 - 平台：macOS / Windows / Linux
 - 内核：多内核（Mihomo / Clash Rust / Meow）
 - 官方来源：[https://github.com/libnyanpasu/clash-nyanpasu](https://github.com/libnyanpasu/clash-nyanpasu)
-- 下载：[https://github.com/libnyanpasu/clash-nyanpasu/releases](https://github.com/libnyanpasu/clash-nyanpasu/releases)
-- 版本：v2.0.1（2026-10-31）
+- 下载：待确认
+- 版本：待确认
 - 说明：内核列表以官方主分支为准；已发布的 v2.0.1 仍包含 Clash Premium。
 
 ### Clash-Party
@@ -368,8 +368,6 @@
 - 平台：Android
 - 内核：sing-box
 - 原官方来源：[https://github.com/MatsuriDayo/NekoBoxForAndroid](https://github.com/MatsuriDayo/NekoBoxForAndroid)
-- 原官方下载：[https://github.com/MatsuriDayo/NekoBoxForAndroid/releases](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases)
-- 最后版本：1.4.2
 - 说明：Google Play 版本自 2024 年 5 月起不再由原项目维护；GitHub 官方仓库已归档，已自动归入历史项目。
 
 ## 核验规则
@@ -378,7 +376,7 @@
 - 仓库重建：配置了独立官方锚点的项目可在原 repository ID 消失后发现新 GitHub 仓库；原开发者身份一致，或两个不同官方来源域同时指向同一仓库时才自动确认。
 - 临时失败：网络错误、Latest 缺失或 App Store 区域无结果只标记待确认，并保留已配置官方入口。
 - 配置了官方打包清单的多内核客户端会自动更新已识别的内核。遇到未知组件时，详情会标出上次成功核验的清单。
-- “本版已核验发布包”列出在该版本官方 GitHub 发布中确认的安装包或 Web 包。平台栏也包括通过商店等其他渠道提供的版本。
+- “本版已核验发布包”列出同一次官方 GitHub 发布查询中确认的安装包或 Web 包。新版本暂缺上次核验到的平台包时会复查一次。平台栏也包括通过商店等其他渠道提供的版本。
 - 历史项目：GitHub 官方仓库归档后转入历史；第三方下载仅作历史资料，不自动替换为同名 fork、继任项目或镜像。
 - 版本回退：首次发现官方 Latest 回退时保留已确认版本；连续两次确认同一旧版本后更新。
 - 来源身份校验不等同于安装包安全认证。

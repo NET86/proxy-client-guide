@@ -40,6 +40,15 @@ def positive_integer(value: object) -> bool:
     return type(value) is int and value > 0
 
 
+def historical_tag_url(url: str, repository: str, tag: str) -> bool:
+    parsed = urllib.parse.urlsplit(url)
+    prefix = f"/{repository}/releases/tag/"
+    path = parsed.path.rstrip("/")
+    return (parsed.scheme == "https" and parsed.netloc.casefold() == "github.com"
+            and path[:len(prefix)].casefold() == prefix.casefold()
+            and urllib.parse.unquote(path[len(prefix):]) == tag)
+
+
 def single_line_label(value: object) -> bool:
     return (isinstance(value, str) and bool(value) and value == value.strip()
             and all(c.isprintable() or unicodedata.category(c) == "Zs" for c in value))
@@ -95,8 +104,12 @@ def atomic_write_text(path: Path, text: str) -> None:
             pass
 
 
+def json_text(value: dict[str, Any]) -> str:
+    return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+
+
 def write_json(path: Path, value: dict[str, Any]) -> None:
-    atomic_write_text(path, json.dumps(value, ensure_ascii=False, indent=2, sort_keys=False) + "\n")
+    atomic_write_text(path, json_text(value))
 
 
 def load_clients(path: Path = DEFAULT_CATALOG) -> list[dict[str, Any]]:
@@ -221,20 +234,28 @@ def load_clients(path: Path = DEFAULT_CATALOG) -> list[dict[str, Any]]:
         history = client.get("historical_release")
         if history is not None:
             if (source_type != "github" or not isinstance(history, dict) or not positive_integer(history.get("release_id"))
-                    or not isinstance(history.get("tag"), str) or not history["tag"].strip()):
+                    or not publishable_version(history.get("tag"))):
                 raise ValueError(f"{name}: invalid historical release identity")
+            for url in (download, client.get("download_page_url")):
+                if url and not historical_tag_url(url, client["github_repo"], history["tag"]):
+                    raise ValueError(f"{name}: historical download must point to its pinned repository and tag")
             assets = history.get("assets")
             if not isinstance(assets, list) or not assets:
                 raise ValueError(f"{name}: historical release requires pinned assets")
+            pin_ids = set()
+            pin_names = set()
             for asset in assets:
                 if (
                     not isinstance(asset, dict)
-                    or not isinstance(asset.get("name"), str)
-                    or not asset["name"].strip()
+                    or not single_line_label(asset.get("name"))
                     or not positive_integer(asset.get("id"))
                     or not positive_integer(asset.get("size"))
                 ):
                     raise ValueError(f"{name}: invalid historical asset pin")
+                if asset["id"] in pin_ids or asset["name"] in pin_names:
+                    raise ValueError(f"{name}: historical asset names and IDs must be unique")
+                pin_ids.add(asset["id"])
+                pin_names.add(asset["name"])
         core_evidence = client.get("core_evidence", [])
         if not isinstance(core_evidence, list):
             raise ValueError(f"{name}: core_evidence must be a list")

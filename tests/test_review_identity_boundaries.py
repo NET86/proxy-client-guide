@@ -29,7 +29,7 @@ class ReviewIdentityBoundaryTests(unittest.TestCase):
     def release(self):
         return {'id': 9000, 'tag_name': 'v2', 'published_at': '2026-10-06T00:00:00Z',
                 'draft': False, 'prerelease': False,
-                'assets': [{'id': 90001, 'name': 'client.bin', 'size': 100, 'state': 'uploaded'}]}
+                'assets': [{'id': 90001, 'name': 'FlClash-2-windows-amd64-setup.exe', 'size': 100, 'state': 'uploaded'}]}
 
     def api(self, url, token=None):
         self.calls.append(url)

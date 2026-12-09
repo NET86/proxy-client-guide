@@ -22,6 +22,29 @@ NOW = dt.datetime(2026, 9, 15, 8, 0, tzinfo=dt.timezone.utc)
 STAMP = d.iso(NOW)
 
 
+def package_asset(client_id, tag, asset_id=10):
+    stems = {
+        "asteriskmeta": "AsteriskMETA_{}-100-universal.apk", "clash-meta-android": "cmfa-{}-meta-universal-release.apk",
+        "clashx-meta": "ClashX.Meta.zip", "clash-party": "clash-party-macos-{}-arm64.pkg",
+        "clashmi": "clashmi_{}_windows_x64.exe", "karing": "karing_{}_windows_x64.exe",
+        "metacubexd": "MetaCubeXD-{}-win.exe", "sparkle": "sparkle-macos-{}-arm64.pkg",
+        "v2rayn": "v2rayN-windows-64.zip", "flclash": "FlClash-{}-windows-amd64-setup.exe",
+        "clash-verge-rev": "Clash.Verge_{}_x64-setup.exe", "clash-nyanpasu": "Clash.Nyanpasu_{}_x64.dmg",
+        "bettbox": "Bettbox-{}-linux-arm64.deb", "hiddify": "Hiddify-Android-arm64.apk",
+        "nekobox-android": "NekoBox-{}-arm64-v8a.apk", "sing-box": "SFA-{}-universal.apk",
+    }
+    version = tag[1:] if tag.startswith("v") and tag[1:2].isdigit() else tag
+    return {"id": asset_id, "name": stems[client_id].format(version), "size": 100, "state": "uploaded"}
+
+
+def set_package_evidence(client, release):
+    asset = package_asset(client["id"], release["version"])
+    release.update(repo_id=client["official_repo_id"], asset_count=1)
+    release["package_examples"] = source_audit.uploaded_package_examples(
+        {"tag_name": release["version"], "assets": [asset]}, client["release_packages"])
+    release["package_scope"] = release_packages_scope(client, release)
+
+
 class CatalogTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -520,7 +543,7 @@ class ResponseLimitTests(unittest.TestCase):
             for name in d.expected_observation_components(client)
         }
         old["source"].update(repo_id=client["official_repo_id"], full_name=client["github_repo"], last_activity_at=STAMP)
-        old["release"].update(version="v9", published_at=STAMP, asset_count=1)
+        old["release"] = AuditTests.scoped_release(client, version="v9", published_at=STAMP)
         later = NOW + dt.timedelta(hours=1)
         body = json.dumps({
             "id": client["official_repo_id"], "full_name": client["github_repo"], "owner": {"id": 2},
@@ -680,7 +703,7 @@ class ResponseLimitTests(unittest.TestCase):
             for name in d.expected_observation_components(client)
         }
         old["source"].update(repo_id=client["official_repo_id"], full_name=client["github_repo"], last_activity_at=STAMP)
-        old["release"].update(version="v9", published_at=STAMP, asset_count=1)
+        old["release"] = AuditTests.scoped_release(client, version="v9", published_at=STAMP)
         later = NOW + dt.timedelta(hours=1)
         for body in (b"x" * 1000, b'{"ok":'):
             with self.subTest(body_size=len(body)):
@@ -736,9 +759,9 @@ class AuditTests(unittest.TestCase):
         return value
 
     @staticmethod
-    def release(version="v9", published="2026-09-14T00:00:00Z", rid=99, assets=None):
+    def release(version="v9", published="2026-09-14T00:00:00Z", rid=99, assets=None, *, client_id="flclash"):
         if assets is None:
-            assets = [{"id": rid * 10 + 1, "name": "client.bin", "size": 100, "state": "uploaded"}]
+            assets = [package_asset(client_id, version, rid * 10 + 1)]
         return {
             "id": rid,
             "tag_name": version,
@@ -763,6 +786,8 @@ class AuditTests(unittest.TestCase):
             "last_activity_at": "2026-09-14T00:00:00Z",
             "consecutive_failures": 0,
         }
+        if client.get("official_repo_id"):
+            value["repo_id"] = client["official_repo_id"]
         value.update(updates)
         return value
 
@@ -781,6 +806,8 @@ class AuditTests(unittest.TestCase):
             "consecutive_failures": 0,
         }
         value.update(updates)
+        if client.get("release_packages"):
+            set_package_evidence(client, value)
         return value
 
     def test_different_repo_id_at_configured_path_is_confirmed_bad(self):
@@ -1074,7 +1101,7 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(out["release"]["state"], "assets_missing")
         self.assertNotIn("asset_count", out["release"])
         self.assertEqual(out["release"]["observed_asset_count"], 0)
-        self.assertTrue(any("no usable uploaded assets" in issue for issue in issues))
+        self.assertTrue(any("no matching uploaded release package" in issue for issue in issues))
         self.assertEqual(d.links_for(client, out, NOW)[1], client["download_url"])
 
     def test_same_tag_release_recreation_is_anomaly(self):
@@ -2090,13 +2117,6 @@ class RenderTests(unittest.TestCase):
 
     def base_observations(self):
         records = {}
-        package_filenames = {
-            "asteriskmeta": "AsteriskMETA_1-100-universal.apk", "clash-meta-android": "cmfa-1-meta-universal-release.apk",
-            "clashx-meta": "ClashX.Meta.zip", "clash-party": "clash-party-macos-1-arm64.pkg",
-            "clashmi": "clashmi_1_windows_x64.exe", "karing": "karing_1_windows_x64.exe",
-            "metacubexd": "MetaCubeXD-1-win.exe", "sparkle": "sparkle-macos-1-arm64.pkg",
-            "v2rayn": "v2rayN-windows-64.zip",
-        }
         for client in self.clients:
             if client["source_type"] == "manual":
                 continue
@@ -2136,12 +2156,9 @@ class RenderTests(unittest.TestCase):
                 }
             if client.get("release_packages"):
                 release = record["release"]
-                release.update(repo_id=client["official_repo_id"], release_id=1)
+                release["release_id"] = 1
                 record["source"]["repo_id"] = client["official_repo_id"]
-                asset = {"id": 10, "name": package_filenames[client["id"]], "size": 100, "state": "uploaded"}
-                release["package_examples"] = source_audit.uploaded_package_examples(
-                    {"tag_name": release["version"], "assets": [asset]}, client["release_packages"])
-                release["package_scope"] = release_packages_scope(client, release)
+                set_package_evidence(client, release)
             if client.get("core_evidence") or client.get("app_store_core_patterns"):
                 record["core_evidence"] = {
                     "scope": d.core_evidence_scope(client),
@@ -2245,6 +2262,7 @@ class RenderTests(unittest.TestCase):
     def test_remote_version_text_does_not_trip_controlled_copy_jargon_gate(self):
         observations = self.base_observations()
         observations["clients"]["flclash"]["release"]["version"] = "v2-lookup"
+        set_package_evidence(self.by_id["flclash"], observations["clients"]["flclash"]["release"])
         text = d.render_readme(self.clients, observations, NOW)
         self.assertIn("- 版本：v2-lookup", text)
         d.validate_readme(text, self.clients)
@@ -2401,6 +2419,7 @@ class RenderTests(unittest.TestCase):
         observations = self.base_observations()
         release = observations["clients"]["flclash"]["release"]
         release["version"] = "v-local-date"
+        set_package_evidence(self.by_id["flclash"], release)
         release["published_at"] = "2026-09-14T18:00:00Z"
         text = d.render_readme(self.clients, observations, NOW)
         section = text.split("### FlClash", 1)[1].split("### ", 1)[0]
