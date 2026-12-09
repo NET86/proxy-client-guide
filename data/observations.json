@@ -99,13 +99,13 @@
         "repo_id": 966153123,
         "owner_id": 131734194,
         "full_name": "KaringX/clashmi",
-        "last_activity_at": "2026-12-09T07:01:46Z",
+        "last_activity_at": "2026-12-09T07:56:13Z",
         "rediscovered_repo": false,
         "scope": "sha256:c6d635e584c29b3325ecd25a64a7a4f1ba14892cdb04034886c005cdd21c7c1d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-09T07:43:09Z",
-        "observed_at": "2026-12-09T07:43:09Z",
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "observed_at": "2026-12-09T08:30:22Z",
         "confirmed_archived": false
       },
       "release": {
@@ -117,20 +117,43 @@
         "scope": "sha256:3afcc460803a2f71177d4512747c5ce13ceea2ae4c10aae56f75aa6d4dd8655c",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-09T06:32:13Z",
-        "observed_at": "2026-12-09T06:32:13Z",
-        "repo_id": 966153123
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "observed_at": "2026-12-09T08:30:22Z",
+        "repo_id": 966153123,
+        "package_examples": {
+          "macOS": {
+            "id": 844042113,
+            "name": "clashmi_1.0.34.2003_macos_universal.dmg",
+            "size": 96166560
+          },
+          "Windows": {
+            "id": 844029399,
+            "name": "clashmi_1.0.34.2003_windows_x64.exe",
+            "size": 46337774
+          },
+          "Android": {
+            "id": 844031862,
+            "name": "clashmi_1.0.34.2003_android_arm.apk",
+            "size": 90914719
+          },
+          "Linux": {
+            "id": 844056788,
+            "name": "clashmi_1.0.34.2003_linux_amd64.AppImage",
+            "size": 62556664
+          }
+        },
+        "package_scope": "sha256:8ab0fd4c06c6697c4e293d30cdb5158bfb5091dc5f565f6e608da342c96ad51c"
       },
       "core_evidence": {
         "state": "ok",
         "scope": "sha256:539d0dae6ea8918247c0359585c6bfc893a0926135aea89a3b15210b4d6a11bb",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-09T07:43:09Z",
-        "observed_at": "2026-12-09T07:43:09Z",
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "observed_at": "2026-12-09T08:30:22Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/KaringX/clashmi/6070f4dde23db6549e436384c6158fef99444b89/README.md",
+            "url": "https://raw.githubusercontent.com/KaringX/clashmi/4a5efe42afcbd150722eeb29f2a452e4e1c863a3/README.md",
             "sha256": "09aebeb1841c85319ac5ab1e0d0869bd355cd9775cd664b73d396462e50743c4"
           }
         ],
@@ -226,9 +249,17 @@
         "scope": "sha256:8ec238a5a036edd1a77d4c952b3067f109adf63e1772440a8a5d3d0ed3d4d161",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-13T11:59:40Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 502510490
+        "observed_at": "2026-12-09T08:30:22Z",
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "repo_id": 502510490,
+        "package_examples": {
+          "macOS": {
+            "id": 742459979,
+            "name": "ClashX.Meta.zip",
+            "size": 90450023
+          }
+        },
+        "package_scope": "sha256:6a0f936a72e435e2364d2db9d6e403146c474abeee5d10de2a889957a1f8cba6"
       },
       "core_evidence": {
         "state": "ok",
@@ -270,25 +301,39 @@
         "scope": "sha256:3dc579caa502af23e632ecb70d1ef2af8fb5144cf4af0f448ade36123ea9d161",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-11T11:45:07Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 500719319
+        "observed_at": "2026-12-09T08:30:22Z",
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "repo_id": 500719319,
+        "package_examples": {
+          "Android": {
+            "id": 734481010,
+            "name": "cmfa-2.11.37-meta-arm64-v8a-release.apk",
+            "size": 47672833
+          }
+        },
+        "package_scope": "sha256:a795825aa5237da589c9d45ebef2e5e6e58ec3241b933140986c64ee9d090694"
       },
       "core_evidence": {
         "state": "ok",
-        "scope": "sha256:0e6a9620fc4a58e9ec0bb87aaa2bd2c3aed64635f98b0bd1c311acf1a52ec648",
-        "observation_state": "fresh",
-        "consecutive_failures": 0,
-        "observed_at": "2026-11-18T12:49:55Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/6e635124cc72f8c102b7e76d849c384deba28b3f/README.md",
-            "sha256": "a2fd688193620279326858557f3429924813c6842a022f0ec88dfd9d8db9472a"
+            "url": "https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/6e635124cc72f8c102b7e76d849c384deba28b3f/core/src/main/golang/go.mod",
+            "sha256": "8c05c55d769a42724ff64f8bb7bb37066378d76b0642e899dc7c33932ef9ad05"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/MetaCubeX/mihomo/0455d0d28c4526937380505153e65a843d8612e8/go.mod",
+            "repo_id": 369178935,
+            "sha256": "83ca6bf0ac01be6e27d867bce5e2cd88545e0109569f80918943a1a74ffae2cf",
+            "gitlink_url": "https://api.github.com/repos/MetaCubeX/ClashMetaForAndroid/contents/core/src/foss/golang/clash?ref=6e635124cc72f8c102b7e76d849c384deba28b3f"
           }
         ],
         "repo_id": 500719319,
-        "repo_full_name": "MetaCubeX/ClashMetaForAndroid"
+        "repo_full_name": "MetaCubeX/ClashMetaForAndroid",
+        "scope": "sha256:cad145404f9b0e9f2be70465f015945bc82ff0d804fae51c34c78a92394bb9b8",
+        "observation_state": "fresh",
+        "consecutive_failures": 0,
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "observed_at": "2026-12-09T08:30:22Z"
       }
     },
     "clash-nyanpasu": {
@@ -297,12 +342,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-09T02:20:40Z",
+        "last_activity_at": "2026-12-09T08:29:44Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T06:32:13Z",
-        "last_success_at": "2026-12-09T06:32:13Z",
+        "observed_at": "2026-12-09T08:30:22Z",
+        "last_success_at": "2026-12-09T08:30:22Z",
         "confirmed_archived": false
       },
       "release": {
@@ -363,9 +408,27 @@
         "scope": "sha256:892f96f1d8d9a2b04482fceeaecebca58ec66f66202ef282d3c2653195fd5a63",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-11-20T12:39:16Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 836976013
+        "observed_at": "2026-12-09T08:30:22Z",
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "repo_id": 836976013,
+        "package_examples": {
+          "macOS": {
+            "id": 770397618,
+            "name": "clash-party-catalina-2.0.5-arm64.pkg",
+            "size": 222472089
+          },
+          "Windows": {
+            "id": 770398466,
+            "name": "clash-party-win7-2.0.5-ia32-portable.7z",
+            "size": 136651449
+          },
+          "Linux": {
+            "id": 770407726,
+            "name": "clash-party-linux-2.0.5-arm64.deb",
+            "size": 190623596
+          }
+        },
+        "package_scope": "sha256:0485a4e1f015050ee2a538db29ae71c307e11a62d0bb9fc3cc9124809f18216a"
       },
       "core_evidence": {
         "state": "ok",
@@ -407,9 +470,27 @@
         "scope": "sha256:ca9deb9ff88c24c319e6b1790666dcf7cf730645581187b940fc72fa8c67ff3c",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-01T06:34:57Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 838206019
+        "observed_at": "2026-12-09T08:30:22Z",
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "repo_id": 838206019,
+        "package_examples": {
+          "macOS": {
+            "id": 813589082,
+            "name": "sparkle-macos-1.26.11-arm64.pkg",
+            "size": 207989228
+          },
+          "Windows": {
+            "id": 813589083,
+            "name": "sparkle-windows-1.26.11-arm64-portable.7z",
+            "size": 141762334
+          },
+          "Linux": {
+            "id": 813589094,
+            "name": "sparkle-linux-1.26.11-arm64.deb",
+            "size": 164221564
+          }
+        },
+        "package_scope": "sha256:900deafcf9784ea9a1bcc00efe72f2a88948b1a7a14f1d73fae60384cbae4e13"
       },
       "core_evidence": {
         "state": "ok",
@@ -451,9 +532,32 @@
         "scope": "sha256:ca2f3b2cd1bda6fd6f31a27d900a65a35355cb39201696fad10f53d5246a031d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-01T06:34:57Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 664925328
+        "observed_at": "2026-12-09T08:30:22Z",
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "repo_id": 664925328,
+        "package_examples": {
+          "macOS": {
+            "id": 814148087,
+            "name": "MetaCubeXD-1.278.1-mac-x64.dmg",
+            "size": 147178622
+          },
+          "Windows": {
+            "id": 814145715,
+            "name": "MetaCubeXD-1.278.1-win-arm64.exe",
+            "size": 129423629
+          },
+          "Linux": {
+            "id": 814153228,
+            "name": "MetaCubeXD-1.278.1-linux-amd64.deb",
+            "size": 118426700
+          },
+          "Web 界面": {
+            "id": 814135752,
+            "name": "compressed-dist.tgz",
+            "size": 2550024
+          }
+        },
+        "package_scope": "sha256:b91451b4a24ba7a033e94bc775c818990e50a890750972e57960b2825acba0b1"
       },
       "core_evidence": {
         "state": "ok",
@@ -543,9 +647,22 @@
         "scope": "sha256:92800e2fd46ced955a702f8b46f429a9322152ffa4762e66fe61ca48387ab7d4",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-07T14:54:45Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 1262202400
+        "observed_at": "2026-12-09T08:30:22Z",
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "repo_id": 1262202400,
+        "package_examples": {
+          "默认版 APK": {
+            "id": 845489831,
+            "name": "AsteriskMETA_1.3.3-644-arm64-v8a.apk",
+            "size": 41976877
+          },
+          "Meow 版 APK": {
+            "id": 845490020,
+            "name": "AsteriskMETA_1.3.3-meow-644-arm64-v8a.apk",
+            "size": 28279783
+          }
+        },
+        "package_scope": "sha256:097cdb6466544208b19b42f61bb3885e3f48a1e38e14c1456f886987e30a54fd"
       },
       "core_evidence": {
         "state": "ok",
@@ -644,9 +761,32 @@
         "scope": "sha256:c6eed4a5f898741cb6973be0bdd74933116914c3875b7bc97693fac885210c19",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "observed_at": "2026-11-19T12:40:41Z",
-        "repo_id": 714929749
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "observed_at": "2026-12-09T08:30:22Z",
+        "repo_id": 714929749,
+        "package_examples": {
+          "macOS": {
+            "id": 765922394,
+            "name": "karing_1.2.26.2934_macos_universal.dmg",
+            "size": 116908954
+          },
+          "Windows": {
+            "id": 765939914,
+            "name": "karing_1.2.26.2934_windows_x64.exe",
+            "size": 52032562
+          },
+          "Android": {
+            "id": 765896306,
+            "name": "karing_1.2.26.2934_android_arm.apk",
+            "size": 106575568
+          },
+          "Linux": {
+            "id": 766044219,
+            "name": "karing_1.2.26.2934_linux_amd64.AppImage",
+            "size": 73660920
+          }
+        },
+        "package_scope": "sha256:050e803786b9e8069c7900a97d0c012ad4dd88439d75955c6168407fe8678be4"
       },
       "core_evidence": {
         "state": "ok",
@@ -688,17 +828,30 @@
         "scope": "sha256:f2bb2853cd05f34994c16da3931d07faeb332ad33efaee7a38582b09eaeef3eb",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-10-14T08:05:16Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "repo_id": 199570071
+        "observed_at": "2026-12-09T08:30:22Z",
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "repo_id": 199570071,
+        "package_examples": {
+          "macOS": {
+            "id": 629942929,
+            "name": "v2rayN-macos-64.dmg",
+            "size": 142743437
+          },
+          "Windows": {
+            "id": 629945391,
+            "name": "v2rayN-windows-64-desktop.zip",
+            "size": 144735873
+          },
+          "Linux": {
+            "id": 629942502,
+            "name": "v2rayN-linux-64.deb",
+            "size": 86619748
+          }
+        },
+        "package_scope": "sha256:4bdcbcbb7e5769f954646273150ca2a279f2bcc8f18b90b110c795e61d03bf27"
       },
       "core_evidence": {
         "state": "ok",
-        "scope": "sha256:bf47a77d33c4b9e1ee73ffcc4c11139bc66290a333fd7cae91708b7857094ee4",
-        "observation_state": "fresh",
-        "consecutive_failures": 0,
-        "observed_at": "2026-11-22T12:23:15Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
         "evidence_snapshots": [
           {
             "url": "https://raw.githubusercontent.com/wiki/2dust/v2rayN/List-of-supported-cores.md",
@@ -706,7 +859,25 @@
           }
         ],
         "repo_id": 199570071,
-        "repo_full_name": "2dust/v2rayN"
+        "repo_full_name": "2dust/v2rayN",
+        "documented_cores": [
+          "Xray",
+          "v2fly",
+          "Mihomo",
+          "sing-box",
+          "Hysteria 2",
+          "NaiveProxy",
+          "TUIC",
+          "Juicity",
+          "Brook",
+          "OverTLS",
+          "ShadowQUIC"
+        ],
+        "scope": "sha256:74835d6a7918c6c65f43c6240c04518b4b0313d6458f790ed9e82d9c6d6ba9d2",
+        "observation_state": "fresh",
+        "consecutive_failures": 0,
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "observed_at": "2026-12-09T08:30:22Z"
       }
     },
     "nekobox-android": {
@@ -826,6 +997,31 @@
         "consecutive_failures": 0,
         "observed_at": "2026-09-21T22:01:09Z",
         "last_success_at": "2026-12-08T21:49:50Z"
+      }
+    },
+    "clashn-legacy": {
+      "source": {
+        "state": "ok",
+        "repo_id": 476687679,
+        "owner_id": 31833384,
+        "full_name": "2dust/clashN",
+        "last_activity_at": "2024-06-29T02:06:24Z",
+        "confirmed_archived": false,
+        "scope": "sha256:c0d0ddb4f630dba8bf0a9de7859ad9338e5223877138516f295309f709b5c9c8",
+        "observation_state": "fresh",
+        "consecutive_failures": 0,
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "observed_at": "2026-12-09T08:30:22Z"
+      },
+      "historical_release": {
+        "state": "ok",
+        "tag": "2.22",
+        "release_id": 153118824,
+        "scope": "sha256:ca0f1b17891e24daa1b5e28911f08bc602525dbd5cd70cedc2060dda0c34a070",
+        "observation_state": "fresh",
+        "consecutive_failures": 0,
+        "last_success_at": "2026-12-09T08:30:22Z",
+        "observed_at": "2026-12-09T08:30:22Z"
       }
     },
     "stash": {
@@ -975,11 +1171,11 @@
     }
   },
   "health": {
-    "attempted": 24,
-    "succeeded": 24,
+    "attempted": 25,
+    "succeeded": 25,
     "coverage": 1.0,
     "anomalies": [],
-    "attempted_last_run": 24,
-    "succeeded_last_run": 24
+    "attempted_last_run": 25,
+    "succeeded_last_run": 25
   }
 }
