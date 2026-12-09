@@ -121,7 +121,7 @@ class ReviewIdentityBoundaryTests(unittest.TestCase):
             {'url': pinned, 'sha256': hashlib.sha256(content.encode()).hexdigest()}])
         observations = {'clients': {'flclash': out}}
         d.health_check([self.client], observations, refreshed_at)
-        self.assertIn('| FlClash | 🟢 |', d.render_readme([self.client], observations, refreshed_at))
+        self.assertIn('| [FlClash](#client-flclash) | 🟢 |', d.render_readme([self.client], observations, refreshed_at))
 
     def test_current_flclash_config_evidence_still_requires_mihomo_import(self):
         for content, state in ((None, 'missing'), ('package core\nimport "example.com/other"\n', 'mismatch')):
