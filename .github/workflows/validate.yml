@@ -37,3 +37,16 @@ jobs:
           CI_BASE_SHA: ${{ steps.identity.outputs.base }}
           CI_HEAD_SHA: ${{ steps.identity.outputs.head }}
         run: git diff --check "$CI_BASE_SHA" "$CI_HEAD_SHA"
+
+      - name: Set up Python 3.14 for compatibility tests
+        id: compat
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+          update-environment: false
+
+      - name: Run full suite on Python 3.14
+        env:
+          COMPAT_PYTHON: ${{ steps.compat.outputs.python-path }}
+          PYTHONPATH: tests
+        run: '"$COMPAT_PYTHON" -m unittest discover -s tests -q'

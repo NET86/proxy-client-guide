@@ -6,6 +6,7 @@ import json
 import os
 import re
 import tempfile
+import unicodedata
 import urllib.parse
 from pathlib import Path
 from typing import Any
@@ -23,6 +24,8 @@ CATEGORY_ORDER = {"mihomo": 0, "sing_box": 1, "multi_core": 2, "proprietary": 3,
 
 OBSERVATION_VERSION = 2
 GITHUB_REPOSITORY_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]+")
+BLOCKED_TEXT = ("orymi.net", "starlinkboost.com", "高速机场推荐")
+FORBIDDEN_AUTOMATIC_REPLACEMENTS = ("flclashx", "slothclash", "clashfest")
 
 
 def canonical_repository(value: object) -> bool:
@@ -35,6 +38,18 @@ def canonical_repository(value: object) -> bool:
 
 def positive_integer(value: object) -> bool:
     return type(value) is int and value > 0
+
+
+def single_line_label(value: object) -> bool:
+    return (isinstance(value, str) and bool(value) and value == value.strip()
+            and all(c.isprintable() or unicodedata.category(c) == "Zs" for c in value))
+
+
+def publishable_version(value: object) -> bool:
+    if not single_line_label(value):
+        return False
+    lower = value.casefold()
+    return not any(term in lower for term in (*BLOCKED_TEXT, *FORBIDDEN_AUTOMATIC_REPLACEMENTS, "/releases/download/"))
 
 
 def validate_patterns(value: object, name: str, field: str) -> None:
@@ -58,11 +73,18 @@ def read_json(path: Path) -> dict[str, Any]:
 
 
 def atomic_write_text(path: Path, text: str) -> None:
+    data = text.encode("utf-8")
+    try:
+        with path.open("rb") as existing:
+            if existing.read(len(data) + 1) == data:
+                return
+    except (FileNotFoundError, PermissionError):
+        pass
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(text)
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(data)
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(tmp, path)

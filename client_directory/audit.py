@@ -12,9 +12,10 @@ import re
 import time
 import urllib.error
 import urllib.parse
+from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from .catalog import OBSERVATION_VERSION, canonical_repository
+from .catalog import OBSERVATION_VERSION, canonical_repository, positive_integer, publishable_version, single_line_label
 from .evidence import (
     ObservationError, component_fresh, confirmed_github_latest_rollback, core_evidence_scope,
     derive_health, display_date, failure_record, fresh_timestamp, github_discovery_scope, historical_release_scope,
@@ -22,7 +23,7 @@ from .evidence import (
     scoped_lkg, source_scope, unverified_record, utc_now,
 )
 from .manifests import ManifestMismatch, bundled_cores, declared_module, documented_cores, local_dependency, local_module_url
-from .transport import DiscoveryBudget, DiscoveryBudgetExceeded, request_json, request_text
+from .transport import DiscoveryBudget, DiscoveryBudgetExceeded, GitHubAuditSession, request_json, request_text
 
 MAX_AUDIT_WORKERS = 6
 MAX_DISCOVERY_CANDIDATES = 32
@@ -44,11 +45,21 @@ class CoreFileMissing(ObservationError):
     """An identity-checked read returned 404."""
 
 
+class AmbiguousReleaseAsset(ObservationError):
+    """One release assigns a file name or numeric asset ID more than once."""
+
+
+@dataclass
+class AuditStats:
+    incomplete_clients: list[str] = field(default_factory=list)
+    unchanged_repo_checks: int = 0
+
+
 def require_repo_schema(value: dict[str, Any]) -> None:
     owner = value.get("owner")
-    if type(value.get("id")) is not int or not canonical_repository(value.get("full_name")):
+    if not positive_integer(value.get("id")) or not canonical_repository(value.get("full_name")):
         raise ObservationError("GitHub repository schema changed")
-    if not isinstance(owner, dict) or type(owner.get("id")) is not int:
+    if not isinstance(owner, dict) or not positive_integer(owner.get("id")):
         raise ObservationError("GitHub repository owner schema changed")
     if type(value.get("archived")) is not bool or type(value.get("disabled")) is not bool:
         raise ObservationError("GitHub repository lifecycle schema changed")
@@ -58,21 +69,27 @@ def require_repo_schema(value: dict[str, Any]) -> None:
 
 
 def require_release_schema(value: dict[str, Any]) -> None:
-    if type(value.get("id")) is not int or not isinstance(value.get("tag_name"), str):
+    if not positive_integer(value.get("id")) or not publishable_version(value.get("tag_name")):
         raise ObservationError("GitHub release identity schema changed")
     if parse_time(value.get("published_at")) is None:
         raise ObservationError("GitHub release published_at schema changed")
     if type(value.get("draft")) is not bool or type(value.get("prerelease")) is not bool or not isinstance(value.get("assets"), list):
         raise ObservationError("GitHub release schema incomplete")
+    names: set[str] = set()
+    ids: set[int] = set()
     for asset in value["assets"]:
         if (
             not isinstance(asset, dict)
-            or type(asset.get("id")) is not int
-            or not isinstance(asset.get("name"), str)
-            or type(asset.get("size")) is not int
-            or not isinstance(asset.get("state"), str)
+            or not positive_integer(asset.get("id"))
+            or not single_line_label(asset.get("name"))
+            or type(asset.get("size")) is not int or asset["size"] < 0
+            or not single_line_label(asset.get("state"))
         ):
             raise ObservationError("GitHub release asset schema changed")
+        if asset["name"] in names or asset["id"] in ids:
+            raise AmbiguousReleaseAsset("GitHub release repeats an asset name or ID")
+        names.add(asset["name"])
+        ids.add(asset["id"])
 
 
 def usable_release_asset_count(value: dict[str, Any]) -> int:
@@ -169,9 +186,9 @@ def validate_app_store(value: dict[str, Any]) -> dict[str, Any] | None:
     first = entries[0]
     if not isinstance(first, dict):
         raise ObservationError("App Store result schema changed")
-    if type(first.get("trackId")) is not int or not isinstance(first.get("sellerName"), str):
+    if not positive_integer(first.get("trackId")) or not single_line_label(first.get("sellerName")):
         raise ObservationError("App Store identity schema changed")
-    if not isinstance(first.get("version"), str) or parse_time(first.get("currentVersionReleaseDate")) is None:
+    if not publishable_version(first.get("version")) or parse_time(first.get("currentVersionReleaseDate")) is None:
         raise ObservationError("App Store release schema changed")
     return first
 
@@ -578,8 +595,8 @@ def audit_github_discovery(
         return fetch_text(url)
 
     def discovery_json(url: str, token_value: str | None) -> dict[str, Any] | None:
-        if request is request_json:
-            return request_json(url, token_value, budget=budget)
+        if request is request_json or isinstance(request, GitHubAuditSession):
+            return request(url, token_value, budget=budget)
         budget.before_attempt()
         return request(url, token_value)
 
@@ -860,7 +877,30 @@ def audit_github(
         canonical_repo = metadata["full_name"]
         canonical_repo_id = metadata["id"]
 
+        def observe_source(current: dict[str, Any]) -> dict[str, Any]:
+            if current["disabled"]:
+                return negative_record(
+                    previous_source, stamp, source_scope_value, "disabled",
+                    observed_repo_id=current["id"], observed_owner_id=current["owner"]["id"],
+                    observed_full_name=current["full_name"], confirmed_archived=current["archived"],
+                )
+            pushed_at = current.get("pushed_at")
+            pushed = require_not_future(pushed_at, now, "GitHub repository pushed_at") if pushed_at is not None else None
+            fields = {"rediscovered_repo": recovered_by_discovery} if client.get("github_discovery") else {}
+            return positive_record(
+                previous_source, stamp, source_scope_value,
+                state="archived" if current["archived"] else "ok",
+                repo_id=current["id"], owner_id=current["owner"]["id"], full_name=current["full_name"],
+                last_activity_at=iso(pushed) if pushed is not None else None,
+                confirmed_archived=current["archived"], **fields,
+            )
+
+        source_changed = False
+
         def verify_canonical_repo_identity() -> None:
+            nonlocal source_changed
+            if source_changed:
+                raise ObservationError("canonical GitHub repository changed during audit")
             # Always verify the path actually used for release/content requests,
             # including after recovery through the pinned numeric repository ID.
             current = request(f"https://api.github.com/repos/{canonical_repo}", token)
@@ -871,47 +911,22 @@ def audit_github(
                 # A confirmed identity conflict is not a transient HTTP failure.
                 # Persist it on source so cached successful releases cannot keep
                 # exposing a path now owned by a different repository.
+                source_changed = True
                 result["source"] = negative_record(
                     result.get("source", previous_source), stamp, source_scope_value,
                     "identity_mismatch", observed_repo_id=current["id"],
                     observed_full_name=current["full_name"],
                 )
                 raise ObservationError("canonical GitHub repository path changed identity during audit")
+            if current["disabled"] != metadata["disabled"] or current["archived"] != metadata["archived"]:
+                source_changed = True
+                result["source"] = observe_source(current)
+                raise ObservationError("canonical GitHub repository lifecycle changed during audit")
 
-        pushed_at = metadata.get("pushed_at")
-        pushed = require_not_future(pushed_at, now, "GitHub repository pushed_at") if pushed_at is not None else None
-        state = "disabled" if metadata["disabled"] else "archived" if metadata["archived"] else "ok"
-        if state == "disabled":
-            result["source"] = negative_record(
-                previous_source,
-                stamp,
-                source_scope_value,
-                "disabled",
-                observed_repo_id=metadata["id"],
-                observed_owner_id=metadata["owner"]["id"],
-                observed_full_name=metadata["full_name"],
-                confirmed_archived=metadata['archived'],
-            )
-            anomalies.append(f"{client['id']}: official repository disabled")
-            ok = False
-        else:
-            source_fields: dict[str, Any] = {
-                "state": state,
-                "repo_id": metadata["id"],
-                "owner_id": metadata["owner"]["id"],
-                "full_name": metadata["full_name"],
-                "last_activity_at": iso(pushed) if pushed is not None else None,
-                'confirmed_archived': metadata['archived'],
-            }
-            if client.get("github_discovery"):
-                source_fields["rediscovered_repo"] = recovered_by_discovery
-            source_record = positive_record(
-                previous_source,
-                stamp,
-                source_scope_value,
-                **source_fields,
-            )
-            result["source"] = source_record
+        result["source"] = observe_source(metadata)
+        state = result["source"]["state"]
+        if metadata["disabled"]:
+            return result, [f"{client['id']}: official repository disabled"], False
     except (OSError, urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, ObservationError, ValueError) as exc:
         result["source"] = failure_record(previous_source, stamp, str(exc), source_scope_value)
         return result, anomalies, False
@@ -1099,6 +1114,11 @@ def audit_github(
                             tag=history["tag"],
                             release_id=release["id"],
                         )
+        except AmbiguousReleaseAsset as exc:
+            result["historical_release"] = negative_record(previous_history, stamp, history_scope_value,
+                                                           "asset_mismatch", observed_reason=str(exc))
+            anomalies.append(f"{client['id']}: {exc}")
+            ok = False
         except (OSError, urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, ObservationError, ValueError) as exc:
             result["historical_release"] = failure_record(previous_history, stamp, str(exc), history_scope_value)
             ok = False
@@ -1218,6 +1238,8 @@ def audit(
     request: Callable[..., dict[str, Any] | None] = request_json,
     fetch_text: Callable[[str], str | None] = request_text,
     now: dt.datetime | None = None,
+    *,
+    stats: AuditStats | None = None,
 ) -> dict[str, Any]:
     current = now or utc_now()
     stamp = iso(current)
@@ -1229,6 +1251,8 @@ def audit(
     output["clients"] = {}
     previous = observations.get("clients", {})
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if request is request_json:
+        request = GitHubAuditSession(token)
     remote_clients = [client for client in clients if client["source_type"] != "manual"]
 
     def audit_one(client: dict[str, Any]) -> tuple[dict[str, Any], list[str], bool]:
@@ -1238,6 +1262,7 @@ def audit(
         return audit_app_store_source(client, old, current, request, fetch_text, token)
 
     succeeded = 0
+    incomplete = []
     if remote_clients:
         worker_count = min(MAX_AUDIT_WORKERS, len(remote_clients))
         with concurrent.futures.ThreadPoolExecutor(max_workers=worker_count, thread_name_prefix="client-audit") as executor:
@@ -1245,6 +1270,11 @@ def audit(
             for client, (record, _, ok) in zip(remote_clients, executor.map(audit_one, remote_clients)):
                 output["clients"][client["id"]] = record
                 succeeded += int(ok)
+                if not ok:
+                    incomplete.append(client["id"])
+    if stats is not None:
+        stats.incomplete_clients = incomplete
+        stats.unchanged_repo_checks = request.not_modified if isinstance(request, GitHubAuditSession) else 0
     output["health"] = derive_health(clients, output, current)
     output["health"]["attempted_last_run"] = len(remote_clients)
     output["health"]["succeeded_last_run"] = succeeded
