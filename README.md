@@ -4,7 +4,7 @@
 
 收录常见代理客户端，并按主要内核或实现方式分类。
 状态基于官方来源与维护时间，仅用于导航参考，不代表安全背书。
-核验：最近成功日期 2026-12-09（北京时间，下同）。
+核验：最近成功日期 2026-12-09；2 项待成功核验（北京时间，下同）。
 > 核验异常会标记为待确认；除身份冲突或配置变更外，保留已配置官方入口。
 
 > 🟢 近半年有更新；🟡 最近更新距今半年至一年；🕒 最近更新距今一年以上；❓ 待确认；🔴 历史项目。
@@ -323,6 +323,7 @@
 - 分类：历史项目
 - 状态：🔴 历史项目
 - 平台：Android
+- 说明：原作者在 2021 年归档了这份早期源码。核验覆盖源码仓库，2.5.12 APK 来自第三方存档。
 - 第三方下载：[https://github.com/clashdownload/Clash_for_Android/releases/tag/2.5.12](https://github.com/clashdownload/Clash_for_Android/releases/tag/2.5.12)
 
 ### Clash for Windows
@@ -330,6 +331,7 @@
 - 分类：历史项目
 - 状态：🔴 历史项目
 - 平台：macOS / Windows / Linux
+- 说明：原作者向微软 WinGet 提交了 Windows 安装清单，内含 x86、x64 和 ARM64 的 SHA-256。原下载仓库已不可用。
 - 第三方下载：[https://github.com/clashdownload/Clash_for_Windows/releases/tag/0.20.39](https://github.com/clashdownload/Clash_for_Windows/releases/tag/0.20.39)
 
 ### Clash Verge
@@ -357,6 +359,7 @@
 - 分类：历史项目
 - 状态：🔴 历史项目
 - 平台：macOS
+- 说明：原仓库和原作者的 Sparkle 更新源均已无法取得发布记录。
 - 第三方下载：[https://github.com/clashbk/clashx/releases/tag/1.96.2](https://github.com/clashbk/clashx/releases/tag/1.96.2)
 
 ### ClashX Pro
@@ -364,7 +367,7 @@
 - 分类：历史项目
 - 状态：🔴 历史项目
 - 平台：macOS
-- 说明：未找到可对应第三方历史包的原项目源码。
+- 说明：微软已停用原 App Center 分发服务。现有历史包未找到可对应的原作者发布记录。
 - 第三方下载：[https://github.com/clashdownload/ClashX_Pro/releases/tag/1.97.0.4](https://github.com/clashdownload/ClashX_Pro/releases/tag/1.97.0.4)
 
 ### NekoBox for Android

@@ -340,13 +340,13 @@ class AdversarialRegressionTests(unittest.TestCase):
         self.assertEqual(d.links_for(client, record, NOW)[1], client["download_url"])
 
     def test_manual_source_never_authorizes_main_download(self):
-        client = copy.deepcopy(self.by_id["cfw-legacy"])
+        client = copy.deepcopy(self.by_id["clashx-legacy"])
         client["download_url"] = client["third_party_archives"][0]["url"]
         self.assertEqual(d.links_for(client, {}, NOW)[1], "")
 
     def test_catalog_rejects_manual_main_download(self):
         payload = json.loads((ROOT / "data" / "clients.json").read_text(encoding="utf-8"))
-        target = next(item for item in payload["clients"] if item["id"] == "cfw-legacy")
+        target = next(item for item in payload["clients"] if item["id"] == "clashx-legacy")
         target["download_url"] = target["third_party_archives"][0]["url"]
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "clients.json"
@@ -355,7 +355,7 @@ class AdversarialRegressionTests(unittest.TestCase):
                 d.load_clients(path)
 
     def test_manual_audit_has_no_fake_heartbeat_record(self):
-        client = self.by_id["cfw-legacy"]
+        client = self.by_id["clashx-legacy"]
         out = d.audit([client], {"version": d.OBSERVATION_VERSION, "clients": {}}, now=NOW)
         self.assertNotIn(client["id"], out["clients"])
         self.assertEqual(out["health"]["attempted"], 0)

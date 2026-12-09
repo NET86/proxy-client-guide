@@ -23,7 +23,7 @@ class GeneratedPairTests(unittest.TestCase):
             catalog=base / "catalog.json", observations=base / "observations.json",
             output=base / "README.md", audit=True, check=False, health_check=False,
         )
-        manual = next(client for client in d.load_clients() if client["id"] == "cfw-legacy")
+        manual = next(client for client in d.load_clients() if client["id"] == "clashx-legacy")
         catalog.write_json(self.args.catalog, {"version": 3, "clients": [manual]})
         self.enterContext(patch.object(d, "parse_args", return_value=self.args))
         self.enterContext(patch.object(d, "utc_now", return_value=fixtures.NOW))

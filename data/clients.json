@@ -729,8 +729,18 @@
         "linux": true,
         "tvos": false
       },
-      "source_type": "manual",
+      "source_type": "winget_history",
+      "winget_history": {
+        "pull_number": 123200,
+        "pull_id": 1566210161,
+        "author_id": 16091562,
+        "merge_commit": "dbbef7426349d920a81c75d6d3046481ea727e87",
+        "package_id": "Fndroid.ClashForWindows",
+        "version": "0.20.39",
+        "manifest_sha256": "52b0eba6d01cf69d1d763d232fa2208e6f67695fdd1cf42143b0ce1689490d65"
+      },
       "download_url": "",
+      "source_note": "原作者向微软 WinGet 提交了 Windows 安装清单，内含 x86、x64 和 ARM64 的 SHA-256。原下载仓库已不可用。",
       "third_party_archives": [
         {
           "url": "https://github.com/clashdownload/Clash_for_Windows/releases/tag/0.20.39"
@@ -751,6 +761,7 @@
       },
       "source_type": "manual",
       "download_url": "",
+      "source_note": "原仓库和原作者的 Sparkle 更新源均已无法取得发布记录。",
       "third_party_archives": [
         {
           "url": "https://github.com/clashbk/clashx/releases/tag/1.96.2"
@@ -771,7 +782,7 @@
       },
       "source_type": "manual",
       "download_url": "",
-      "source_note": "未找到可对应第三方历史包的原项目源码。",
+      "source_note": "微软已停用原 App Center 分发服务。现有历史包未找到可对应的原作者发布记录。",
       "third_party_archives": [
         {
           "url": "https://github.com/clashdownload/ClashX_Pro/releases/tag/1.97.0.4"
@@ -790,8 +801,13 @@
         "linux": false,
         "tvos": false
       },
-      "source_type": "manual",
+      "source_type": "github",
+      "github_repo": "Kr328/ClashForAndroidDeprecated",
+      "official_repo_id": 367518247,
+      "historical_source_owner_id": 39107975,
+      "release_source": "manual",
       "download_url": "",
+      "source_note": "原作者在 2021 年归档了这份早期源码。核验覆盖源码仓库，2.5.12 APK 来自第三方存档。",
       "third_party_archives": [
         {
           "url": "https://github.com/clashdownload/Clash_for_Android/releases/tag/2.5.12"
