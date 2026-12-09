@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_readme as d
 from client_directory import audit as source_audit, transport
+from client_directory.evidence import release_packages_scope
 from client_directory.report import core_description
 
 NOW = dt.datetime(2026, 9, 15, 8, 0, tzinfo=dt.timezone.utc)
@@ -119,7 +120,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(self.by_id["sing-box"]["core"], "sing-box")
         self.assertEqual(self.by_id["clash-nyanpasu"]["core"], "多内核")
         self.assertEqual(self.by_id["clash-party"]["core"], "多内核（Mihomo / Smart Core）")
-        self.assertEqual(self.by_id["v2rayn"]["core"], "多内核（Xray / v2fly / Mihomo / sing-box 等）")
+        self.assertEqual(self.by_id["v2rayn"]["core"], "多内核")
         self.assertEqual(self.by_id["nekobox-android"]["source_note"], "Google Play 版本自 2024 年 5 月起不再由原项目维护。")
         self.assertTrue(self.by_id["sing-box"]["platforms"]["tvos"])
         self.assertTrue(self.by_id["stash"]["platforms"]["windows"])
@@ -2089,6 +2090,13 @@ class RenderTests(unittest.TestCase):
 
     def base_observations(self):
         records = {}
+        package_filenames = {
+            "asteriskmeta": "AsteriskMETA_1-100-universal.apk", "clash-meta-android": "cmfa-1-meta-universal-release.apk",
+            "clashx-meta": "ClashX.Meta.zip", "clash-party": "clash-party-macos-1-arm64.pkg",
+            "clashmi": "clashmi_1_windows_x64.exe", "karing": "karing_1_windows_x64.exe",
+            "metacubexd": "MetaCubeXD-1-win.exe", "sparkle": "sparkle-macos-1-arm64.pkg",
+            "v2rayn": "v2rayN-windows-64.zip",
+        }
         for client in self.clients:
             if client["source_type"] == "manual":
                 continue
@@ -2126,6 +2134,14 @@ class RenderTests(unittest.TestCase):
                     "published_at": "2026-09-14T00:00:00Z",
                     "consecutive_failures": 0,
                 }
+            if client.get("release_packages"):
+                release = record["release"]
+                release.update(repo_id=client["official_repo_id"], release_id=1)
+                record["source"]["repo_id"] = client["official_repo_id"]
+                asset = {"id": 10, "name": package_filenames[client["id"]], "size": 100, "state": "uploaded"}
+                release["package_examples"] = source_audit.uploaded_package_examples(
+                    {"tag_name": release["version"], "assets": [asset]}, client["release_packages"])
+                release["package_scope"] = release_packages_scope(client, release)
             if client.get("core_evidence") or client.get("app_store_core_patterns"):
                 record["core_evidence"] = {
                     "scope": d.core_evidence_scope(client),
@@ -2305,8 +2321,8 @@ class RenderTests(unittest.TestCase):
         clashn = next(line for line in text.splitlines() if line.startswith("| ClashN |"))
         self.assertIn("[原官方仓库]", verge)
         self.assertIn("[原官方下载页]", verge)
-        self.assertIn("[原项目]", clashn)
-        self.assertTrue(clashn.rstrip().endswith("| — |"))
+        self.assertIn("[原官方仓库]", clashn)
+        self.assertIn("[原官方下载页](https://github.com/2dust/clashN/releases/tag/2.22)", clashn)
 
     def test_detail_sections_keep_bare_urls(self):
         text = d.render_readme(self.clients, self.base_observations(), NOW)
@@ -2326,17 +2342,21 @@ class RenderTests(unittest.TestCase):
         record = observations["clients"][client["id"]]
         record["source"]["repo_id"] = client["official_repo_id"]
         record["core_evidence"].update(repo_id=client["official_repo_id"], bundled_cores=["Mihomo", "Clash Rust", "Meow"])
+        client = next(c for c in self.clients if c["id"] == "v2rayn")
+        record = observations["clients"][client["id"]]
+        record["source"]["repo_id"] = client["official_repo_id"]
+        record["core_evidence"].update(repo_id=client["official_repo_id"], documented_cores=["Xray", "TUIC"])
         text = d.render_readme(self.clients, observations, NOW)
         section = text.split("## 多内核客户端\n", 1)[1].split("\n## 闭源客户端", 1)[0]
         self.assertIn("| 客户端 | 状态 | macOS |", section)
         self.assertNotIn("| 客户端 | 状态 | 内核 |", section)
         self.assertNotIn("Mihomo / Clash Rust / Meow", section)
         self.assertNotIn("Mihomo / Smart Core", section)
-        self.assertNotIn("Xray / v2fly / Mihomo / sing-box 等", section)
+        self.assertNotIn("Xray / TUIC", section)
         details = text.split("## 项目详情\n", 1)[1]
         self.assertIn("- 内核：多内核（Mihomo / Clash Rust / Meow）", details)
         self.assertIn("- 内核：多内核（Mihomo / Smart Core）", details)
-        self.assertIn("- 内核：多内核（Xray / v2fly / Mihomo / sing-box 等）", details)
+        self.assertIn("- 内核：多内核（Xray / TUIC）", details)
 
     def test_readme_omits_noop_verification_but_exposes_evidence_age(self):
         text = d.render_readme(self.clients, self.base_observations(), NOW)

@@ -100,6 +100,12 @@
         "repo_patterns": [
           "\\bclashmi\\b"
         ]
+      },
+      "release_packages": {
+        "macOS": "clashmi_{version}_macos_(?:universal|arm64|x64)\\.(?:dmg|pkg)",
+        "Windows": "clashmi_{version}_windows_(?:x64|arm64)\\.(?:exe|zip)",
+        "Android": "clashmi_{version}_android_(?:arm|arm64-v8a|armeabi-v7a|x86_64|universal)\\.apk",
+        "Linux": "clashmi_{version}_linux_(?:amd64|arm64)\\.(?:AppImage|deb|rpm)"
       }
     },
     {
@@ -176,7 +182,10 @@
           "url": "https://raw.githubusercontent.com/MetaCubeX/ClashX.Meta/master/ClashX/goClash/go.mod",
           "go_require": "github.com/Dreamacro/clash"
         }
-      ]
+      ],
+      "release_packages": {
+        "macOS": "ClashX\\.Meta\\.zip"
+      }
     },
     {
       "id": "clash-meta-android",
@@ -197,13 +206,18 @@
       "core": "Mihomo",
       "core_evidence": [
         {
-          "url": "https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/main/README.md",
-          "patterns": [
-            "A Graphical user interface of.*Clash\\.Meta"
-          ]
+          "url": "https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/main/core/src/main/golang/go.mod",
+          "go_require": "github.com/metacubex/mihomo",
+          "submodule_repo": {
+            "repository": "MetaCubeX/mihomo",
+            "id": 369178935
+          }
         }
       ],
-      "source_note": "Fork 自 xuhaoyang/ClashForAndroid，当前由 MetaCubeX 维护。"
+      "source_note": "Fork 自 xuhaoyang/ClashForAndroid，当前由 MetaCubeX 维护。",
+      "release_packages": {
+        "Android": "cmfa-{version}-meta-(?:arm64-v8a|armeabi-v7a|universal|x86|x86_64)-release\\.apk"
+      }
     },
     {
       "id": "clash-nyanpasu",
@@ -271,7 +285,12 @@
             "Mihomo"
           ]
         }
-      ]
+      ],
+      "release_packages": {
+        "macOS": "(?:clash|mihomo)-party-(?:macos|catalina)-{version}-(?:x64|ia32|arm64|armv7l|loong64|loongarch64)\\.pkg",
+        "Windows": "(?:clash|mihomo)-party-(?:windows|win7)-{version}-(?:x64|ia32|arm64|armv7l|loong64|loongarch64)-(?:setup\\.exe|portable\\.7z)",
+        "Linux": "(?:clash|mihomo)-party-linux-{version}-(?:x64|ia32|arm64|armv7l|loong64|loongarch64)\\.(?:deb|rpm|AppImage|pkg\\.tar\\.zst|tar\\.gz)"
+      }
     },
     {
       "id": "sparkle",
@@ -298,7 +317,12 @@
             "内置.*Mihomo.*内核"
           ]
         }
-      ]
+      ],
+      "release_packages": {
+        "macOS": "sparkle-(?:macos|catalina)-{version}-(?:x64|ia32|arm64|armv7l|loong64|loongarch64)\\.pkg",
+        "Windows": "sparkle-(?:windows|win7)-{version}-(?:x64|ia32|arm64|armv7l|loong64|loongarch64)-(?:setup\\.exe|portable\\.7z)",
+        "Linux": "sparkle-linux-{version}-(?:x64|ia32|arm64|armv7l|loong64|loongarch64)\\.(?:deb|rpm|AppImage|pkg\\.tar\\.zst|tar\\.gz)"
+      }
     },
     {
       "id": "metacubexd",
@@ -324,7 +348,13 @@
             "desktop app.*bundles its own mihomo kernel"
           ]
         }
-      ]
+      ],
+      "release_packages": {
+        "macOS": "MetaCubeXD-{version}-mac-(?:arm64|x64)\\.(?:dmg|zip)",
+        "Windows": "MetaCubeXD-{version}-win(?:-(?:arm64|x64|ia32))?\\.exe",
+        "Linux": "MetaCubeXD-{version}-linux-(?:arm64|x64|amd64|x86_64)\\.(?:AppImage|rpm|deb|pacman)",
+        "Web 界面": "compressed-dist\\.tgz"
+      }
     },
     {
       "id": "bettbox",
@@ -377,7 +407,11 @@
             "implementation\\(\"com\\.github\\.Asterisk4Magisk:\\$bundledCoreArtifact:"
           ]
         }
-      ]
+      ],
+      "release_packages": {
+        "默认版 APK": "AsteriskMETA_{version}-[0-9]+-(?:arm64-v8a|armeabi-v7a|universal|x86|x86_64)\\.apk",
+        "Meow 版 APK": "AsteriskMETA_{version}-meow-[0-9]+-(?:arm64-v8a|armeabi-v7a|universal|x86|x86_64)\\.apk"
+      }
     },
     {
       "id": "hiddify",
@@ -461,6 +495,12 @@
         "repo_patterns": [
           "\\bkaring\\b"
         ]
+      },
+      "release_packages": {
+        "macOS": "karing_{version}_macos_(?:universal|arm64|x64)\\.(?:dmg|pkg)",
+        "Windows": "karing_{version}_windows_(?:x64|arm64)\\.(?:exe|zip)",
+        "Android": "karing_{version}_android_(?:arm|arm64-v8a|armeabi-v7a|x86_64|universal)\\.apk",
+        "Linux": "karing_{version}_linux_(?:amd64|arm64)\\.(?:AppImage|deb|rpm)"
       }
     },
     {
@@ -479,18 +519,68 @@
       "github_repo": "2dust/v2rayN",
       "official_repo_id": 199570071,
       "download_url": "https://github.com/2dust/v2rayN/releases",
-      "core": "多内核（Xray / v2fly / Mihomo / sing-box 等）",
+      "core": "多内核",
       "core_evidence": [
         {
           "url": "https://raw.githubusercontent.com/wiki/2dust/v2rayN/List-of-supported-cores.md",
-          "patterns": [
-            "Xray",
-            "v2fly",
-            "mihomo",
-            "sing_box"
-          ]
+          "wiki_core_list": {
+            "xray": {
+              "repository": "XTLS/Xray-core",
+              "label": "Xray"
+            },
+            "v2fly": {
+              "repository": "v2fly/v2ray-core",
+              "label": "v2fly"
+            },
+            "mihomo": {
+              "repository": "MetaCubeX/mihomo",
+              "label": "Mihomo"
+            },
+            "sing_box": {
+              "repository": "SagerNet/sing-box",
+              "label": "sing-box"
+            },
+            "hysteria2": {
+              "repository": "HyNetworks/hysteria",
+              "label": "Hysteria 2"
+            },
+            "naiveproxy": {
+              "repository": "klzgrad/naiveproxy",
+              "label": "NaiveProxy"
+            },
+            "tuic": {
+              "repository": "tuic-protocol/tuic",
+              "label": "TUIC"
+            },
+            "juicity": {
+              "repository": "juicity/juicity",
+              "label": "Juicity"
+            },
+            "brook": {
+              "repository": "txthinking/brook",
+              "label": "Brook"
+            },
+            "overtls": {
+              "repository": "ShadowsocksR-Live/overtls",
+              "label": "OverTLS"
+            },
+            "shadowquic": {
+              "repository": "spongebob888/shadowquic",
+              "label": "ShadowQUIC"
+            },
+            "mieru": {
+              "repository": "enfein/mieru",
+              "label": "Mieru"
+            }
+          }
         }
-      ]
+      ],
+      "release_packages": {
+        "macOS": "v2rayN-macos-(?:64|arm64)\\.(?:dmg|zip)",
+        "Windows": "v2rayN-windows-(?:64|86|arm64)(?:-desktop)?\\.zip",
+        "Linux": "v2rayN-linux-(?:rhel-)?(?:64|arm64|riscv64|loong64)\\.(?:zip|deb|rpm)"
+      },
+      "compatibility_note": "按官方支持列表展示可选外部内核。"
     },
     {
       "id": "nekobox-android",
@@ -688,11 +778,23 @@
         "linux": false,
         "tvos": false
       },
-      "source_type": "manual",
-      "repository_url": "https://github.com/2dust/clashN",
-      "download_url": "",
-      "source_note": "相关能力已合并至 v2rayN。",
-      "core": "Mihomo"
+      "source_type": "github",
+      "download_url": "https://github.com/2dust/clashN/releases/tag/2.22",
+      "source_note": "原作者在仓库中说明，ClashN 的功能计划并入 v2rayN。",
+      "core": "Mihomo",
+      "github_repo": "2dust/clashN",
+      "official_repo_id": 476687679,
+      "historical_release": {
+        "tag": "2.22",
+        "release_id": 153118824,
+        "assets": [
+          {
+            "name": "clashN.zip",
+            "id": 164692312,
+            "size": 47660144
+          }
+        ]
+      }
     },
     {
       "id": "stash",

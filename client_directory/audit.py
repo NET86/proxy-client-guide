@@ -18,10 +18,10 @@ from .catalog import OBSERVATION_VERSION, canonical_repository
 from .evidence import (
     ObservationError, component_fresh, confirmed_github_latest_rollback, core_evidence_scope,
     derive_health, display_date, failure_record, fresh_timestamp, github_discovery_scope, historical_release_scope,
-    iso, negative_record, parse_time, positive_record, release_scope, require_not_future,
+    iso, negative_record, parse_time, positive_record, release_packages_scope, release_scope, require_not_future,
     scoped_lkg, source_scope, unverified_record, utc_now,
 )
-from .manifests import ManifestMismatch, bundled_cores, declared_module, local_dependency, local_module_url
+from .manifests import ManifestMismatch, bundled_cores, declared_module, documented_cores, local_dependency, local_module_url
 from .transport import DiscoveryBudget, DiscoveryBudgetExceeded, request_json, request_text
 
 MAX_AUDIT_WORKERS = 6
@@ -79,6 +79,21 @@ def usable_release_asset_count(value: dict[str, Any]) -> int:
     return sum(1 for asset in value["assets"] if asset["state"] == "uploaded" and asset["size"] > 0)
 
 
+def uploaded_package_examples(release: dict[str, Any], rules: dict[str, str]) -> dict[str, Any]:
+    tag = release["tag_name"]
+    version = re.sub(r"^v(?=[0-9])", "", tag)
+    patterns = {label: re.compile(expr.replace("{version}", re.escape(version)), re.ASCII | re.IGNORECASE)
+                for label, expr in rules.items()}
+    examples = {}
+    for asset in sorted(release["assets"], key=lambda a: (a["name"], a["id"])):
+        if asset["state"] != "uploaded" or asset["size"] <= 0 or asset["id"] <= 0:
+            continue
+        labels = [label for label, pattern in patterns.items() if pattern.fullmatch(asset["name"])]
+        if len(labels) == 1 and labels[0] not in examples:
+            examples[labels[0]] = {key: asset[key] for key in ("id", "name", "size")}
+    return {label: examples[label] for label in rules if label in examples}
+
+
 def original_tag_id(previous: dict[str, Any], tag: str) -> int | None:
     if previous.get("state") == "identity_mismatch" and previous.get("observed_conflict_tag") == tag:
         return previous.get("observed_original_release_id")
@@ -92,6 +107,7 @@ def original_tag_id(previous: dict[str, Any], tag: str) -> int | None:
 def read_latest_release(
     repo: str, repo_id: int, previous: dict[str, Any], now: dt.datetime, token: str | None,
     request: Callable[..., dict[str, Any] | None], verify_identity: Callable[[], None],
+    package_rules: dict[str, str] | None = None,
 ) -> tuple[dict[str, Any] | None, int | None]:
     """Recheck a publication gap once. Both reads are fenced by repository identity."""
     url = f"https://api.github.com/repos/{repo}/releases/latest"
@@ -105,7 +121,10 @@ def read_latest_release(
         return first, None
     if first is not None:
         require_release_schema(first)
-        if first["draft"] or first["prerelease"] or usable_release_asset_count(first):
+        if first["draft"] or first["prerelease"]:
+            return first, None
+        ready = bool(uploaded_package_examples(first, package_rules)) if package_rules else usable_release_asset_count(first) > 0
+        if ready:
             return first, None
         published = require_not_future(first["published_at"], now, "GitHub release published_at")
         prior_date = parse_time(previous.get("published_at"))
@@ -358,6 +377,8 @@ def audit_core_evidence(
             elif "tauri_bundle" in item:
                 minimum = 2 if client["category"] == "multi_core" else 1
                 derived["bundled_cores"] = bundled_cores(text, item["tauri_bundle"], minimum)
+            elif "wiki_core_list" in item:
+                derived["documented_cores"] = documented_cores(text, item["wiki_core_list"])
             elif "go_require" in item:
                 module = item["go_require"]
                 replacement = local_dependency(text, module)
@@ -900,6 +921,9 @@ def audit_github(
         previous_release = old.get("release") if isinstance(old, dict) else None
         release_scope_value = release_scope(client)
         previous_release_effective = previous_release
+        if not client.get("release_packages") and isinstance(previous_release, dict) and "package_scope" in previous_release:
+            previous_release_effective = {k: v for k, v in previous_release.items()
+                                          if k not in {"package_scope", "package_examples"}}
         previous_release_scoped = scoped_lkg(previous_release, release_scope_value)
         previous_repo_id = previous_release_scoped.get("repo_id")
         if type(previous_repo_id) is not int:
@@ -911,7 +935,7 @@ def audit_github(
         try:
             release, first_tag_id = read_latest_release(
                 canonical_repo, canonical_repo_id, previous_release_scoped if state == "ok" else {},
-                now, token, request, verify_canonical_repo_identity,
+                now, token, request, verify_canonical_repo_identity, client.get("release_packages"),
             )
             if release is None:
                 result["release"] = negative_record(
@@ -933,6 +957,16 @@ def audit_github(
                 published = require_not_future(release["published_at"], now, "GitHub release published_at")
                 version = release["tag_name"]
                 asset_count = usable_release_asset_count(release)
+                release_fields: dict[str, Any] = {
+                    "state": "ok", "repo_id": canonical_repo_id, "version": version,
+                    "published_at": iso(published), "release_id": release["id"], "asset_count": asset_count,
+                }
+                usable = asset_count > 0
+                if rules := client.get("release_packages"):
+                    examples = uploaded_package_examples(release, rules)
+                    usable = bool(examples)
+                    release_fields["package_examples"] = examples
+                    release_fields["package_scope"] = release_packages_scope(client, release_fields)
                 old_published = parse_time(previous_release_scoped.get("published_at"))
                 old_release_id = original_tag_id(previous_release_scoped, version)
                 if old_release_id is None:
@@ -952,7 +986,7 @@ def audit_github(
                     anomalies.append(f"{client['id']}: latest release was recreated under the same tag")
                     ok = False
                 elif old_published and published < old_published:
-                    if asset_count > 0 and confirmed_github_latest_rollback(
+                    if usable and confirmed_github_latest_rollback(
                         previous_release_scoped,
                         version,
                         published,
@@ -962,12 +996,7 @@ def audit_github(
                             previous_release_effective,
                             stamp,
                             release_scope_value,
-                            state="ok",
-                            repo_id=canonical_repo_id,
-                            version=version,
-                            published_at=iso(published),
-                            release_id=release["id"],
-                            asset_count=asset_count,
+                            **release_fields,
                         )
                     else:
                         result["release"] = negative_record(
@@ -983,7 +1012,7 @@ def audit_github(
                         )
                         anomalies.append(f"{client['id']}: latest release timestamp moved backwards")
                         ok = False
-                elif asset_count == 0:
+                elif not usable:
                     result["release"] = negative_record(
                         previous_release_effective,
                         stamp,
@@ -993,21 +1022,17 @@ def audit_github(
                         observed_version=version,
                         observed_published_at=iso(published),
                         observed_release_id=release["id"],
-                        observed_asset_count=0,
+                        observed_asset_count=asset_count,
                     )
-                    anomalies.append(f"{client['id']}: latest release has no usable uploaded assets")
+                    detail = "no matching uploaded release package" if rules else "no usable uploaded assets"
+                    anomalies.append(f"{client['id']}: latest release has {detail}")
                     ok = False
                 else:
                     result["release"] = positive_record(
                         previous_release_effective,
                         stamp,
                         release_scope_value,
-                        state="ok",
-                        repo_id=canonical_repo_id,
-                        version=version,
-                        published_at=iso(published),
-                        release_id=release["id"],
-                        asset_count=asset_count,
+                        **release_fields,
                     )
         except (OSError, urllib.error.URLError, urllib.error.HTTPError, json.JSONDecodeError, ObservationError, ValueError) as exc:
             result["release"] = failure_record(previous_release_effective, stamp, str(exc), release_scope_value)
@@ -1034,15 +1059,19 @@ def audit_github(
             else:
                 require_release_schema(release)
                 require_not_future(release["published_at"], now, "historical release published_at")
-                if release["id"] != history["release_id"]:
+                if (release["id"] != history["release_id"] or release["tag_name"] != history["tag"]
+                        or release["draft"] or release["prerelease"]):
                     result["historical_release"] = negative_record(
                         previous_history,
                         stamp,
                         history_scope_value,
                         "identity_mismatch",
                         observed_release_id=release["id"],
+                        observed_tag=release["tag_name"],
+                        observed_draft=release["draft"],
+                        observed_prerelease=release["prerelease"],
                     )
-                    anomalies.append(f"{client['id']}: historical release was recreated")
+                    anomalies.append(f"{client['id']}: historical release identity or publication status changed")
                     ok = False
                 else:
                     actual_assets = {asset.get("name"): asset for asset in release["assets"] if isinstance(asset, dict)}

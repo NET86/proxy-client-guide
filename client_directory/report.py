@@ -12,7 +12,7 @@ from .catalog import CATEGORY_ORDER, PLATFORMS
 from .evidence import (
     IDENTITY_CONFLICT_STATES, fresh_timestamp, positive_state, scoped_component,
     display_date, effective_category, effective_observation_components,
-    expected_observation_components, parse_time, source_is_confirmed_archived, utc_now,
+    expected_observation_components, parse_time, release_packages_scope, source_is_confirmed_archived, utc_now,
 )
 
 ACTIVE_DAYS = 180
@@ -99,7 +99,9 @@ def links_for(client: dict[str, Any], record: dict[str, Any], now: dt.datetime |
 
     if client.get("historical_release"):
         release = scoped_component(client, record, "historical_release")
-        if not release or release.get("state") in IDENTITY_CONFLICT_STATES:
+        pin = client["historical_release"]
+        if (release.get("state") in IDENTITY_CONFLICT_STATES or release.get("release_id") != pin["release_id"]
+                or release.get("tag") != pin["tag"] or parse_time(release.get("last_success_at")) is None):
             download = ""
     elif client.get("release_source", source_type) in {"github", "app_store"}:
         release = scoped_component(client, record, "release")
@@ -175,18 +177,26 @@ def core_description(client: dict[str, Any], record: dict[str, Any], now: dt.dat
     fallback = client.get("core", "")
     if client["category"] != "multi_core":
         return fallback
-    rule = next((item["tauri_bundle"] for item in client.get("core_evidence", []) if "tauri_bundle" in item), None)
-    if rule is None:
+    for item in client.get("core_evidence", []):
+        if "tauri_bundle" in item:
+            field = "bundled_cores"
+            allowed = list(item["tauri_bundle"]["cores"].values())
+            break
+        if "wiki_core_list" in item:
+            field = "documented_cores"
+            allowed = [entry["label"] for entry in item["wiki_core_list"].values()]
+            break
+    else:
         return fallback
     evidence = scoped_component(client, record, "core_evidence")
     source = scoped_component(client, record, "source")
-    labels = evidence.get("bundled_cores")
+    labels = evidence.get(field)
     success = parse_time(evidence.get("last_success_at"))
     if (not isinstance(labels, list) or len(labels) < 2 or success is None or success > now
             or type(source.get("repo_id")) is not int or source["repo_id"] != evidence.get("repo_id")
             or source.get("state") == "identity_mismatch"):
         return "多内核（清单待核验）"
-    approved = [label for label in rule["cores"].values() if label in labels]
+    approved = [label for label in allowed if label in labels]
     if len(approved) != len(labels):
         return "多内核（清单待核验）"
     text = f"多内核（{' / '.join(approved)}）"
@@ -196,6 +206,25 @@ def core_description(client: dict[str, Any], record: dict[str, Any], now: dt.dat
             or not fresh_timestamp(success, now)):
         text += "（上次成功核验）"
     return text
+
+
+def release_package_line(client: dict[str, Any], record: dict[str, Any], now: dt.datetime) -> str:
+    if not client.get("release_packages"):
+        return ""
+    release = scoped_component(client, record, "release")
+    source = scoped_component(client, record, "source")
+    examples = release.get("package_examples")
+    if (release.get("package_scope") != release_packages_scope(client, release) or not isinstance(examples, dict)
+            or type(source.get("repo_id")) is not int or release.get("repo_id") != source["repo_id"]
+            or source.get("state") == "identity_mismatch" or release.get("state") in IDENTITY_CONFLICT_STATES):
+        return ""
+    labels = [label for label in client["release_packages"] if label in examples]
+    if not labels:
+        return ""
+    current = all(component.get("observation_state") == "fresh" and component.get("state") == "ok"
+                  and fresh_timestamp(parse_time(component.get("last_success_at")), now) for component in (source, release))
+    title = "本版已核验发布包" if current else "上次已核验发布包"
+    return f"- {title}：{' / '.join(labels)}"
 
 
 def component_warning(component_name: str, component: dict[str, Any]) -> str | None:
@@ -231,7 +260,7 @@ def component_warning(component_name: str, component: dict[str, Any]) -> str | N
         ("版本", "identity_mismatch"): "版本身份与已确认记录不一致；下载入口已隐藏。",
         ("版本", "assets_missing"): "版本页可用但缺少安装文件；待确认。",
         ("版本", "region_missing"): "指定 App Store 区域无版本结果。",
-        ("历史版本", "missing"): "原官方下载页暂不可用；保留已配置入口。",
+        ("历史版本", "missing"): "原官方下载页暂不可用，待核验。",
         ("历史版本", "identity_mismatch"): "历史版本身份不一致；下载入口已隐藏。",
         ("历史版本", "asset_mismatch"): "历史版本安装文件发生变化；下载入口已隐藏。",
         ("内核说明", "missing"): "内核说明不可用；保留原记录。",
@@ -396,7 +425,8 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
             if download:
                 lines.append(f"- 原官方下载：{markdown_link(download, download)}")
             if historical_version != "未确认":
-                lines.append(f"- 最后版本：{historical_version}")
+                label = "已核验历史版本" if client.get("historical_release") else "最后版本"
+                lines.append(f"- {label}：{historical_version}")
             if note_text:
                 lines.append(f"- 说明：{note_text}")
             if archives:
@@ -416,6 +446,9 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
                 f"- 下载：{markdown_link(download, download) if download else '待确认'}",
                 f"- 版本：{version_text}",
             ])
+            packages = release_package_line(client, record, current)
+            if packages:
+                lines.append(packages)
             website_url = client.get("website_url", "")
             if client["source_type"] == "app_store" and website_url and repository != website_url:
                 lines.append(f"- 官网：{markdown_link(website_url, website_url)}")
@@ -431,6 +464,7 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
         "- 仓库重建：配置了独立官方锚点的项目可在原 repository ID 消失后发现新 GitHub 仓库；原开发者身份一致，或两个不同官方来源域同时指向同一仓库时才自动确认。",
         "- 临时失败：网络错误、Latest 缺失或 App Store 区域无结果只标记待确认，并保留已配置官方入口。",
         "- 配置了官方打包清单的多内核客户端会自动更新已识别的内核。遇到未知组件时，详情会标出上次成功核验的清单。",
+        "- “本版已核验发布包”列出在该版本官方 GitHub 发布中确认的安装包或 Web 包。平台栏也包括通过商店等其他渠道提供的版本。",
         "- 历史项目：GitHub 官方仓库归档后转入历史；第三方下载仅作历史资料，不自动替换为同名 fork、继任项目或镜像。",
         "- 版本回退：首次发现官方 Latest 回退时保留已确认版本；连续两次确认同一旧版本后更新。",
         "- 来源身份校验不等同于安装包安全认证。",
