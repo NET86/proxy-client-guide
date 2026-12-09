@@ -123,10 +123,6 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(self.by_id["stash"]["platforms"]["windows"])
         self.assertEqual(self.by_id["stash"]["download_page_url"], "https://stash.ws/download")
 
-    def test_bettbox_core_evidence_accepts_current_wording(self):
-        pattern = self.by_id["bettbox"]["core_evidence"][0]["patterns"][1]
-        self.assertRegex("Bettbox 基于强大的 Mihomo(Clash Meta) 内核深度打造", pattern)
-
     def test_nyanpasu_core_evidence_requires_stable_sidecars(self):
         client = self.by_id["clash-nyanpasu"]
         url = (
@@ -161,36 +157,22 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(ok, expected, issues)
                 self.assertEqual(record["state"], "ok" if expected else "mismatch")
 
-    def test_bettbox_core_evidence_survives_branding_change(self):
+    def test_bettbox_core_evidence_requires_direct_build_dependency(self):
         client = self.by_id["bettbox"]
-        for slogan in ("Another Better Mihomo Client", "Another Better Network Toolbox"):
-            with self.subTest(slogan=slogan):
-                readme = (
-                    f"<strong>{slogan}</strong>\n"
-                    "Bettbox 基于强大的 Mihomo 内核深度打造。\n"
-                    "[Mihomo Core](https://github.com/MetaCubeX/mihomo)\n"
-                )
-                record, issues, ok = d.audit_core_evidence(
-                    client, {}, NOW, lambda _url: readme,
-                )
-                self.assertTrue(ok)
-                self.assertEqual(issues, [])
-                self.assertEqual(record["state"], "ok")
-
-    def test_bettbox_core_evidence_rejects_missing_core_claim_or_link(self):
-        client = self.by_id["bettbox"]
-        for readme in (
-            "Another Better Network Toolbox\nBettbox 基于强大的 Mihomo 内核深度打造。",
-            "Another Better Network Toolbox\n[Mihomo Core](https://github.com/MetaCubeX/mihomo)\n"
-            "仅支持 Mihomo 配置导入，实际核心未公开。",
+        url = "https://raw.githubusercontent.com/appshubcc/Bettbox/main/core/go.mod"
+        dependency = "github.com/metacubex/mihomo v0.0.0-00010101000000-000000000000"
+        replacement = "replace github.com/metacubex/mihomo => ./Clash.Meta\n"
+        for module, expected in (
+            (f"module core\n{replacement}\nrequire (\n\t{dependency}\n)\n", True),
+            (f"module core\r\nrequire {dependency}\r\n", True),
+            (f"require (\n\t{dependency} // indirect\n)\n", False),
+            (f"// require {dependency}\n{replacement}", False),
+            ("Bettbox 基于 Mihomo 内核。\n[Mihomo](https://github.com/MetaCubeX/mihomo)\n", False),
         ):
-            with self.subTest(readme=readme):
-                record, issues, ok = d.audit_core_evidence(
-                    client, {}, NOW, lambda _url: readme,
-                )
-                self.assertFalse(ok)
-                self.assertEqual(record["state"], "mismatch")
-                self.assertTrue(issues)
+            with self.subTest(module=module):
+                record, issues, ok = d.audit_core_evidence(client, {}, NOW, {url: module}.__getitem__)
+                self.assertEqual(ok, expected, issues)
+                self.assertEqual(record["state"], "ok" if expected else "mismatch")
 
     def test_core_labels_follow_display_convention(self):
         simple = {"Mihomo", "Clash", "sing-box", "Clash（基于 Mihomo）", "未公开"}

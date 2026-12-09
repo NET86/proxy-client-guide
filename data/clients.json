@@ -330,10 +330,9 @@
       "core": "Mihomo",
       "core_evidence": [
         {
-          "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/main/README.md",
+          "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/main/core/go.mod",
           "patterns": [
-            "https://github\\.com/MetaCubeX/mihomo",
-            "Mihomo.*内核"
+            "(?m)^(?:[ \\t]+|require[ \\t]+)github\\.com/metacubex/mihomo[ \\t]+v[0-9]\\S*[ \\t]*\\r?$"
           ]
         }
       ]
