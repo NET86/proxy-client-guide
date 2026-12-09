@@ -514,12 +514,12 @@
         "repo_id": 1262202400,
         "owner_id": 85885147,
         "full_name": "Asterisk4Magisk/AsteriskMETA",
-        "last_activity_at": "2026-12-07T12:35:02Z",
+        "last_activity_at": "2026-12-09T06:43:42Z",
         "scope": "sha256:8ade34b910b17740edcf145aadfb2b9f8e6994ea9bad5a670fd91760aff0ecc3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-07T14:54:45Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
+        "observed_at": "2026-12-09T06:59:50Z",
+        "last_success_at": "2026-12-09T06:59:50Z",
         "confirmed_archived": false
       },
       "release": {
@@ -539,8 +539,8 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/16663cf3feae93b88b33cb9c2bfe249cc18c58ad/app/build.gradle.kts",
-            "sha256": "70ea57ef397c7f268d7a59c232a81756d27ed66d9805bad3c719b051e1535627"
+            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/3682af83c8f1717d200e14030e984502483153fa/app/build.gradle.kts",
+            "sha256": "ee23076a343b7314961b3ce6aaa87eb2adaa866439947c7e6fe1ae5af4640b8d"
           }
         ],
         "repo_id": 1262202400,
@@ -548,8 +548,8 @@
         "scope": "sha256:3ded82275b3579a8557fea9bade166557a7efcec5272ebabe4b0f6f3611ddee1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-08T21:49:50Z",
-        "observed_at": "2026-12-07T14:54:45Z"
+        "last_success_at": "2026-12-09T06:59:50Z",
+        "observed_at": "2026-12-09T06:59:50Z"
       }
     },
     "hiddify": {
