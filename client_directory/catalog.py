@@ -10,6 +10,8 @@ import urllib.parse
 from pathlib import Path
 from typing import Any
 
+from .manifests import validate_manifest_rule
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CATALOG = ROOT / "data" / "clients.json"
 DEFAULT_OBSERVATIONS = ROOT / "data" / "observations.json"
@@ -226,6 +228,7 @@ def load_clients(path: Path = DEFAULT_CATALOG) -> list[dict[str, Any]]:
         if source_type == "app_store" and "core" in client and client["core"] != "未公开":
             if not core_evidence and not app_store_core_patterns:
                 raise ValueError(f"{name}: active App Store core claim requires evidence")
+        bundle_rules = 0
         for evidence in core_evidence:
             if not isinstance(evidence, dict):
                 raise ValueError(f"{name}: invalid core evidence")
@@ -238,7 +241,22 @@ def load_clients(path: Path = DEFAULT_CATALOG) -> list[dict[str, Any]]:
                 suffix = parsed.path[len(required_prefix):] if parsed.path.casefold().startswith(required_prefix.casefold()) else ""
                 if parsed.query or parsed.fragment or not suffix or "/" not in suffix or ".." in suffix.split("/"):
                     raise ValueError(f"{name}: App Store core evidence must remain in the pinned repository")
-            validate_patterns(patterns, name, "core evidence")
+            if "patterns" in evidence:
+                if set(evidence) != {"url", "patterns"}:
+                    raise ValueError(f"{name}: specify exactly one core evidence rule per URL")
+                validate_patterns(patterns, name, "core evidence")
+            else:
+                validate_manifest_rule(evidence, client)
+                if "submodule_repo" in evidence:
+                    pin = evidence["submodule_repo"]
+                    if (source_type != "github" or "go_require" not in evidence
+                            or not isinstance(pin, dict) or set(pin) != {"id", "repository"}
+                            or not positive_integer(pin["id"])
+                            or not canonical_repository(pin["repository"])):
+                        raise ValueError(f"{name}: Go submodule evidence requires a pinned repository and ID")
+                bundle_rules += int("tauri_bundle" in evidence)
+        if bundle_rules > 1:
+            raise ValueError(f"{name}: declare one authoritative bundle for the core list")
         for archive in client.get("third_party_archives", []):
             if not isinstance(archive, dict) or not str(archive.get("url", "")).startswith("https://"):
                 raise ValueError(f"{name}: invalid third-party archive")

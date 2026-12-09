@@ -53,10 +53,15 @@
       "core": "Mihomo",
       "core_evidence": [
         {
-          "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/dev/docs/README_en.md",
-          "patterns": [
-            "embedded.*mihomo.*core"
-          ]
+          "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/dev/src-tauri/tauri.conf.json",
+          "tauri_bundle": {
+            "cores": {
+              "sidecar/verge-mihomo": "Mihomo"
+            },
+            "companions": {
+              "sidecar/verge-mihomo-alpha": "sidecar/verge-mihomo"
+            }
+          }
         }
       ]
     },
@@ -123,10 +128,10 @@
       },
       "core_evidence": [
         {
-          "url": "https://raw.githubusercontent.com/ProjectClash/Clash/main/README.md",
+          "url": "https://raw.githubusercontent.com/ProjectClash/Clash/main/NOTICE",
           "patterns": [
-            "(?im)^# Clash\\s*$",
-            "(?is)\\b(?:proxy kernel based on|independent derivative of)\\b.{0,120}\\bmihomo\\b"
+            "(?im)^This product is built on and statically links the mihomo proxy kernel\\b",
+            "(?im)^[ \\t]*mihomo[ \\t]+[—-][ \\t]+https://github\\.com/MetaCubeX/mihomo[ \\t]*\\r?$"
           ]
         },
         {
@@ -169,9 +174,7 @@
       "core_evidence": [
         {
           "url": "https://raw.githubusercontent.com/MetaCubeX/ClashX.Meta/master/ClashX/goClash/go.mod",
-          "patterns": [
-            "github\\.com/Dreamacro/clash"
-          ]
+          "go_require": "github.com/Dreamacro/clash"
         }
       ]
     },
@@ -218,15 +221,27 @@
       "github_repo": "libnyanpasu/clash-nyanpasu",
       "official_repo_id": 716838500,
       "download_url": "https://github.com/libnyanpasu/clash-nyanpasu/releases",
-      "core": "多内核（Mihomo / Clash Rust / Meow）",
+      "core": "多内核",
       "core_evidence": [
         {
           "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/main/backend/tauri/tauri.conf.json",
-          "patterns": [
-            "\"sidecar/mihomo\"",
-            "\"sidecar/clash-rs\"",
-            "\"sidecar/meow\""
-          ]
+          "tauri_bundle": {
+            "cores": {
+              "sidecar/mihomo": "Mihomo",
+              "sidecar/clash": "Clash Premium",
+              "sidecar/clash-rs": "Clash Rust",
+              "sidecar/meow": "Meow"
+            },
+            "companions": {
+              "sidecar/mihomo-alpha": "sidecar/mihomo",
+              "sidecar/clash-rs-alpha": "sidecar/clash-rs",
+              "sidecar/meow-alpha": "sidecar/meow"
+            },
+            "helpers": [
+              "sidecar/nyanpasu-service",
+              "sidecar/nyanpasu-cli"
+            ]
+          }
         }
       ],
       "compatibility_note": "内核列表以官方主分支为准；已发布的 v2.0.1 仍包含 Clash Premium。"
@@ -331,9 +346,7 @@
       "core_evidence": [
         {
           "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/main/core/go.mod",
-          "patterns": [
-            "(?m)^(?:[ \\t]+|require[ \\t]+)github\\.com/metacubex/mihomo[ \\t]+v[0-9]\\S*[ \\t]*\\r?$"
-          ]
+          "go_require": "github.com/metacubex/mihomo"
         }
       ]
     },
@@ -392,9 +405,12 @@
         },
         {
           "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/main/go.mod",
-          "patterns": [
-            "(?m)^[ \\t]+github\\.com/sagernet/sing-box[ \\t]+v\\S+[ \\t]*\\r?$"
-          ]
+          "external_repo_id": 679221314,
+          "submodule_repo": {
+            "repository": "hiddify/hiddify-sing-box",
+            "id": 640544278
+          },
+          "go_require": "github.com/sagernet/sing-box"
         }
       ],
       "github_discovery": {
@@ -776,10 +792,8 @@
       "core": "sing-box",
       "core_evidence": [
         {
-          "url": "https://raw.githubusercontent.com/SagerNet/sing-box/testing/README.md",
-          "patterns": [
-            "The universal proxy platform"
-          ]
+          "url": "https://raw.githubusercontent.com/SagerNet/sing-box/testing/go.mod",
+          "go_module": "github.com/sagernet/sing-box"
         }
       ],
       "github_discovery": {

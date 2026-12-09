@@ -171,6 +171,33 @@ def evidence_summary(
     return f"核验：成功记录 {earliest} 至 {latest}{suffix}（北京时间，下同）。"
 
 
+def core_description(client: dict[str, Any], record: dict[str, Any], now: dt.datetime) -> str:
+    fallback = client.get("core", "")
+    if client["category"] != "multi_core":
+        return fallback
+    rule = next((item["tauri_bundle"] for item in client.get("core_evidence", []) if "tauri_bundle" in item), None)
+    if rule is None:
+        return fallback
+    evidence = scoped_component(client, record, "core_evidence")
+    source = scoped_component(client, record, "source")
+    labels = evidence.get("bundled_cores")
+    success = parse_time(evidence.get("last_success_at"))
+    if (not isinstance(labels, list) or len(labels) < 2 or success is None or success > now
+            or type(source.get("repo_id")) is not int or source["repo_id"] != evidence.get("repo_id")
+            or source.get("state") == "identity_mismatch"):
+        return "多内核（清单待核验）"
+    approved = [label for label in rule["cores"].values() if label in labels]
+    if len(approved) != len(labels):
+        return "多内核（清单待核验）"
+    text = f"多内核（{' / '.join(approved)}）"
+    if (evidence.get("state") != "ok" or source.get("state") not in {"ok", "archived"}
+            or evidence.get("observation_state") != "fresh" or source.get("observation_state") != "fresh"
+            or not fresh_timestamp(parse_time(source.get("last_success_at")), now)
+            or not fresh_timestamp(success, now)):
+        text += "（上次成功核验）"
+    return text
+
+
 def component_warning(component_name: str, component: dict[str, Any]) -> str | None:
     state = component.get("state", "unknown")
     unresolved = state not in {"ok", "archived", "manual"}
@@ -349,8 +376,9 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
             f"- 状态：{status_detail(row.status, row.reason)}",
             f"- 平台：{platform_summary(client)}",
         ])
-        if client.get("core"):
-            lines.append(f"- 内核：{client['core']}")
+        core = core_description(client, record, current)
+        if core:
+            lines.append(f"- 内核：{core}")
         elif rendered_category != "legacy":
             lines.append("- 内核：未确认")
         if rendered_category == "legacy":
@@ -402,6 +430,7 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
         "- 身份：GitHub 固定 repository ID，App Store 固定 app ID/发布者；GitHub 改名或迁移会自动跟随，身份冲突时隐藏下载并标记待确认。",
         "- 仓库重建：配置了独立官方锚点的项目可在原 repository ID 消失后发现新 GitHub 仓库；原开发者身份一致，或两个不同官方来源域同时指向同一仓库时才自动确认。",
         "- 临时失败：网络错误、Latest 缺失或 App Store 区域无结果只标记待确认，并保留已配置官方入口。",
+        "- 配置了官方打包清单的多内核客户端会自动更新已识别的内核。遇到未知组件时，详情会标出上次成功核验的清单。",
         "- 历史项目：GitHub 官方仓库归档后转入历史；第三方下载仅作历史资料，不自动替换为同名 fork、继任项目或镜像。",
         "- 版本回退：首次发现官方 Latest 回退时保留已确认版本；连续两次确认同一旧版本后更新。",
         "- 来源身份校验不等同于安装包安全认证。",
