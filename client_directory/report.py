@@ -128,6 +128,7 @@ def icon(value: bool) -> str:
 
 
 def markdown_link(label: str, url: str) -> str:
+    label = re.sub(r"([\\\[\]])", r"\\\1", label)
     return f"[{label}]({url})" if url else "—"
 
 
@@ -151,7 +152,7 @@ def status_detail(status: str, reason: str) -> str:
     return display if reason == label else f"{display}｜{reason}"
 
 
-def platform_summary(client: dict[str, Any]) -> str:
+def platform_names(client: dict[str, Any]) -> tuple[str, ...]:
     labels = {
         "macos": "macOS",
         "ios": "iOS",
@@ -160,7 +161,11 @@ def platform_summary(client: dict[str, Any]) -> str:
         "android": "Android",
         "linux": "Linux",
     }
-    return " / ".join(labels[key] for key in PLATFORMS if client["platforms"][key])
+    return tuple(labels[key] for key in PLATFORMS if client["platforms"][key])
+
+
+def platform_summary(client: dict[str, Any]) -> str:
+    return " / ".join(platform_names(client))
 
 
 def evidence_summary(
@@ -309,6 +314,16 @@ class DirectoryRow:
         repository, download = links_for(client, record, now)
         return cls(client, record, effective_category(client, record), status, reason, repository, download)
 
+    @property
+    def anchor(self) -> str:
+        client_id = self.client["id"]
+        if re.fullmatch(r"[a-z0-9-]+", client_id):
+            return f"client-{client_id}"
+        return "client-id_" + client_id.encode().hex()
+
+    def detail_link(self) -> str:
+        return markdown_link(self.client["name"], "#" + self.anchor)
+
     def table_order(self) -> tuple[Any, ...]:
         return (
             STATUS_RANK[self.status],
@@ -322,44 +337,61 @@ def sort_key(client: dict[str, Any], record: dict[str, Any], now: dt.datetime) -
     return (CATEGORY_ORDER[row.category], *row.table_order())
 
 
+def device_index(rows: list[DirectoryRow]) -> list[str]:
+    groups: dict[tuple[str, ...], list[str]] = {}
+    for row in sorted(rows, key=lambda item: item.client["name"].casefold()):
+        if row.category != "legacy" and row.status != "❓" and row.download:
+            systems = platform_names(row.client)
+            groups.setdefault(systems, []).append(row.detail_link())
+    if not groups:
+        return []
+    lines = [
+        "## 按设备查找代理客户端",
+        "",
+        "每行列出支持同一组系统、且官方下载来源已核验的客户端。点击名称查看版本和下载地址。",
+        "",
+        "| 支持的系统 | 客户端 |",
+        "| --- | --- |",
+    ]
+    for systems in sorted(groups, key=lambda item: (len(item), item)):
+        lines.append(f"| {'、'.join(systems)} | {'、'.join(groups[systems])} |")
+    return [*lines, ""]
+
+
 def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], now: dt.datetime | None = None) -> str:
     current = now or utc_now()
     records = observations.get("clients", {})
     lines = [
-        "# 代理客户端导航",
+        "# Clash、Mihomo 与 sing-box 代理客户端下载指南",
+        "",
+        '<a name="代理客户端导航"></a>',
         "",
         "<!-- 本 README 由 scripts/build_readme.py 从 data/clients.json 与 data/observations.json 生成。 -->",
         "",
-        "收录常见代理客户端，并按主要内核或实现方式分类。",
-        "状态基于官方来源与维护时间，仅用于导航参考，不代表安全背书。",
-        evidence_summary(clients, observations, current),
-        "> 核验异常会标记为待确认；除身份冲突或配置变更外，保留已配置官方入口。",
+        "查找适用于 Windows、Mac（macOS）、Linux、安卓（Android）、iPhone（iOS）和 Apple TV（tvOS）的代理客户端。"
+        "比较支持平台、内核和维护状态，再前往原项目的 GitHub 发布页、官网或 App Store 下载。",
         "",
-        "> 🟢 近半年有更新；🟡 最近更新距今半年至一年；🕒 最近更新距今一年以上；❓ 待确认；🔴 历史项目。",
-        "> “官方来源”中的“官方仓库”表示项目提供公开代码仓库；“官网”表示主要官方入口。来源类型不等同于开源许可证。",
-        "> “闭源客户端”仅表示未提供公开客户端源码。",
-        "> 第三方下载仅作历史资料，未与原官方版本核对。",
+        evidence_summary(clients, observations, current),
         "",
     ]
-    lines.extend([
-        "## 收录原则",
-        "",
-        "- 在用项目须具备明确定位、官方来源、支持平台和可核验的官方安装或下载入口。",
-        "- 仅有第三方镜像或无法确认项目身份的，不列入在用项目。",
-        "- 单次核验失败仅标记为 ❓ 待确认；GitHub 官方仓库明确归档时自动归入历史项目。",
-        "- 仅在收录错误、项目无关或记录重复时删除条目。",
-        "",
-    ])
     rows = [DirectoryRow.from_record(client, records.get(client["id"], {}), current) for client in clients]
     groups: dict[str, list[DirectoryRow]] = {category: [] for category in CATEGORY_ORDER}
     for row in rows:
         groups[row.category].append(row)
+    lines.extend(device_index(rows))
+    if groups["legacy"]:
+        lines.extend(["停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。", ""])
+    lines.extend([
+        "> 🟢 近半年有更新，🟡 最近更新距今半年至一年，🕒 最近更新距今一年以上，❓ 待确认，🔴 历史项目。",
+        "",
+    ])
     for category, group in groups.items():
         if not group:
             continue
+        lines.extend([f"## {CATEGORY_TITLES[category]}", ""])
+        if category == "legacy":
+            lines.extend(["表中列出可追溯的原项目来源。第三方下载仅作历史资料，未与原官方版本核对。", ""])
         lines.extend([
-            f"## {CATEGORY_TITLES[category]}",
-            "",
             "| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 下载 |",
             "| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |",
         ])
@@ -375,15 +407,17 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
                 source_label = "官方仓库" if client["source_type"] == "github" or source_host == "github.com" else "官网"
             if category == "legacy" and client["source_type"] == "github":
                 download_label = "原官方下载页"
-            elif download and "apps.apple.com" in download:
+            elif urllib.parse.urlparse(download).hostname == "apps.apple.com":
                 download_label = "App Store"
-            else:
+            elif row.status == "❓":
                 download_label = "下载页"
+            else:
+                download_label = "官方下载"
             platform = client["platforms"]
             lines.append(
-                f"| {client['name']} | {row.status} | {icon(platform['macos'])} | {icon(platform['ios'])} | {icon(platform['tvos'])} | "
+                f"| {row.detail_link()} | {row.status} | {icon(platform['macos'])} | {icon(platform['ios'])} | {icon(platform['tvos'])} | "
                 f"{icon(platform['windows'])} | {icon(platform['android'])} | {icon(platform['linux'])} | "
-                f"{markdown_link(source_label, repository)} | {markdown_link(download_label, download)} |"
+                f"{markdown_link(source_label, repository)} | {markdown_link(client['name'] + ' ' + download_label, download)} |"
             )
         lines.append("")
     lines.extend([
@@ -429,6 +463,8 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
         verification = f"{'；'.join(warnings)}。" if warnings else ""
 
         lines.extend([
+            f'<a name="{row.anchor}"></a>',
+            "",
             f"### {client['name']}",
             "",
             f"- 分类：{CATEGORY_TITLES[rendered_category]}",
@@ -494,16 +530,23 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
                 lines.append(f"- 核验：{verification}")
         lines.append("")
     lines.extend([
+        "## 收录原则",
+        "",
+        "- 在用客户端须有明确的用途、支持平台，以及可核验的官方下载入口。只有第三方镜像或身份待确认的项目不会新增到在用目录。",
+        "- “官方仓库”指项目公开的代码仓库。开源许可请查阅各项目的许可证。“闭源客户端”表示项目未公开客户端源码。",
+        "- 官方 GitHub 仓库归档后，客户端自动移入历史项目。",
+        "- 历史条目保留原作者和发布记录，仅在收录有误、与目录无关或重复时移除。",
+        "",
         "## 核验规则",
         "",
-        "- 身份：GitHub 固定 repository ID，App Store 固定 app ID/发布者；GitHub 改名或迁移会自动跟随，身份冲突时隐藏下载并标记待确认。",
-        "- 仓库重建：配置了独立官方锚点的项目可在原 repository ID 消失后发现新 GitHub 仓库；原开发者身份一致，或两个不同官方来源域同时指向同一仓库时才自动确认。",
-        "- 临时失败：网络错误、Latest 缺失或 App Store 区域无结果只标记待确认，并保留已配置官方入口。",
+        "- 根据 GitHub 仓库编号或 App Store 应用编号和发布者核对来源身份。仓库改名或迁移后自动跟随，身份冲突时隐藏下载入口并标记为待确认。",
+        "- 原仓库编号失效后，有独立官方来源的项目可自动查找新仓库。只有原开发者身份一致，或两个不同的官方域名均指向同一仓库时，才确认新地址。",
+        "- 网络错误、GitHub 暂无最新发布或指定地区的 App Store 查不到应用时，标记为待确认，保留此前的官方入口。更改来源配置后需重新核验。",
         "- 配置了官方打包清单的多内核客户端会自动更新已识别的内核。遇到未知组件时，详情会标出上次成功核验的清单。",
         "- “本版已核验发布包”列出同一次官方 GitHub 发布查询中确认的安装包或 Web 包。新版本暂缺上次核验到的平台包时会复查一次。平台栏也包括通过商店等其他渠道提供的版本。",
-        "- 历史项目：GitHub 官方仓库归档后转入历史；第三方下载仅作历史资料，不自动替换为同名 fork、继任项目或镜像。",
-        "- 版本回退：首次发现官方 Latest 回退时保留已确认版本；连续两次确认同一旧版本后更新。",
-        "- 来源身份校验不等同于安装包安全认证。",
+        "- 历史项目保留原项目链接，同名分支、继任项目或镜像不会自动替换原来源。",
+        "- 官方最新版本回退时，先保留已确认版本。连续两次查到同一旧版本后才更新。",
+        "- 核验范围包括发布来源和版本信息。安装包安全性需另行验证。[来源与版权说明](NOTICE.md)",
         "",
     ])
     return "\n".join(lines).rstrip() + "\n"
@@ -522,13 +565,9 @@ def validate_readme(text: str, clients: list[dict[str, Any]]) -> None:
     # Internal maintenance vocabulary is checked only in controlled policy
     # copy. Remote version/repository strings are factual data and must not
     # block publication merely because they contain words such as "lookup".
-    try:
-        prefix, rest = text.split("## 收录原则", 1)
-        principles, _ = rest.split("\n## ", 1)
-        _, verification_rules = text.rsplit("## 核验规则", 1)
-        controlled_copy = prefix + principles + verification_rules
-    except ValueError:
-        controlled_copy = text
+    sections = re.split(r"(?m)^## ", text)
+    policy = [section for section in sections[1:] if section.partition("\n")[0] in {"收录原则", "核验规则"}]
+    controlled_copy = "\n".join([sections[0], *policy]) if len(policy) == 2 else text
     for jargon in ("`LKG`", "`scope`", "`pin`", "canonical `", " unverified ", " failover", "lookup", "报警"):
         if jargon in controlled_copy:
             raise ValueError(f"Maintenance jargon leaked into README: {jargon}")
