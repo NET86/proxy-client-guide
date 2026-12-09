@@ -32,7 +32,13 @@
             "github\\.com/metacubex/mihomo/"
           ]
         }
-      ]
+      ],
+      "release_packages": {
+        "macOS": "FlClash-{version}-macos-(?:amd64|arm64)\\.dmg",
+        "Windows": "FlClash-{version}-windows-(?:amd64|arm64)(?:-setup\\.exe|(?:-portable)?\\.zip)",
+        "Android": "FlClash-{version}-android-(?:amd64|arm64|armv7|arm64-v8a|armeabi-v7a|x86_64)\\.apk",
+        "Linux": "FlClash-{version}-linux-(?:amd64|arm64)\\.(?:AppImage|deb|rpm)"
+      }
     },
     {
       "id": "clash-verge-rev",
@@ -63,7 +69,12 @@
             }
           }
         }
-      ]
+      ],
+      "release_packages": {
+        "macOS": "Clash\\.Verge_{version}_(?:aarch64|x64)\\.dmg",
+        "Windows": "Clash\\.Verge_{version}_(?:arm64|x64)(?:_fixed_webview2)?-setup\\.exe",
+        "Linux": "Clash\\.Verge(?:_{version}_(?:amd64|arm64|armhf)\\.deb|-{version}-[0-9]+\\.(?:aarch64|armhfp|x86_64)\\.rpm)"
+      }
     },
     {
       "id": "clashmi",
@@ -258,7 +269,12 @@
           }
         }
       ],
-      "compatibility_note": "内核列表以官方主分支为准；已发布的 v2.0.1 仍包含 Clash Premium。"
+      "compatibility_note": "内核列表以官方主分支为准；已发布的 v2.0.1 仍包含 Clash Premium。",
+      "release_packages": {
+        "macOS": "Clash\\.Nyanpasu_{version}_(?:aarch64|x64)\\.dmg",
+        "Windows": "Clash\\.Nyanpasu_{version}_(?:(?:fixed-webview-)?(?:arm64|x64)-setup\\.exe|(?:aarch64|x86_64)_(?:fixed-webview_)?portable\\.zip)",
+        "Linux": "Clash\\.Nyanpasu(?:_{version}_(?:amd64|arm64)\\.(?:AppImage|deb)|-{version}-[0-9]+\\.(?:aarch64|x86_64)\\.rpm)"
+      }
     },
     {
       "id": "clash-party",
@@ -378,7 +394,13 @@
           "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/main/core/go.mod",
           "go_require": "github.com/metacubex/mihomo"
         }
-      ]
+      ],
+      "release_packages": {
+        "macOS": "Bettbox-{version}-macos-(?:amd64|arm64)(?:-standard)?\\.dmg",
+        "Windows": "Bettbox-{version}-windows-(?:amd64|arm64)(?:-compatible)?-(?:(?:standard-)?setup\\.exe|portable\\.zip)",
+        "Android": "Bettbox-{version}-android-(?:standard-)?(?:arm64-v8a|armeabi-v7a|universal|x86_64)\\.apk",
+        "Linux": "Bettbox-{version}-linux-(?:amd64|arm64)(?:-compatible)?(?:-standard)?\\.(?:AppImage|deb|rpm)"
+      }
     },
     {
       "id": "asteriskmeta",
@@ -457,6 +479,13 @@
         "repo_patterns": [
           "\\bhiddify\\b"
         ]
+      },
+      "release_packages": {
+        "macOS": "Hiddify-MacOS(?:-AppStore)?\\.dmg|Hiddify-MacOS-(?:AppStore|Installer)\\.pkg",
+        "Windows": "Hiddify-Windows-(?:(?:Setup-)?x64\\.msix|Setup-x64\\.exe|Portable-x64\\.zip)",
+        "Android": "Hiddify-Android-(?:arm64|arm7|universal|x86_64)\\.apk",
+        "iOS IPA": "Hiddify-iOS\\.ipa",
+        "Linux": "Hiddify-(?:Debian-(?:arm64|x64)\\.deb|rpm-(?:arm64|x64)\\.rpm|Linux-(?:arm64|x64)(?:-AppImage)?\\.AppImage)"
       }
     },
     {
@@ -607,7 +636,10 @@
           ]
         }
       ],
-      "source_note": "Google Play 版本自 2024 年 5 月起不再由原项目维护。"
+      "source_note": "Google Play 版本自 2024 年 5 月起不再由原项目维护。",
+      "release_packages": {
+        "Android": "NekoBox-{version}-(?:arm64-v8a|armeabi-v7a|x86|x86_64)\\.apk"
+      }
     },
     {
       "id": "shadowrocket",
@@ -908,6 +940,13 @@
         "repo_patterns": [
           "\\bsing-box\\b"
         ]
+      },
+      "release_packages": {
+        "macOS": "SFM-{version}-(?:Apple|Intel|Universal)\\.pkg",
+        "Windows": "SFW-{version}-(?:arm64|x64|x86)\\.exe",
+        "Android": "SFA-{version}-(?:legacy-android-5-)?(?:arm64-v8a|armeabi-v7a|universal|x86|x86_64)\\.apk",
+        "iOS DEB": "SFI-{version}-iphoneos-arm64e?\\.deb",
+        "Linux": "SFL-{version}-(?:(?:amd64|arm64|armv7l)\\.deb|(?:aarch64|armv7l|x86_64)\\.rpm|(?:aarch64|armv7l|x64)\\.pkg\\.tar\\.zst)"
       }
     }
   ]

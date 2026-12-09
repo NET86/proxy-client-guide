@@ -13,7 +13,7 @@ from .catalog import BLOCKED_TEXT, CATEGORY_ORDER, FORBIDDEN_AUTOMATIC_REPLACEME
 from .evidence import (
     IDENTITY_CONFLICT_STATES, fresh_timestamp, positive_state, scoped_component,
     display_date, effective_category, effective_observation_components,
-    expected_observation_components, parse_time, release_packages_scope, source_is_confirmed_archived, utc_now,
+    expected_observation_components, parse_time, source_is_confirmed_archived, utc_now, verified_package_labels,
 )
 
 ACTIVE_DAYS = 180
@@ -83,6 +83,8 @@ def links_for(client: dict[str, Any], record: dict[str, Any], now: dt.datetime |
     if source.get("state") == "identity_mismatch":
         return "", ""
     download = client.get("download_url", "") if source else ""
+    if download and client.get("download_page_url"):
+        download = client["download_page_url"]
     if source_type == "github":
         full_name = source.get("full_name") or client["github_repo"]
         repository = f"https://github.com/{full_name}"
@@ -106,8 +108,6 @@ def links_for(client: dict[str, Any], record: dict[str, Any], now: dt.datetime |
         release = scoped_component(client, record, "release")
         if not release or release.get("state") == "identity_mismatch":
             download = ""
-    if download and client.get("download_page_url"):
-        download = client["download_page_url"]
     return repository, download
 
 
@@ -222,12 +222,10 @@ def release_package_line(client: dict[str, Any], record: dict[str, Any], now: dt
         return ""
     release = scoped_component(client, record, "release")
     source = scoped_component(client, record, "source")
-    examples = release.get("package_examples")
-    if (release.get("package_scope") != release_packages_scope(client, release) or not isinstance(examples, dict)
-            or type(source.get("repo_id")) is not int or release.get("repo_id") != source["repo_id"]
+    if (type(source.get("repo_id")) is not int or release.get("repo_id") != source["repo_id"]
             or source.get("state") == "identity_mismatch" or release.get("state") in IDENTITY_CONFLICT_STATES):
         return ""
-    labels = [label for label in client["release_packages"] if label in examples]
+    labels = verified_package_labels(client, release)
     if not labels:
         return ""
     current = all(component.get("observation_state") == "fresh" and component.get("state") == "ok"
@@ -471,7 +469,7 @@ def render_readme(clients: list[dict[str, Any]], observations: dict[str, Any], n
         "- 仓库重建：配置了独立官方锚点的项目可在原 repository ID 消失后发现新 GitHub 仓库；原开发者身份一致，或两个不同官方来源域同时指向同一仓库时才自动确认。",
         "- 临时失败：网络错误、Latest 缺失或 App Store 区域无结果只标记待确认，并保留已配置官方入口。",
         "- 配置了官方打包清单的多内核客户端会自动更新已识别的内核。遇到未知组件时，详情会标出上次成功核验的清单。",
-        "- “本版已核验发布包”列出在该版本官方 GitHub 发布中确认的安装包或 Web 包。平台栏也包括通过商店等其他渠道提供的版本。",
+        "- “本版已核验发布包”列出同一次官方 GitHub 发布查询中确认的安装包或 Web 包。新版本暂缺上次核验到的平台包时会复查一次。平台栏也包括通过商店等其他渠道提供的版本。",
         "- 历史项目：GitHub 官方仓库归档后转入历史；第三方下载仅作历史资料，不自动替换为同名 fork、继任项目或镜像。",
         "- 版本回退：首次发现官方 Latest 回退时保留已确认版本；连续两次确认同一旧版本后更新。",
         "- 来源身份校验不等同于安装包安全认证。",

@@ -103,7 +103,7 @@ class AutomaticCoreTests(unittest.TestCase):
                             "submodule_git_url": "https://github.com/" + (app if fault == "changed_url" else child),
                             "sha": "main" if fault == "mutable" else child_sha}
                 if url.endswith("/releases/latest"):
-                    return helper.release()
+                    return helper.release(client_id=client["id"])
                 if url.endswith("/commits/main"):
                     return {"sha": SHA}
                 for repo, expected_id in ((app, client["official_repo_id"]), (parent, 679221314), (child, 640544278)):

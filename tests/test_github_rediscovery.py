@@ -441,7 +441,9 @@ class GithubRediscoveryTests(unittest.TestCase):
                     "FlClash Mihomo client",
                 )
             if url == f"https://api.github.com/repos/{client['github_repo']}/releases/latest":
-                return self.release()
+                release = self.release()
+                release["assets"][0]["name"] = "FlClash-2-windows-amd64-setup.exe"
+                return release
             self.fail(f"unexpected API URL: {url}")
 
         out, issues, ok = d.audit_github(

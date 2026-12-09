@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_readme as d
+from test_directory import set_package_evidence
 
 NOW = dt.datetime(2026, 9, 15, 12, 0, tzinfo=dt.timezone.utc)
 STAMP = d.iso(NOW)
@@ -37,7 +38,8 @@ class AdversarialRegressionTests(unittest.TestCase):
     @staticmethod
     def release_payload(version="v10", published="2026-09-15T10:00:00Z", rid=100, assets=None):
         if assets is None:
-            assets = [{"id": 1001, "name": "client.bin", "size": 100, "state": "uploaded"}]
+            name = f"FlClash-{version.removeprefix('v')}-windows-amd64-setup.exe"
+            assets = [{"id": 1001, "name": name, "size": 100, "state": "uploaded"}]
         return {
             "id": rid,
             "tag_name": version,
@@ -64,7 +66,7 @@ class AdversarialRegressionTests(unittest.TestCase):
         }
 
     def healthy_github_record(self, client):
-        return {
+        record = {
             "source": d.positive_record(
                 None, STAMP, d.source_scope(client), state="ok",
                 repo_id=client["official_repo_id"],
@@ -75,6 +77,9 @@ class AdversarialRegressionTests(unittest.TestCase):
                 published_at="2026-09-15T10:00:00Z", release_id=100, asset_count=1,
             ),
         }
+        if client.get("release_packages"):
+            set_package_evidence(client, record["release"])
+        return record
 
     def test_source_scope_changes_when_identity_pin_changes(self):
         client = copy.deepcopy(self.by_id["flclash"])

@@ -34,7 +34,7 @@ from client_directory.audit import (
 from client_directory.catalog import (
     CATEGORY_ORDER, DEFAULT_CATALOG, DEFAULT_OBSERVATIONS, DEFAULT_OUTPUT,
     OBSERVATION_VERSION, PLATFORMS, ROOT, atomic_write_text,
-    empty_observations, load_clients, load_observations, read_json, write_json,
+    empty_observations, json_text, load_clients, load_observations, read_json, write_json,
 )
 from client_directory.evidence import (
     DISPLAY_TIMEZONE, EVIDENCE_SCOPE_VERSION, FRESH_DAYS, FUTURE_SKEW, IDENTITY_CONFLICT_STATES,
@@ -71,6 +71,8 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
+    if len({path.resolve() for path in (args.catalog, args.observations, args.output)}) != 3:
+        raise ValueError("Catalog, observations and README must use separate paths")
     clients = load_clients(args.catalog)
     observations = load_observations(args.observations)
     current = utc_now()
@@ -95,18 +97,19 @@ def main() -> int:
     validate_readme(rendered, clients)
     if args.health_check:
         health_check(clients, observations, current)
-    if args.check:
-        existing = args.output.read_bytes() if args.output.exists() else None
-        if existing != rendered.encode("utf-8"):
-            print(f"{args.output} is not up to date.", file=sys.stderr)
-            return 1
-        if args.audit:
-            write_json(args.observations, observations)
-    else:
-        # Validate both generated artifacts before publishing either one.
-        if args.audit:
-            write_json(args.observations, observations)
+    if args.check and (not args.output.exists() or args.output.read_bytes() != rendered.encode("utf-8")):
+        print(f"{args.output} is not up to date.", file=sys.stderr)
+        return 1
+    if args.audit:
+        snapshot = json_text(observations)
+        atomic_write_text(args.observations, snapshot)
+    if not args.check:
         atomic_write_text(args.output, rendered)
+    # Compare the pair to this audit, before the workflow can stage it. Rendering
+    # again with a later wall clock could cross a freshness or activity boundary.
+    if args.audit and (args.observations.read_bytes() != snapshot.encode("utf-8")
+                       or args.output.read_bytes() != rendered.encode("utf-8")):
+        raise ValueError("Generated files differ from the verified audit snapshot")
     return 0
 
 
