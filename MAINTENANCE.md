@@ -8,6 +8,8 @@
 - `data/observations.json`：Refresh 自动生成的核验状态，不手工修改 `ok`、时间戳或 scope。
 - `README.md`：根据上述两份数据自动生成，不直接手改。
 
+`scripts/build_readme.py` 是命令行入口。`client_directory/catalog.py` 校验目录和快照格式，`transport.py` 处理 HTTPS 请求，`audit.py` 核验官方来源，`evidence.py` 定义证据的适用范围与有效期，`report.py` 生成 README。
+
 ## 自动更新闭环
 
 `.github/workflows/refresh-directory.yml` 每 6 小时运行一次；`main` 上除生成文件外的变更也会自动触发。需要额外手动维护时须单独授权。
@@ -21,15 +23,20 @@
 
 Refresh 只写 `README.md` 和 `data/observations.json`。若检出后 `main` 又前进，本次跳过旧结果发布，下一轮仍从最新提交核验；若 push 失败但远端未前进，则保留失败状态，不强推。
 
+发布步骤发现 `main` 已前进时，健康检查也跳过这份过时快照。当前版本核验完成后照常检查健康状态。
+
 ## 时间字段
 
 - `last_run_at`：核验任务最近运行时间；同一北京时间日期内不重复更新。
 - `last_success_at`：组件最近成功核验时间；失败时保留旧值，并用于 7 天有效期判断。商店查询失败或区域空结果不删除既有内核/仓库发现证据，也不刷新其成功时间；身份冲突仍屏蔽入口。
 - `observed_at`：当前观测状态的时间；正常且内容未变时不随每日成功心跳更新。
+- 内核证据不匹配时，`observed_evidence` 保存本次核验的 URL 与已解码正文的 SHA-256。确认 404 时只保存 URL。上次成功的 `evidence_snapshots` 和 `last_success_at` 保留到下次核验成功。
 
 ## 自动处理
 
 Refresh 自动处理新版本、同一 GitHub repository ID 的改名或迁移、官方仓库归档/恢复、活动时间变化和短时失败恢复。对于配置了 `github_discovery` 的 GitHub/App Store 项目，还会在原仓库身份失效后从独立官方页面（App Store 项目还可使用商店描述）发现新的 GitHub 仓库：原开发者身份一致，或至少两个不同官方来源域共同指向同一仓库且项目特征匹配时，才自动恢复为官方仓库来源。
+
+任一已配置官方页面读取出错时，该轮不能确认候选唯一性。GitHub 来源恢复要求本轮发现成功，并再次核对候选仓库的 ID、路径、开发者、项目特征与归档状态。
 
 ## 人工处理
 
@@ -65,7 +72,7 @@ Discovery 响应在 HTTP 缓冲层以下逐次接收时重新检查剩余时限�
 
 ```bash
 PYTHONPATH=tests python -m unittest discover -s tests -v
-python -m py_compile scripts/build_readme.py scripts/check_commit_identity.py
+python -m compileall -q client_directory scripts
 python scripts/build_readme.py --check
 git diff --check
 ```
