@@ -4,7 +4,7 @@
 
 收录常见代理客户端，并按主要内核或实现方式分类。
 状态基于官方来源与维护时间，仅用于导航参考，不代表安全背书。
-核验：最近成功日期 2026-12-09；2 项待成功核验（北京时间，下同）。
+核验：最近成功日期 2026-12-09（北京时间，下同）。
 > 核验异常会标记为待确认；除身份冲突或配置变更外，保留已配置官方入口。
 
 > 🟢 近半年有更新；🟡 最近更新距今半年至一年；🕒 最近更新距今一年以上；❓ 待确认；🔴 历史项目。
@@ -65,12 +65,12 @@
 
 | 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 下载 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
-| Clash for Windows | 🔴 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | — | — |
+| Clash for Windows | 🔴 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [作者提交记录](https://github.com/microsoft/winget-pkgs/pull/123200) | — |
 | Clash Verge | 🔴 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [原官方仓库](https://github.com/zzzgydi/clash-verge) | [原官方下载页](https://github.com/zzzgydi/clash-verge/releases/tag/v1.3.8) |
 | ClashX | 🔴 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | — | — |
 | ClashX Pro | 🔴 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | — | — |
 | ClashN | 🔴 | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | [原官方仓库](https://github.com/2dust/clashN) | [原官方下载页](https://github.com/2dust/clashN/releases/tag/2.22) |
-| Clash for Android | 🔴 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | — | — |
+| Clash for Android | 🔴 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [原官方仓库](https://github.com/Kr328/ClashForAndroidDeprecated) | — |
 | NekoBox for Android | 🔴 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [原官方仓库](https://github.com/MatsuriDayo/NekoBoxForAndroid) | [原官方下载页](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases) |
 
 ## 项目详情
@@ -323,6 +323,7 @@
 - 分类：历史项目
 - 状态：🔴 历史项目
 - 平台：Android
+- 原官方来源：[https://github.com/Kr328/ClashForAndroidDeprecated](https://github.com/Kr328/ClashForAndroidDeprecated)
 - 说明：原作者在 2021 年归档了这份早期源码。核验覆盖源码仓库，2.5.12 APK 来自第三方存档。
 - 第三方下载：[https://github.com/clashdownload/Clash_for_Android/releases/tag/2.5.12](https://github.com/clashdownload/Clash_for_Android/releases/tag/2.5.12)
 
@@ -331,6 +332,8 @@
 - 分类：历史项目
 - 状态：🔴 历史项目
 - 平台：macOS / Windows / Linux
+- 原作者 WinGet 记录：[https://github.com/microsoft/winget-pkgs/pull/123200](https://github.com/microsoft/winget-pkgs/pull/123200)
+- 已核验 Windows 历史版本：0.20.39
 - 说明：原作者向微软 WinGet 提交了 Windows 安装清单，内含 x86、x64 和 ARM64 的 SHA-256。原下载仓库已不可用。
 - 第三方下载：[https://github.com/clashdownload/Clash_for_Windows/releases/tag/0.20.39](https://github.com/clashdownload/Clash_for_Windows/releases/tag/0.20.39)
 

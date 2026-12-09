@@ -8,12 +8,12 @@
         "repo_id": 678716433,
         "owner_id": 361377415,
         "full_name": "concord-net/FlClash",
-        "last_activity_at": "2026-11-26T07:58:26Z",
+        "last_activity_at": "2026-12-09T11:34:18Z",
         "scope": "sha256:57603ccb6b4313954bad34fbefa67748e7704ddee845f950f4f3b673187f7006",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-07T14:54:45Z",
-        "last_success_at": "2026-12-08T21:49:50Z",
+        "observed_at": "2026-12-09T11:34:47Z",
+        "last_success_at": "2026-12-09T11:34:47Z",
         "confirmed_archived": false
       },
       "release": {
@@ -383,12 +383,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-09T09:47:00Z",
+        "last_activity_at": "2026-12-09T10:36:24Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T09:54:00Z",
-        "last_success_at": "2026-12-09T09:54:00Z",
+        "observed_at": "2026-12-09T11:34:47Z",
+        "last_success_at": "2026-12-09T11:34:47Z",
         "confirmed_archived": false
       },
       "release": {
@@ -426,7 +426,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/1a8150727e3c1a61ce475cde35be1ce9d4f609eb/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/25eda09e7e714203a62c4f4936bf5de634ec8661/backend/tauri/tauri.conf.json",
             "sha256": "87a3170cf5e63c5b5e6b8aa9bc9b0627ce7f35c75f1cdb91b842bc6dafff7f78"
           }
         ],
@@ -440,8 +440,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-09T09:54:00Z",
-        "observed_at": "2026-12-09T09:54:00Z"
+        "last_success_at": "2026-12-09T11:34:47Z",
+        "observed_at": "2026-12-09T11:34:47Z"
       }
     },
     "clash-party": {
@@ -921,12 +921,12 @@
         "repo_id": 199570071,
         "owner_id": 31833384,
         "full_name": "2dust/v2rayN",
-        "last_activity_at": "2026-12-09T01:33:24Z",
+        "last_activity_at": "2026-12-09T10:21:50Z",
         "scope": "sha256:16df62b9c2eec50e4de675c72aea322e5cbac09da39c1470ae760e2a6b0f8be1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-09T06:32:13Z",
-        "last_success_at": "2026-12-09T06:32:13Z",
+        "observed_at": "2026-12-09T11:34:47Z",
+        "last_success_at": "2026-12-09T11:34:47Z",
         "confirmed_archived": false
       },
       "release": {
@@ -1115,6 +1115,40 @@
         "consecutive_failures": 0,
         "observed_at": "2026-09-21T22:01:09Z",
         "last_success_at": "2026-12-08T21:49:50Z"
+      }
+    },
+    "cfw-legacy": {
+      "source": {
+        "state": "ok",
+        "manifest": {
+          "pull_number": 123200,
+          "pull_id": 1566210161,
+          "author_id": 16091562,
+          "merge_commit": "dbbef7426349d920a81c75d6d3046481ea727e87",
+          "package_id": "Fndroid.ClashForWindows",
+          "version": "0.20.39",
+          "manifest_sha256": "52b0eba6d01cf69d1d763d232fa2208e6f67695fdd1cf42143b0ce1689490d65"
+        },
+        "scope": "sha256:d7936b1813e6bb79c51000fcd106763cdaecc5df0680c8cfc53edf3d8600ed5f",
+        "observation_state": "fresh",
+        "consecutive_failures": 0,
+        "last_success_at": "2026-12-09T11:34:47Z",
+        "observed_at": "2026-12-09T11:34:47Z"
+      }
+    },
+    "cfa-legacy": {
+      "source": {
+        "state": "archived",
+        "repo_id": 367518247,
+        "owner_id": 39107975,
+        "full_name": "Kr328/ClashForAndroidDeprecated",
+        "last_activity_at": "2021-05-15T01:53:33Z",
+        "confirmed_archived": true,
+        "scope": "sha256:aa548309d5406c417ffce976b59f0b39e5dcbe7af5f12c013531f317726d35d9",
+        "observation_state": "fresh",
+        "consecutive_failures": 0,
+        "last_success_at": "2026-12-09T11:34:47Z",
+        "observed_at": "2026-12-09T11:34:47Z"
       }
     },
     "clashn-legacy": {
@@ -1317,11 +1351,11 @@
     }
   },
   "health": {
-    "attempted": 25,
-    "succeeded": 25,
+    "attempted": 27,
+    "succeeded": 27,
     "coverage": 1.0,
     "anomalies": [],
-    "attempted_last_run": 25,
-    "succeeded_last_run": 25
+    "attempted_last_run": 27,
+    "succeeded_last_run": 27
   }
 }
