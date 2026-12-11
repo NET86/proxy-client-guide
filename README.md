@@ -173,8 +173,8 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)
 - 下载：[https://github.com/MetaCubeX/metacubexd/releases](https://github.com/MetaCubeX/metacubexd/releases)
-- 版本：v1.279.0（2026-12-11）
-- 本版已核验发布包：Web 界面
+- 版本：v1.279.1（2026-12-11）
+- 本版已核验发布包：macOS / Linux / Web 界面
 
 <a name="client-sparkle"></a>
 
@@ -226,7 +226,7 @@
 - 内核：sing-box
 - 官方来源：[https://github.com/SagerNet/sing-box](https://github.com/SagerNet/sing-box)
 - 下载：[https://github.com/SagerNet/sing-box/releases](https://github.com/SagerNet/sing-box/releases)
-- 版本：v1.14.8（2026-12-06）
+- 版本：v1.14.9（2026-12-11）
 - 本版已核验发布包：macOS / Windows / Android / iOS DEB / Linux
 
 <a name="client-asteriskmeta"></a>
@@ -318,7 +318,7 @@
 - 内核：未公开
 - 官方来源：[https://quantumult.app/](https://quantumult.app/)
 - 下载：[https://apps.apple.com/us/app/id1443988620](https://apps.apple.com/us/app/id1443988620)
-- 版本：1.9.0（2026-12-03）
+- 版本：1.9.1（2026-12-11）
 
 <a name="client-shadowrocket"></a>
 
