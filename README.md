@@ -6,7 +6,7 @@
 
 主流代理客户端目录，收录基于 Clash、Mihomo 或 sing-box 的客户端，以及多内核和闭源项目。列出各项目支持的平台，自动核验官方来源和发布版本，持续跟踪维护状态。
 
-核验：最近成功日期 2026-12-11（北京时间，下同）。
+核验：最近成功日期 2026-12-12（北京时间，下同）。
 
 停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。
 
@@ -173,8 +173,8 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)
 - 下载：[https://github.com/MetaCubeX/metacubexd/releases](https://github.com/MetaCubeX/metacubexd/releases)
-- 版本：v1.279.1（2026-12-11）
-- 本版已核验发布包：macOS / Linux / Web 界面
+- 版本：v1.280.1（2026-12-11）
+- 本版已核验发布包：macOS / Windows / Linux / Web 界面
 
 <a name="client-sparkle"></a>
 
@@ -212,7 +212,7 @@
 - 内核：sing-box
 - 官方来源：[https://github.com/KaringX/karing](https://github.com/KaringX/karing)
 - 下载：[https://github.com/KaringX/karing/releases](https://github.com/KaringX/karing/releases)
-- 版本：v1.2.26.2934（2026-11-19）
+- 版本：v1.2.27.3013（2026-12-12）
 - 本版已核验发布包：macOS / Windows / Android / Linux
 - 说明：支持完整 Clash 和部分 Clash.Meta 配置。
 
@@ -294,7 +294,7 @@
 - 内核：未公开
 - 官方来源：[https://egernapp.com/](https://egernapp.com/)
 - 下载：[https://apps.apple.com/us/app/id1616105820](https://apps.apple.com/us/app/id1616105820)
-- 版本：2.21.0（2026-11-05）
+- 版本：2.22.0（2026-12-12）
 
 <a name="client-loon"></a>
 
@@ -342,7 +342,7 @@
 - 内核：未公开
 - 官方来源：[https://stash.ws/](https://stash.ws/)
 - 下载：[https://stash.ws/download](https://stash.ws/download)
-- 版本：5.0.0（2026-11-15）
+- 版本：5.1.0（2026-12-11）
 - 说明：完整兼容 Clash Premium 配置格式。
 
 <a name="client-surge"></a>
