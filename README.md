@@ -6,7 +6,7 @@
 
 主流代理客户端目录，收录基于 Clash、Mihomo 或 sing-box 的客户端，以及多内核和闭源项目。列出各项目支持的平台，自动核验官方来源和发布版本，持续跟踪维护状态。
 
-核验：最近成功日期 2026-12-14（北京时间，下同）。
+核验：最近成功日期 2026-12-15（北京时间，下同）。
 
 停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。
 
@@ -93,7 +93,7 @@
 - 内核：Clash（基于 Mihomo）
 - 官方来源：[https://github.com/ProjectClash/Clash](https://github.com/ProjectClash/Clash)
 - 下载：[https://apps.apple.com/app/id6794257189](https://apps.apple.com/app/id6794257189)
-- 版本：1.0.20（2026-12-07）
+- 版本：1.0.21（2026-12-15）
 - 官网：[https://clash.md/](https://clash.md/)
 - 说明：原 Hako 已更名为 Clash。旧源码仓库已归档，现由 ProjectClash 维护内核与 Apple 平台客户端源码。
 
@@ -173,7 +173,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)
 - 下载：[https://github.com/MetaCubeX/metacubexd/releases](https://github.com/MetaCubeX/metacubexd/releases)
-- 版本：v1.280.1（2026-12-11）
+- 版本：v1.280.2（2026-12-14）
 - 本版已核验发布包：macOS / Windows / Linux / Web 界面
 
 <a name="client-sparkle"></a>
@@ -239,7 +239,7 @@
 - 内核：多内核（Mihomo / Meow）
 - 官方来源：[https://github.com/Asterisk4Magisk/AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)
 - 下载：[https://github.com/Asterisk4Magisk/AsteriskMETA/releases](https://github.com/Asterisk4Magisk/AsteriskMETA/releases)
-- 版本：v1.3.4（2026-12-13）
+- 版本：v1.3.5（2026-12-15）
 - 本版已核验发布包：默认版 APK / Meow 版 APK
 - 说明：每个 APK 仅内置一个内核；带 -meow 后缀的版本使用 Meow，覆盖安装可切换内核。
 
