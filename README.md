@@ -6,7 +6,7 @@
 
 主流代理客户端目录，收录基于 Clash、Mihomo 或 sing-box 的客户端，以及多内核和闭源项目。列出各项目支持的平台，自动核验官方来源和发布版本，持续跟踪维护状态。
 
-核验：最近成功日期 2026-12-15（北京时间，下同）。
+核验：成功记录 2026-12-15 至 2026-12-16（北京时间，下同）。
 
 停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。
 
@@ -19,12 +19,12 @@
 | [Clash](#client-hako) | 🟢 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ | [官方仓库](https://github.com/ProjectClash/Clash) | [Clash App Store](https://apps.apple.com/app/id6794257189) |
 | [ClashMi](#client-clashmi) | 🟢 | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/clashmi) | [ClashMi GitHub 发布页](https://github.com/KaringX/clashmi/releases) |
 | [Bettbox](#client-bettbox) | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/appshubcc/Bettbox) | [Bettbox GitHub 发布页](https://github.com/appshubcc/Bettbox/releases) |
-| [FlClash](#client-flclash) | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | [FlClash GitHub 发布页](https://github.com/concord-net/FlClash/releases) |
 | [Clash Verge Rev](#client-clash-verge-rev) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/clash-verge-rev/clash-verge-rev) | [Clash Verge Rev GitHub 发布页](https://github.com/clash-verge-rev/clash-verge-rev/releases) |
 | [MetaCubeXD](#client-metacubexd) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/MetaCubeX/metacubexd) | [MetaCubeXD GitHub 发布页](https://github.com/MetaCubeX/metacubexd/releases) |
 | [Sparkle](#client-sparkle) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/xishang0128/sparkle) | [Sparkle GitHub 发布页](https://github.com/xishang0128/sparkle/releases) |
 | [ClashX Meta](#client-clashx-meta) | 🟢 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashX.Meta) | [ClashX Meta GitHub 发布页](https://github.com/MetaCubeX/ClashX.Meta/releases) |
 | [Clash Meta for Android](#client-clash-meta-android) | 🟢 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashMetaForAndroid) | [Clash Meta for Android GitHub 发布页](https://github.com/MetaCubeX/ClashMetaForAndroid/releases) |
+| [FlClash](#client-flclash) | ❓ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | [FlClash GitHub 发布页](https://github.com/concord-net/FlClash/releases) |
 
 ## sing-box 内核客户端
 
@@ -121,7 +121,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/clash-verge-rev/clash-verge-rev](https://github.com/clash-verge-rev/clash-verge-rev)
 - 下载：[https://github.com/clash-verge-rev/clash-verge-rev/releases](https://github.com/clash-verge-rev/clash-verge-rev/releases)
-- 版本：v2.5.10（2026-11-03）
+- 版本：v2.6.0（2026-12-15）
 - 本版已核验发布包：macOS / Windows / Linux
 
 <a name="client-clashmi"></a>
@@ -155,13 +155,14 @@
 ### FlClash
 
 - 分类：Mihomo / Clash 内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜来源或版本异常
 - 平台：macOS / Windows / Android / Linux
 - 内核：Mihomo
 - 官方来源：[https://github.com/concord-net/FlClash](https://github.com/concord-net/FlClash)
 - 下载：[https://github.com/concord-net/FlClash/releases](https://github.com/concord-net/FlClash/releases)
-- 版本：v0.9.5（2026-11-26）
+- 版本：v0.9.6（2026-12-15）
 - 本版已核验发布包：macOS / Windows / Android / Linux
+- 核验：内核说明不可用；保留原记录。
 
 <a name="client-metacubexd"></a>
 
@@ -355,7 +356,7 @@
 - 内核：未公开
 - 官方来源：[https://nssurge.com/](https://nssurge.com/)
 - 下载：[https://apps.apple.com/us/app/surge-5/id1442620678](https://apps.apple.com/us/app/surge-5/id1442620678)
-- 版本：6.0.1（2026-11-19）
+- 版本：6.1.0（2026-12-16）
 
 <a name="client-cfa-legacy"></a>
 
