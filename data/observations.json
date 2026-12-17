@@ -66,7 +66,7 @@
         "observation_state": "verified_negative",
         "consecutive_failures": 0,
         "last_success_at": "2026-12-15T07:27:17Z",
-        "observed_at": "2026-12-17T02:07:06Z",
+        "observed_at": "2026-12-17T10:51:15Z",
         "observed_evidence": {
           "url": "https://raw.githubusercontent.com/concord-net/FlClash/dc3f620159197a3bfeb99f6d70185266d314de42/core/config.go"
         }
@@ -78,12 +78,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-12-17T02:05:25Z",
+        "last_activity_at": "2026-12-17T10:43:43Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-17T02:07:06Z",
-        "last_success_at": "2026-12-17T02:07:06Z",
+        "observed_at": "2026-12-17T10:51:15Z",
+        "last_success_at": "2026-12-17T10:51:15Z",
         "confirmed_archived": false
       },
       "release": {
@@ -121,7 +121,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/70e55ee3918db40644c424238fa5981cb4213094/src-tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/2966dd5537c283e9bf6e22e891213b90ecf43326/src-tauri/tauri.conf.json",
             "sha256": "d29edbcbb320860622f4af980a07c24e00fc86dd59215b8e7dd2b21329e228f9"
           }
         ],
@@ -133,8 +133,8 @@
         "scope": "sha256:bb0e812d1dc8a48c4db090202a6f8c04df5e3a8626f0fa04e1d176055532eee5",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-17T02:07:06Z",
-        "observed_at": "2026-12-17T02:07:06Z"
+        "last_success_at": "2026-12-17T10:51:15Z",
+        "observed_at": "2026-12-17T10:51:15Z"
       }
     },
     "clashmi": {
@@ -143,13 +143,13 @@
         "repo_id": 966153123,
         "owner_id": 131734194,
         "full_name": "KaringX/clashmi",
-        "last_activity_at": "2026-12-17T01:22:52Z",
+        "last_activity_at": "2026-12-17T07:18:11Z",
         "rediscovered_repo": false,
         "scope": "sha256:c6d635e584c29b3325ecd25a64a7a4f1ba14892cdb04034886c005cdd21c7c1d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-17T02:07:06Z",
-        "observed_at": "2026-12-17T02:07:06Z",
+        "last_success_at": "2026-12-17T10:51:15Z",
+        "observed_at": "2026-12-17T10:51:15Z",
         "confirmed_archived": false
       },
       "release": {
@@ -193,11 +193,11 @@
         "scope": "sha256:539d0dae6ea8918247c0359585c6bfc893a0926135aea89a3b15210b4d6a11bb",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-17T02:07:06Z",
-        "observed_at": "2026-12-17T02:07:06Z",
+        "last_success_at": "2026-12-17T10:51:15Z",
+        "observed_at": "2026-12-17T10:51:15Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/KaringX/clashmi/34786848837d747ff8ce481b281a3bde8e3b622f/README.md",
+            "url": "https://raw.githubusercontent.com/KaringX/clashmi/b8c2061ab3245d77a283f915a9b9338e215fd591/README.md",
             "sha256": "e0d095ab05aa831f303e384447772cd97a81cd7dbaf03d1222e48eef79653c0f"
           }
         ],
@@ -386,12 +386,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-17T01:57:51Z",
+        "last_activity_at": "2026-12-17T10:39:47Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-17T02:07:06Z",
-        "last_success_at": "2026-12-17T02:07:06Z",
+        "observed_at": "2026-12-17T10:51:15Z",
+        "last_success_at": "2026-12-17T10:51:15Z",
         "confirmed_archived": false
       },
       "release": {
@@ -429,7 +429,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/d5a119d4abdbf722fdf481262e209603cec77396/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/926609fc89d54ab82bb6241b7ebb67f6e9c6a7da/backend/tauri/tauri.conf.json",
             "sha256": "87a3170cf5e63c5b5e6b8aa9bc9b0627ce7f35c75f1cdb91b842bc6dafff7f78"
           }
         ],
@@ -443,8 +443,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-17T02:07:06Z",
-        "observed_at": "2026-12-17T02:07:06Z"
+        "last_success_at": "2026-12-17T10:51:15Z",
+        "observed_at": "2026-12-17T10:51:15Z"
       }
     },
     "clash-party": {
@@ -453,12 +453,12 @@
         "repo_id": 836976013,
         "owner_id": 181477152,
         "full_name": "mihomo-party-org/clash-party",
-        "last_activity_at": "2026-12-15T21:50:24Z",
+        "last_activity_at": "2026-12-17T10:47:46Z",
         "scope": "sha256:9812e1fa09efc3deaf6302785129fb60e57f2631f52559d22ced794ab780b986",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-16T04:41:14Z",
-        "last_success_at": "2026-12-16T19:49:56Z",
+        "observed_at": "2026-12-17T10:51:15Z",
+        "last_success_at": "2026-12-17T10:51:15Z",
         "confirmed_archived": false
       },
       "release": {
@@ -497,11 +497,11 @@
         "scope": "sha256:66275462b3789475b7cc6edce3d0244488598c8c1fb1517cd4dd570a53ec7a0e",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-16T04:41:14Z",
-        "last_success_at": "2026-12-16T19:49:56Z",
+        "observed_at": "2026-12-17T10:51:15Z",
+        "last_success_at": "2026-12-17T10:51:15Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/mihomo-party-org/clash-party/5a77c8f88af467e62a39a9eff5c29a62c0456042/README.md",
+            "url": "https://raw.githubusercontent.com/mihomo-party-org/clash-party/89740f42c1e8997b0dee58048cced6818a1a6500/README.md",
             "sha256": "b0765998e798cdb43048b1a09ff0d7bd6b4ee6e262fdcedc3267f3a051669974"
           }
         ],
@@ -644,12 +644,12 @@
         "repo_id": 1088809592,
         "owner_id": 197630331,
         "full_name": "appshubcc/Bettbox",
-        "last_activity_at": "2026-12-16T15:07:07Z",
+        "last_activity_at": "2026-12-17T07:34:40Z",
         "scope": "sha256:97360f56419b3ed41fe10f6a1c57e3e56fb4e1b7118fd46a81269abef008dd64",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-16T19:49:56Z",
-        "last_success_at": "2026-12-16T19:49:56Z",
+        "observed_at": "2026-12-17T10:51:15Z",
+        "last_success_at": "2026-12-17T10:51:15Z",
         "confirmed_archived": false
       },
       "release": {
@@ -692,11 +692,11 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/fd836facd9b8a2c5052e000acb7f23247031956d/core/go.mod",
+            "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/5455a95f510908c080fb58db18c13e949af52480/core/go.mod",
             "sha256": "9c81e63972244de32d9d8152f3d8f16027b3d1ae19b55db7910d509f62ccaae8"
           },
           {
-            "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/fd836facd9b8a2c5052e000acb7f23247031956d/core/Clash.Meta/go.mod",
+            "url": "https://raw.githubusercontent.com/appshubcc/Bettbox/5455a95f510908c080fb58db18c13e949af52480/core/Clash.Meta/go.mod",
             "sha256": "73edd78a6f4df52f976be3b45d602567ac29e038b98854bda778a1cf61056177"
           }
         ],
@@ -705,8 +705,8 @@
         "scope": "sha256:41f674e3b0315ef564168abfdcc031346eb51e467e5b8a92b9e347bb49ce1461",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-16T19:49:56Z",
-        "observed_at": "2026-12-16T19:49:56Z"
+        "last_success_at": "2026-12-17T10:51:15Z",
+        "observed_at": "2026-12-17T10:51:15Z"
       }
     },
     "asteriskmeta": {
@@ -715,12 +715,12 @@
         "repo_id": 1262202400,
         "owner_id": 85885147,
         "full_name": "Asterisk4Magisk/AsteriskMETA",
-        "last_activity_at": "2026-12-17T00:35:34Z",
+        "last_activity_at": "2026-12-17T03:48:39Z",
         "scope": "sha256:8ade34b910b17740edcf145aadfb2b9f8e6994ea9bad5a670fd91760aff0ecc3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-17T02:07:06Z",
-        "last_success_at": "2026-12-17T02:07:06Z",
+        "observed_at": "2026-12-17T10:51:15Z",
+        "last_success_at": "2026-12-17T10:51:15Z",
         "confirmed_archived": false
       },
       "release": {
@@ -753,8 +753,8 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/e53c2315affffbe2f09ba2bcd462b8850c1294fa/app/build.gradle.kts",
-            "sha256": "54493d8ed8a16fe030404d62b8d2b3ac3accd3e661600fe4e98ae2d9d8cd3972"
+            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/31ffb0085a42bfb87ae279fad9aed1056e4f2f2f/app/build.gradle.kts",
+            "sha256": "cadbaa53bfcbb358cfc0e18b3afb5839d68121894b176f8d799b635075c26e8e"
           }
         ],
         "repo_id": 1262202400,
@@ -762,8 +762,8 @@
         "scope": "sha256:3ded82275b3579a8557fea9bade166557a7efcec5272ebabe4b0f6f3611ddee1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-17T02:07:06Z",
-        "observed_at": "2026-12-17T02:07:06Z"
+        "last_success_at": "2026-12-17T10:51:15Z",
+        "observed_at": "2026-12-17T10:51:15Z"
       }
     },
     "hiddify": {
@@ -856,13 +856,13 @@
         "repo_id": 714929749,
         "owner_id": 131734194,
         "full_name": "KaringX/karing",
-        "last_activity_at": "2026-12-16T09:07:58Z",
+        "last_activity_at": "2026-12-17T02:34:55Z",
         "rediscovered_repo": false,
         "scope": "sha256:c39ea26d192b995e29a69563fc67c8c3e7678eb2e92e6d1995c2cca14bb0edab",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-16T19:49:56Z",
-        "observed_at": "2026-12-16T19:49:56Z",
+        "last_success_at": "2026-12-17T10:51:15Z",
+        "observed_at": "2026-12-17T10:51:15Z",
         "confirmed_archived": false
       },
       "release": {
@@ -1285,13 +1285,13 @@
         "repo_id": 509091576,
         "owner_id": 83217677,
         "full_name": "SagerNet/sing-box",
-        "last_activity_at": "2026-12-16T14:49:21Z",
+        "last_activity_at": "2026-12-17T10:49:49Z",
         "rediscovered_repo": false,
         "scope": "sha256:d43580a20948f70665c6a6dc980ed9fee8e5a57efedc0aeb9c3150331bd399d3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-16T19:49:56Z",
-        "observed_at": "2026-12-16T19:49:56Z",
+        "last_success_at": "2026-12-17T10:51:15Z",
+        "observed_at": "2026-12-17T10:51:15Z",
         "confirmed_archived": false
       },
       "release": {
@@ -1339,8 +1339,8 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/SagerNet/sing-box/1718cc952a3e5c5194f76040db22bdd61fd57e07/go.mod",
-            "sha256": "ef5aa6b8d0013021c8bc9bc824ac80964583a0a2151017ec5ed742aebc704e5e"
+            "url": "https://raw.githubusercontent.com/SagerNet/sing-box/f73b027809df0e7c4fc07534172fbc2236ec4ce7/go.mod",
+            "sha256": "f7c95d3052a18ea690ea70c959a3d7ba78dcfa9129a00c2cd53ee0db452888b8"
           }
         ],
         "repo_id": 509091576,
@@ -1348,8 +1348,8 @@
         "scope": "sha256:3ca891d48d644239cf4bbcf22f76eff0c3d3437d5e6643c6279a600375f40253",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-16T19:49:56Z",
-        "observed_at": "2026-12-16T19:49:56Z"
+        "last_success_at": "2026-12-17T10:51:15Z",
+        "observed_at": "2026-12-17T10:51:15Z"
       }
     }
   },
