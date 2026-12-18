@@ -66,7 +66,7 @@
         "observation_state": "verified_negative",
         "consecutive_failures": 0,
         "last_success_at": "2026-12-15T07:27:17Z",
-        "observed_at": "2026-12-17T20:24:43Z",
+        "observed_at": "2026-12-18T01:17:44Z",
         "observed_evidence": {
           "url": "https://raw.githubusercontent.com/concord-net/FlClash/75e06dad8d33cb9967868e1c9e45e313b7fc7b99/core/config.go"
         }
@@ -78,12 +78,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-12-17T14:40:40Z",
+        "last_activity_at": "2026-12-18T00:43:58Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-17T20:24:43Z",
-        "last_success_at": "2026-12-17T20:24:43Z",
+        "observed_at": "2026-12-18T01:17:44Z",
+        "last_success_at": "2026-12-18T01:17:44Z",
         "confirmed_archived": false
       },
       "release": {
@@ -386,12 +386,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-17T12:24:49Z",
+        "last_activity_at": "2026-12-18T00:37:38Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-17T20:24:43Z",
-        "last_success_at": "2026-12-17T20:24:43Z",
+        "observed_at": "2026-12-18T01:17:44Z",
+        "last_success_at": "2026-12-18T01:17:44Z",
         "confirmed_archived": false
       },
       "release": {
@@ -429,7 +429,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/6729ff81fb37c477b99bfae18ad75ea1380c2ec6/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/021e2ae5bb18366a90534c450ceb09d0189cdcf2/backend/tauri/tauri.conf.json",
             "sha256": "87a3170cf5e63c5b5e6b8aa9bc9b0627ce7f35c75f1cdb91b842bc6dafff7f78"
           }
         ],
@@ -443,8 +443,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-17T20:24:43Z",
-        "observed_at": "2026-12-17T20:24:43Z"
+        "last_success_at": "2026-12-18T01:17:44Z",
+        "observed_at": "2026-12-18T01:17:44Z"
       }
     },
     "clash-party": {
@@ -715,12 +715,12 @@
         "repo_id": 1262202400,
         "owner_id": 85885147,
         "full_name": "Asterisk4Magisk/AsteriskMETA",
-        "last_activity_at": "2026-12-17T03:48:39Z",
+        "last_activity_at": "2026-12-18T00:13:52Z",
         "scope": "sha256:8ade34b910b17740edcf145aadfb2b9f8e6994ea9bad5a670fd91760aff0ecc3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-17T10:51:15Z",
-        "last_success_at": "2026-12-17T20:24:43Z",
+        "observed_at": "2026-12-18T01:17:44Z",
+        "last_success_at": "2026-12-18T01:17:44Z",
         "confirmed_archived": false
       },
       "release": {
@@ -753,7 +753,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/31ffb0085a42bfb87ae279fad9aed1056e4f2f2f/app/build.gradle.kts",
+            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/0fa91ebb9533453c735b656a46e8037f2c9aa91e/app/build.gradle.kts",
             "sha256": "cadbaa53bfcbb358cfc0e18b3afb5839d68121894b176f8d799b635075c26e8e"
           }
         ],
@@ -762,8 +762,8 @@
         "scope": "sha256:3ded82275b3579a8557fea9bade166557a7efcec5272ebabe4b0f6f3611ddee1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-17T20:24:43Z",
-        "observed_at": "2026-12-17T10:51:15Z"
+        "last_success_at": "2026-12-18T01:17:44Z",
+        "observed_at": "2026-12-18T01:17:44Z"
       }
     },
     "hiddify": {
@@ -830,15 +830,15 @@
             "sha256": "2d4de262f163dd52621d03c9f9dfde15c9f2ed71b400a202b17d147d688768c6"
           },
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/e8131119e4a5bb88311cc2b6835638f1d6293dd5/go.mod",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/5bd311b1e95da0285278c2b65ef47ed7e320a816/go.mod",
             "repo_id": 679221314,
-            "sha256": "af3648886b1788f3f4922c588501cffb43faf27ea3635549e9218067193b8020"
+            "sha256": "f077dbf1c5989a4614fd403e562de51141ee08204fe31d8afea324c22438659a"
           },
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-sing-box/56c97ea6c05d1e4ba52e101f035c4276223ca78d/go.mod",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-sing-box/555b5b4e1610f3a6471f3d1105d83f89ff11253d/go.mod",
             "repo_id": 640544278,
-            "sha256": "edd125fe7a2f91359b5c7a4d51dd04c6001892a6140784475aa8f6049ce32e50",
-            "gitlink_url": "https://api.github.com/repos/hiddify/hiddify-core/contents/hiddify-sing-box?ref=e8131119e4a5bb88311cc2b6835638f1d6293dd5"
+            "sha256": "582ad4dce5ad34380db3bf37114ebfa28b5e8b177e1d0f02d5b451c51f12a499",
+            "gitlink_url": "https://api.github.com/repos/hiddify/hiddify-core/contents/hiddify-sing-box?ref=5bd311b1e95da0285278c2b65ef47ed7e320a816"
           }
         ],
         "repo_id": 643504282,
@@ -846,8 +846,8 @@
         "scope": "sha256:140dca2e660b6961e339c03e116d5e93ac7eecd455e3a031f6343e76db9ff644",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-17T20:24:43Z",
-        "observed_at": "2026-12-17T02:07:06Z"
+        "last_success_at": "2026-12-18T01:17:44Z",
+        "observed_at": "2026-12-18T01:17:44Z"
       }
     },
     "karing": {
