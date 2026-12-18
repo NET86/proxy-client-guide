@@ -80,7 +80,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/appshubcc/Bettbox](https://github.com/appshubcc/Bettbox)
 - 下载：[https://github.com/appshubcc/Bettbox/releases](https://github.com/appshubcc/Bettbox/releases)
-- 版本：v1.20.4（2026-12-09）
+- 版本：v1.20.5（2026-12-18）
 - 本版已核验发布包：macOS / Windows / Android / Linux
 
 <a name="client-hako"></a>
@@ -227,7 +227,7 @@
 - 内核：sing-box
 - 官方来源：[https://github.com/SagerNet/sing-box](https://github.com/SagerNet/sing-box)
 - 下载：[https://github.com/SagerNet/sing-box/releases](https://github.com/SagerNet/sing-box/releases)
-- 版本：v1.14.9（2026-12-11）
+- 版本：v1.14.10（2026-12-18）
 - 本版已核验发布包：macOS / Windows / Android / iOS DEB / Linux
 
 <a name="client-asteriskmeta"></a>
