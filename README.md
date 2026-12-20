@@ -174,7 +174,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)
 - 下载：[https://github.com/MetaCubeX/metacubexd/releases](https://github.com/MetaCubeX/metacubexd/releases)
-- 版本：v1.280.3（2026-12-20）
+- 版本：v1.280.4（2026-12-20）
 - 本版已核验发布包：macOS / Windows / Linux / Web 界面
 
 <a name="client-sparkle"></a>

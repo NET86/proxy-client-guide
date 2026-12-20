@@ -66,7 +66,7 @@
         "observation_state": "verified_negative",
         "consecutive_failures": 0,
         "last_success_at": "2026-12-15T07:27:17Z",
-        "observed_at": "2026-12-20T09:58:47Z",
+        "observed_at": "2026-12-20T15:37:52Z",
         "observed_evidence": {
           "url": "https://raw.githubusercontent.com/concord-net/FlClash/75e06dad8d33cb9967868e1c9e45e313b7fc7b99/core/config.go"
         }
@@ -328,12 +328,12 @@
         "repo_id": 500719319,
         "owner_id": 84378451,
         "full_name": "MetaCubeX/ClashMetaForAndroid",
-        "last_activity_at": "2026-12-20T09:17:16Z",
+        "last_activity_at": "2026-12-20T11:50:42Z",
         "scope": "sha256:4543876f0b18d44b652905be8ccb5c577ac38a64a5c1dd93a0dbab67be2a9c6a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T09:58:47Z",
-        "last_success_at": "2026-12-20T09:58:47Z",
+        "observed_at": "2026-12-20T15:37:52Z",
+        "last_success_at": "2026-12-20T15:37:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -361,14 +361,14 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/7d82b6ca8f35d16db7b19dcf5d6aded4e5f89088/core/src/main/golang/go.mod",
+            "url": "https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/a4d06cee6b714cd9e73f296e97e54edd288a1044/core/src/main/golang/go.mod",
             "sha256": "75636bd461b45543fad4c353673705a0ff14e8f5c81964baedf57b16c2d2c78c"
           },
           {
             "url": "https://raw.githubusercontent.com/MetaCubeX/mihomo/af0c8cd6fe314e01cad8bb6bfbe3df717262a1a0/go.mod",
             "repo_id": 369178935,
             "sha256": "bff3a326039935c835d3c19716fd561255f077ee2d0075030adb1549129a3d05",
-            "gitlink_url": "https://api.github.com/repos/MetaCubeX/ClashMetaForAndroid/contents/core/src/foss/golang/clash?ref=7d82b6ca8f35d16db7b19dcf5d6aded4e5f89088"
+            "gitlink_url": "https://api.github.com/repos/MetaCubeX/ClashMetaForAndroid/contents/core/src/foss/golang/clash?ref=a4d06cee6b714cd9e73f296e97e54edd288a1044"
           }
         ],
         "repo_id": 500719319,
@@ -376,8 +376,8 @@
         "scope": "sha256:cad145404f9b0e9f2be70465f015945bc82ff0d804fae51c34c78a92394bb9b8",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-19T19:38:00Z",
-        "observed_at": "2026-12-13T01:54:19Z"
+        "last_success_at": "2026-12-20T15:37:52Z",
+        "observed_at": "2026-12-20T15:37:52Z"
       }
     },
     "clash-nyanpasu": {
@@ -386,12 +386,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-20T09:14:24Z",
+        "last_activity_at": "2026-12-20T15:26:25Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T09:58:47Z",
-        "last_success_at": "2026-12-20T09:58:47Z",
+        "observed_at": "2026-12-20T15:37:52Z",
+        "last_success_at": "2026-12-20T15:37:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -429,7 +429,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/0898350b8b350a9a0db1f1cd26b7435823b50aa8/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/9e85e53c53b0b05b3aa38b6409dbff6a897545d1/backend/tauri/tauri.conf.json",
             "sha256": "87a3170cf5e63c5b5e6b8aa9bc9b0627ce7f35c75f1cdb91b842bc6dafff7f78"
           }
         ],
@@ -443,8 +443,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T09:58:47Z",
-        "observed_at": "2026-12-20T09:58:47Z"
+        "last_success_at": "2026-12-20T15:37:52Z",
+        "observed_at": "2026-12-20T15:37:52Z"
       }
     },
     "clash-party": {
@@ -577,60 +577,60 @@
         "repo_id": 664925328,
         "owner_id": 84378451,
         "full_name": "MetaCubeX/metacubexd",
-        "last_activity_at": "2026-12-20T08:25:23Z",
+        "last_activity_at": "2026-12-20T14:20:01Z",
         "scope": "sha256:48bb697e216f1dd711e37c63b2f446ef2b08cac6bcd9da03d3ce4f506374a411",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T09:58:47Z",
-        "last_success_at": "2026-12-20T09:58:47Z",
+        "observed_at": "2026-12-20T15:37:52Z",
+        "last_success_at": "2026-12-20T15:37:52Z",
         "confirmed_archived": false
       },
       "release": {
         "state": "ok",
-        "version": "v1.280.3",
-        "published_at": "2026-12-20T08:22:20Z",
-        "release_id": 489831188,
+        "version": "v1.280.4",
+        "published_at": "2026-12-20T14:16:25Z",
+        "release_id": 490086314,
         "asset_count": 18,
         "scope": "sha256:ca2f3b2cd1bda6fd6f31a27d900a65a35355cb39201696fad10f53d5246a031d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T09:58:47Z",
-        "last_success_at": "2026-12-20T09:58:47Z",
+        "observed_at": "2026-12-20T15:37:52Z",
+        "last_success_at": "2026-12-20T15:37:52Z",
         "repo_id": 664925328,
         "package_examples": {
           "macOS": {
-            "id": 909716458,
-            "name": "MetaCubeXD-1.280.3-mac-arm64.dmg",
-            "size": 140005852
+            "id": 911000572,
+            "name": "MetaCubeXD-1.280.4-mac-arm64.dmg",
+            "size": 140005875
           },
           "Windows": {
-            "id": 909720204,
-            "name": "MetaCubeXD-1.280.3-win-arm64.exe",
-            "size": 129710597
+            "id": 911009966,
+            "name": "MetaCubeXD-1.280.4-win-arm64.exe",
+            "size": 129700746
           },
           "Linux": {
-            "id": 909728119,
-            "name": "MetaCubeXD-1.280.3-linux-amd64.deb",
-            "size": 118983024
+            "id": 911018650,
+            "name": "MetaCubeXD-1.280.4-linux-amd64.deb",
+            "size": 118930280
           },
           "Web 界面": {
-            "id": 909711637,
+            "id": 911002391,
             "name": "compressed-dist.tgz",
-            "size": 2627533
+            "size": 2630426
           }
         },
-        "package_scope": "sha256:fd5f95a4f900e1208ba4fd1331ac188da59e6d350625c3df51d1c088aff2ece3"
+        "package_scope": "sha256:cfedd12904eb9339f8f2b9d27a4c169fb29c84f635560dc4dcdafeace2d3a70a"
       },
       "core_evidence": {
         "state": "ok",
         "scope": "sha256:5d07dba0281b8b2771e05e142cfcb6d6e653dd32599d2f0e6a2c9008057b0ef4",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T09:58:47Z",
-        "last_success_at": "2026-12-20T09:58:47Z",
+        "observed_at": "2026-12-20T15:37:52Z",
+        "last_success_at": "2026-12-20T15:37:52Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/MetaCubeX/metacubexd/bebc484a65136d712882e0898bc488b2d0447375/README.md",
+            "url": "https://raw.githubusercontent.com/MetaCubeX/metacubexd/0d01e16229004bb227aa83bb736ee93699818d02/README.md",
             "sha256": "a8aad96cdd3683d5d4cdb0357c50a792f634c13b5d0e6bb9acc616206ec5b587"
           }
         ],
@@ -644,12 +644,12 @@
         "repo_id": 1088809592,
         "owner_id": 197630331,
         "full_name": "appshubcc/Bettbox",
-        "last_activity_at": "2026-12-20T07:33:47Z",
+        "last_activity_at": "2026-12-20T13:13:17Z",
         "scope": "sha256:97360f56419b3ed41fe10f6a1c57e3e56fb4e1b7118fd46a81269abef008dd64",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T09:58:47Z",
-        "last_success_at": "2026-12-20T09:58:47Z",
+        "observed_at": "2026-12-20T15:37:52Z",
+        "last_success_at": "2026-12-20T15:37:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -715,12 +715,12 @@
         "repo_id": 1262202400,
         "owner_id": 85885147,
         "full_name": "Asterisk4Magisk/AsteriskMETA",
-        "last_activity_at": "2026-12-20T08:28:23Z",
+        "last_activity_at": "2026-12-20T11:08:06Z",
         "scope": "sha256:8ade34b910b17740edcf145aadfb2b9f8e6994ea9bad5a670fd91760aff0ecc3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T09:58:47Z",
-        "last_success_at": "2026-12-20T09:58:47Z",
+        "observed_at": "2026-12-20T15:37:52Z",
+        "last_success_at": "2026-12-20T15:37:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -753,7 +753,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/69912c55f87ae2075f365394dfe80064cecff052/app/build.gradle.kts",
+            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/cdadc412f33aafaa0f41774a500b0974f8f4c51c/app/build.gradle.kts",
             "sha256": "cadbaa53bfcbb358cfc0e18b3afb5839d68121894b176f8d799b635075c26e8e"
           }
         ],
@@ -762,8 +762,8 @@
         "scope": "sha256:3ded82275b3579a8557fea9bade166557a7efcec5272ebabe4b0f6f3611ddee1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T09:58:47Z",
-        "observed_at": "2026-12-20T09:58:47Z"
+        "last_success_at": "2026-12-20T15:37:52Z",
+        "observed_at": "2026-12-20T15:37:52Z"
       }
     },
     "hiddify": {
