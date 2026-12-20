@@ -8,12 +8,12 @@
         "repo_id": 678716433,
         "owner_id": 361377415,
         "full_name": "concord-net/FlClash",
-        "last_activity_at": "2026-12-17T12:51:00Z",
+        "last_activity_at": "2026-12-19T22:07:10Z",
         "scope": "sha256:57603ccb6b4313954bad34fbefa67748e7704ddee845f950f4f3b673187f7006",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-17T20:24:43Z",
-        "last_success_at": "2026-12-19T19:38:00Z",
+        "observed_at": "2026-12-20T00:36:18Z",
+        "last_success_at": "2026-12-20T00:36:18Z",
         "confirmed_archived": false
       },
       "release": {
@@ -66,7 +66,7 @@
         "observation_state": "verified_negative",
         "consecutive_failures": 0,
         "last_success_at": "2026-12-15T07:27:17Z",
-        "observed_at": "2026-12-19T19:38:00Z",
+        "observed_at": "2026-12-20T00:36:18Z",
         "observed_evidence": {
           "url": "https://raw.githubusercontent.com/concord-net/FlClash/75e06dad8d33cb9967868e1c9e45e313b7fc7b99/core/config.go"
         }
@@ -386,12 +386,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-19T18:03:03Z",
+        "last_activity_at": "2026-12-20T00:36:08Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-19T19:38:00Z",
-        "last_success_at": "2026-12-19T19:38:00Z",
+        "observed_at": "2026-12-20T00:36:18Z",
+        "last_success_at": "2026-12-20T00:36:18Z",
         "confirmed_archived": false
       },
       "release": {
@@ -429,7 +429,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/17af8d1dd2cd9783039b2c4c8ebb646c07f45c75/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/878a2855a911fd183d722c3a88b8183b3199bc91/backend/tauri/tauri.conf.json",
             "sha256": "87a3170cf5e63c5b5e6b8aa9bc9b0627ce7f35c75f1cdb91b842bc6dafff7f78"
           }
         ],
@@ -443,8 +443,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-19T19:38:00Z",
-        "observed_at": "2026-12-19T19:38:00Z"
+        "last_success_at": "2026-12-20T00:36:18Z",
+        "observed_at": "2026-12-20T00:36:18Z"
       }
     },
     "clash-party": {
