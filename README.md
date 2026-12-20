@@ -174,7 +174,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)
 - 下载：[https://github.com/MetaCubeX/metacubexd/releases](https://github.com/MetaCubeX/metacubexd/releases)
-- 版本：v1.280.2（2026-12-14）
+- 版本：v1.280.3（2026-12-20）
 - 本版已核验发布包：macOS / Windows / Linux / Web 界面
 
 <a name="client-sparkle"></a>
@@ -268,7 +268,7 @@
 - 内核：多内核（Mihomo / Smart Core）
 - 官方来源：[https://github.com/mihomo-party-org/clash-party](https://github.com/mihomo-party-org/clash-party)
 - 下载：[https://github.com/mihomo-party-org/clash-party/releases](https://github.com/mihomo-party-org/clash-party/releases)
-- 版本：v2.0.5（2026-11-20）
+- 版本：v2.0.6（2026-12-20）
 - 本版已核验发布包：macOS / Windows / Linux
 
 <a name="client-v2rayn"></a>
