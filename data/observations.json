@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "last_run_at": "2026-12-20T19:52:10Z",
+  "last_run_at": "2026-12-21T22:53:45Z",
   "clients": {
     "flclash": {
       "source": {
@@ -13,7 +13,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-20T19:52:10Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -26,7 +26,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-20T19:52:10Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 678716433,
         "package_examples": {
           "macOS": {
@@ -65,7 +65,7 @@
         "scope": "sha256:d872987b7ea73406345eeac5a0690fb0b885ad00ad6682d842acbb75a9ecde37",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T04:12:18Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-21T04:12:18Z"
       }
     },
@@ -75,12 +75,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-12-21T10:55:27Z",
+        "last_activity_at": "2026-12-21T22:00:31Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-21T11:38:09Z",
-        "last_success_at": "2026-12-21T11:38:09Z",
+        "observed_at": "2026-12-21T22:53:45Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -93,7 +93,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-16T04:41:14Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 721767116,
         "package_examples": {
           "macOS": {
@@ -118,7 +118,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/0617d5e8fec7277cd421a82e83cec94239ae8d7b/src-tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/5e7e96de6a687af166689d2741d42a8826ac049f/src-tauri/tauri.conf.json",
             "sha256": "d29edbcbb320860622f4af980a07c24e00fc86dd59215b8e7dd2b21329e228f9"
           }
         ],
@@ -130,8 +130,8 @@
         "scope": "sha256:bb0e812d1dc8a48c4db090202a6f8c04df5e3a8626f0fa04e1d176055532eee5",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
-        "observed_at": "2026-12-21T11:38:09Z"
+        "last_success_at": "2026-12-21T22:53:45Z",
+        "observed_at": "2026-12-21T22:53:45Z"
       }
     },
     "clashmi": {
@@ -145,7 +145,7 @@
         "scope": "sha256:c6d635e584c29b3325ecd25a64a7a4f1ba14892cdb04034886c005cdd21c7c1d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-21T11:38:09Z",
         "confirmed_archived": false
       },
@@ -158,7 +158,7 @@
         "scope": "sha256:3afcc460803a2f71177d4512747c5ce13ceea2ae4c10aae56f75aa6d4dd8655c",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-09T08:30:22Z",
         "repo_id": 966153123,
         "package_examples": {
@@ -190,7 +190,7 @@
         "scope": "sha256:539d0dae6ea8918247c0359585c6bfc893a0926135aea89a3b15210b4d6a11bb",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-21T11:38:09Z",
         "evidence_snapshots": [
           {
@@ -211,7 +211,7 @@
         "scope": "sha256:4d4e51a481203322259a4fc4a6554561be8146968d1e9de68fbad623451fef5a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-15T07:27:17Z"
       },
       "release": {
@@ -223,7 +223,7 @@
         "scope": "sha256:1bc03a3b458728c6982287164117d9fc197490d8771fe3557e474209d8fc6d92",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-15T07:27:17Z"
       },
       "core_evidence": {
@@ -243,7 +243,7 @@
         "scope": "sha256:5882ad357a39b818cc5bd4adf81a0853ba1ec380f12f6193ac7252e88efc9a9f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-19T01:05:08Z"
       },
       "github_discovery": {
@@ -263,7 +263,7 @@
         "scope": "sha256:07d7a7b572f84acbb32ff0aacf8fbc6d3c8c5bbdfe238daca5dce2889630716d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-19T01:05:08Z"
       }
     },
@@ -278,7 +278,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-11-13T11:59:40Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -291,7 +291,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-09T08:30:22Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 502510490,
         "package_examples": {
           "macOS": {
@@ -315,7 +315,7 @@
         "scope": "sha256:3a8806a41ea31f9c9e6e6eac5484f372f08b7906f8a74ecdb484c5853ca8cadb",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-09T07:43:09Z"
       }
     },
@@ -330,7 +330,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-21T04:12:18Z",
-        "last_success_at": "2026-12-21T04:12:18Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -343,7 +343,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-13T01:54:19Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 500719319,
         "package_examples": {
           "Android": {
@@ -373,7 +373,7 @@
         "scope": "sha256:cad145404f9b0e9f2be70465f015945bc82ff0d804fae51c34c78a92394bb9b8",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-20T15:37:52Z"
       }
     },
@@ -383,12 +383,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-21T11:00:28Z",
+        "last_activity_at": "2026-12-21T22:27:44Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-21T11:38:09Z",
-        "last_success_at": "2026-12-21T11:38:09Z",
+        "observed_at": "2026-12-21T22:53:45Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -401,7 +401,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-09T09:54:00Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 716838500,
         "package_examples": {
           "macOS": {
@@ -426,7 +426,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/577e32c8f96c7ee1be7facefb8e11cbb02da376e/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/6408e017429ba814217d07f635b931be23ba2cd3/backend/tauri/tauri.conf.json",
             "sha256": "87a3170cf5e63c5b5e6b8aa9bc9b0627ce7f35c75f1cdb91b842bc6dafff7f78"
           }
         ],
@@ -440,8 +440,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
-        "observed_at": "2026-12-21T11:38:09Z"
+        "last_success_at": "2026-12-21T22:53:45Z",
+        "observed_at": "2026-12-21T22:53:45Z"
       }
     },
     "clash-party": {
@@ -450,12 +450,12 @@
         "repo_id": 836976013,
         "owner_id": 181477152,
         "full_name": "mihomo-party-org/clash-party",
-        "last_activity_at": "2026-12-20T08:45:08Z",
+        "last_activity_at": "2026-12-21T21:42:08Z",
         "scope": "sha256:9812e1fa09efc3deaf6302785129fb60e57f2631f52559d22ced794ab780b986",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T09:58:47Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "observed_at": "2026-12-21T22:53:45Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -468,7 +468,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-20T09:58:47Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 836976013,
         "package_examples": {
           "macOS": {
@@ -494,11 +494,11 @@
         "scope": "sha256:66275462b3789475b7cc6edce3d0244488598c8c1fb1517cd4dd570a53ec7a0e",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T09:58:47Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "observed_at": "2026-12-21T22:53:45Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/mihomo-party-org/clash-party/bffdfbc069e99919979a1ec7bfac86b6af51809f/README.md",
+            "url": "https://raw.githubusercontent.com/mihomo-party-org/clash-party/8f3165aa842b6de9fb0a355a4e0510dfebbc4ab8/README.md",
             "sha256": "b0765998e798cdb43048b1a09ff0d7bd6b4ee6e262fdcedc3267f3a051669974"
           }
         ],
@@ -517,7 +517,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-01T06:34:57Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -530,7 +530,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-09T08:30:22Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 838206019,
         "package_examples": {
           "macOS": {
@@ -557,7 +557,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-01T06:34:57Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "evidence_snapshots": [
           {
             "url": "https://raw.githubusercontent.com/xishang0128/sparkle/abd7f7fd8f17c46d5b681bc2be7d7d7ac160fcac/README.md",
@@ -574,61 +574,61 @@
         "repo_id": 664925328,
         "owner_id": 84378451,
         "full_name": "MetaCubeX/metacubexd",
-        "last_activity_at": "2026-12-20T14:20:01Z",
+        "last_activity_at": "2026-12-21T16:38:14Z",
         "scope": "sha256:48bb697e216f1dd711e37c63b2f446ef2b08cac6bcd9da03d3ce4f506374a411",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T15:37:52Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "observed_at": "2026-12-21T22:53:45Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
         "state": "ok",
-        "version": "v1.280.4",
-        "published_at": "2026-12-20T14:16:25Z",
-        "release_id": 490086314,
+        "version": "v1.281.0",
+        "published_at": "2026-12-21T16:37:17Z",
+        "release_id": 491517417,
         "asset_count": 18,
         "scope": "sha256:ca2f3b2cd1bda6fd6f31a27d900a65a35355cb39201696fad10f53d5246a031d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T15:37:52Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "observed_at": "2026-12-21T22:53:45Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 664925328,
         "package_examples": {
           "macOS": {
-            "id": 911000572,
-            "name": "MetaCubeXD-1.280.4-mac-arm64.dmg",
-            "size": 140005875
+            "id": 916830235,
+            "name": "MetaCubeXD-1.281.0-mac-arm64.dmg",
+            "size": 140044919
           },
           "Windows": {
-            "id": 911009966,
-            "name": "MetaCubeXD-1.280.4-win-arm64.exe",
-            "size": 129700746
+            "id": 916835285,
+            "name": "MetaCubeXD-1.281.0-win-arm64.exe",
+            "size": 129519106
           },
           "Linux": {
-            "id": 911018650,
-            "name": "MetaCubeXD-1.280.4-linux-amd64.deb",
-            "size": 118930280
+            "id": 916846787,
+            "name": "MetaCubeXD-1.281.0-linux-amd64.deb",
+            "size": 118735200
           },
           "Web 界面": {
-            "id": 911002391,
+            "id": 916824137,
             "name": "compressed-dist.tgz",
-            "size": 2630426
+            "size": 2602308
           }
         },
-        "package_scope": "sha256:cfedd12904eb9339f8f2b9d27a4c169fb29c84f635560dc4dcdafeace2d3a70a"
+        "package_scope": "sha256:e983b0514210d9941edf632ac907bad008e16f66e894196754baee63345bd6be"
       },
       "core_evidence": {
         "state": "ok",
         "scope": "sha256:5d07dba0281b8b2771e05e142cfcb6d6e653dd32599d2f0e6a2c9008057b0ef4",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T15:37:52Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "observed_at": "2026-12-21T22:53:45Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/MetaCubeX/metacubexd/0d01e16229004bb227aa83bb736ee93699818d02/README.md",
-            "sha256": "a8aad96cdd3683d5d4cdb0357c50a792f634c13b5d0e6bb9acc616206ec5b587"
+            "url": "https://raw.githubusercontent.com/MetaCubeX/metacubexd/5a2b79887fb1ac92ff93aa746367d76e4caa635f/README.md",
+            "sha256": "5ac7a276ff1f5f4eb0d2dc7b1937262106488784d5e6b10f5f875887ca62e448"
           }
         ],
         "repo_id": 664925328,
@@ -641,12 +641,12 @@
         "repo_id": 1088809592,
         "owner_id": 197630331,
         "full_name": "appshubcc/Bettbox",
-        "last_activity_at": "2026-12-21T10:02:28Z",
+        "last_activity_at": "2026-12-21T12:41:39Z",
         "scope": "sha256:97360f56419b3ed41fe10f6a1c57e3e56fb4e1b7118fd46a81269abef008dd64",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-21T11:38:09Z",
-        "last_success_at": "2026-12-21T11:38:09Z",
+        "observed_at": "2026-12-21T22:53:45Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -659,7 +659,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-18T10:25:06Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 1088809592,
         "package_examples": {
           "macOS": {
@@ -702,7 +702,7 @@
         "scope": "sha256:41f674e3b0315ef564168abfdcc031346eb51e467e5b8a92b9e347bb49ce1461",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-20T19:52:10Z"
       }
     },
@@ -717,7 +717,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-21T11:38:09Z",
-        "last_success_at": "2026-12-21T11:38:09Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -730,7 +730,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-15T07:27:17Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 1262202400,
         "package_examples": {
           "默认版 APK": {
@@ -759,7 +759,7 @@
         "scope": "sha256:3ded82275b3579a8557fea9bade166557a7efcec5272ebabe4b0f6f3611ddee1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-21T11:38:09Z"
       }
     },
@@ -769,13 +769,13 @@
         "repo_id": 643504282,
         "owner_id": 126981719,
         "full_name": "hiddify/hiddify-app",
-        "last_activity_at": "2026-12-21T09:35:43Z",
+        "last_activity_at": "2026-12-21T22:19:38Z",
         "rediscovered_repo": false,
         "scope": "sha256:6ae09388286d3444b119befaac87e283f2823d1f1789ff6ed6da4525c56605d4",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
-        "observed_at": "2026-12-21T11:38:09Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
+        "observed_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -787,7 +787,7 @@
         "scope": "sha256:866075ff72d1f1677b7c926dcd10d14b47546527ee4a2d0950fdde33cd23c50b",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-09T09:54:00Z",
         "repo_id": 643504282,
         "package_examples": {
@@ -823,19 +823,19 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-app/08722d81ac4b7daf4e5b42fc3a4ada5e7500fb1d/Makefile",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-app/885cf27c48dfa547641da5f022bddd1df81bd4ae/Makefile",
             "sha256": "add5d1b954eca4ad151cff3b488e5c3a81367ce1dc1e33f8349edd6af3b8ec2f"
           },
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/03de089fd6846d3845b84aee9c0ee3cab1207173/go.mod",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/e26d3b7e7cdc58b5debb0e13985f9d3b3b252015/go.mod",
             "repo_id": 679221314,
             "sha256": "37de5d6f8e12a7604d03503f3b23e1ba5593ea5737e44fedc5deb922bd7c2ce3"
           },
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-sing-box/145a1ffe3edafbb2ee9c0b3d959f15f2bf622c29/go.mod",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-sing-box/cc674af1e9663918cd8a8faace8e770a3312fbbd/go.mod",
             "repo_id": 640544278,
             "sha256": "2f769507d4e5787faf56a2984247011ab95bd20946546a25288cc6cccace67f1",
-            "gitlink_url": "https://api.github.com/repos/hiddify/hiddify-core/contents/hiddify-sing-box?ref=03de089fd6846d3845b84aee9c0ee3cab1207173"
+            "gitlink_url": "https://api.github.com/repos/hiddify/hiddify-core/contents/hiddify-sing-box?ref=e26d3b7e7cdc58b5debb0e13985f9d3b3b252015"
           }
         ],
         "repo_id": 643504282,
@@ -843,8 +843,8 @@
         "scope": "sha256:140dca2e660b6961e339c03e116d5e93ac7eecd455e3a031f6343e76db9ff644",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
-        "observed_at": "2026-12-21T11:38:09Z"
+        "last_success_at": "2026-12-21T22:53:45Z",
+        "observed_at": "2026-12-21T22:53:45Z"
       }
     },
     "karing": {
@@ -858,7 +858,7 @@
         "scope": "sha256:c39ea26d192b995e29a69563fc67c8c3e7678eb2e92e6d1995c2cca14bb0edab",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-21T11:38:09Z",
         "confirmed_archived": false
       },
@@ -871,7 +871,7 @@
         "scope": "sha256:c6eed4a5f898741cb6973be0bdd74933116914c3875b7bc97693fac885210c19",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-13T18:55:36Z",
         "repo_id": 714929749,
         "package_examples": {
@@ -903,7 +903,7 @@
         "scope": "sha256:56368b69986b483d3fd2529393349b100b7e009f53bc7c3a2c9860947b931368",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-21T11:38:09Z",
         "evidence_snapshots": [
           {
@@ -921,12 +921,12 @@
         "repo_id": 199570071,
         "owner_id": 31833384,
         "full_name": "2dust/v2rayN",
-        "last_activity_at": "2026-12-18T18:45:00Z",
+        "last_activity_at": "2026-12-21T18:46:23Z",
         "scope": "sha256:16df62b9c2eec50e4de675c72aea322e5cbac09da39c1470ae760e2a6b0f8be1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-18T20:24:37Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "observed_at": "2026-12-21T22:53:45Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -939,7 +939,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-09T08:30:22Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 199570071,
         "package_examples": {
           "macOS": {
@@ -986,7 +986,7 @@
         "scope": "sha256:74835d6a7918c6c65f43c6240c04518b4b0313d6458f790ed9e82d9c6d6ba9d2",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-09T08:30:22Z"
       }
     },
@@ -1001,7 +1001,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-11-21T12:20:13Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": true
       },
       "release": {
@@ -1014,7 +1014,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-09T09:54:00Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "repo_id": 609535399,
         "package_examples": {
           "Android": {
@@ -1031,7 +1031,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-10-07T03:24:17Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "evidence_snapshots": [
           {
             "url": "https://raw.githubusercontent.com/MatsuriDayo/NekoBoxForAndroid/5768494d8ae3c74a057bb6d46c0f8dc071b0d821/README.md",
@@ -1052,7 +1052,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-10-29T10:47:03Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       },
       "release": {
         "state": "ok",
@@ -1064,7 +1064,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-10-29T10:47:03Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       }
     },
     "surge": {
@@ -1077,7 +1077,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-16T04:41:14Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       },
       "release": {
         "state": "ok",
@@ -1089,7 +1089,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-16T04:41:14Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       }
     },
     "clash-verge-legacy": {
@@ -1103,7 +1103,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-09-21T22:01:09Z",
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": true
       },
       "historical_release": {
@@ -1114,7 +1114,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-09-21T22:01:09Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       }
     },
     "cfw-legacy": {
@@ -1132,7 +1132,7 @@
         "scope": "sha256:d7936b1813e6bb79c51000fcd106763cdaecc5df0680c8cfc53edf3d8600ed5f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-09T11:34:47Z"
       }
     },
@@ -1147,7 +1147,7 @@
         "scope": "sha256:aa548309d5406c417ffce976b59f0b39e5dcbe7af5f12c013531f317726d35d9",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-09T11:34:47Z"
       }
     },
@@ -1162,7 +1162,7 @@
         "scope": "sha256:c0d0ddb4f630dba8bf0a9de7859ad9338e5223877138516f295309f709b5c9c8",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-09T08:30:22Z"
       },
       "historical_release": {
@@ -1172,7 +1172,7 @@
         "scope": "sha256:ca0f1b17891e24daa1b5e28911f08bc602525dbd5cd70cedc2060dda0c34a070",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-09T08:30:22Z"
       }
     },
@@ -1186,7 +1186,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-21T11:38:09Z",
-        "last_success_at": "2026-12-21T11:38:09Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       },
       "release": {
         "state": "ok",
@@ -1198,7 +1198,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-21T11:38:09Z",
-        "last_success_at": "2026-12-21T11:38:09Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       }
     },
     "quantumult-x": {
@@ -1211,7 +1211,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-11T11:27:36Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       },
       "release": {
         "state": "ok",
@@ -1223,7 +1223,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-11T11:27:36Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       }
     },
     "loon": {
@@ -1236,7 +1236,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-10T19:23:49Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       },
       "release": {
         "state": "ok",
@@ -1248,7 +1248,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-10T19:23:49Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       }
     },
     "egern": {
@@ -1261,7 +1261,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-12T08:06:29Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       },
       "release": {
         "state": "ok",
@@ -1273,7 +1273,7 @@
         "observation_state": "fresh",
         "consecutive_failures": 0,
         "observed_at": "2026-12-12T08:06:29Z",
-        "last_success_at": "2026-12-20T19:52:10Z"
+        "last_success_at": "2026-12-21T22:53:45Z"
       }
     },
     "sing-box": {
@@ -1282,13 +1282,13 @@
         "repo_id": 509091576,
         "owner_id": 83217677,
         "full_name": "SagerNet/sing-box",
-        "last_activity_at": "2026-12-21T10:45:51Z",
+        "last_activity_at": "2026-12-21T11:45:01Z",
         "rediscovered_repo": false,
         "scope": "sha256:d43580a20948f70665c6a6dc980ed9fee8e5a57efedc0aeb9c3150331bd399d3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
-        "observed_at": "2026-12-21T11:38:09Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
+        "observed_at": "2026-12-21T22:53:45Z",
         "confirmed_archived": false
       },
       "release": {
@@ -1300,7 +1300,7 @@
         "scope": "sha256:9211d89c228ddb0377b6dfe44847f46f19c124f4fdcaecac4416b207962445e4",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-20T19:52:10Z",
+        "last_success_at": "2026-12-21T22:53:45Z",
         "observed_at": "2026-12-18T10:25:06Z",
         "repo_id": 509091576,
         "package_examples": {
@@ -1336,8 +1336,8 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/SagerNet/sing-box/21547a40098b037e1deff6bb89acbe1c06b5b8b6/go.mod",
-            "sha256": "c366d86004b4c5deb3e1add0f7c435d5a75fe7be63ea602e4806078cc061e68b"
+            "url": "https://raw.githubusercontent.com/SagerNet/sing-box/3a4e9abdceb7b5093ffe4499a24ecd66f24aa96f/go.mod",
+            "sha256": "4998edbfb78b90910c686bf784b602b8ff23794a94d8d3a563801edc4def52c2"
           }
         ],
         "repo_id": 509091576,
@@ -1345,8 +1345,8 @@
         "scope": "sha256:3ca891d48d644239cf4bbcf22f76eff0c3d3437d5e6643c6279a600375f40253",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-21T11:38:09Z",
-        "observed_at": "2026-12-21T11:38:09Z"
+        "last_success_at": "2026-12-21T22:53:45Z",
+        "observed_at": "2026-12-21T22:53:45Z"
       }
     }
   },
