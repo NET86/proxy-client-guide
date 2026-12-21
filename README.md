@@ -347,7 +347,7 @@
 - 内核：未公开
 - 官方来源：[https://stash.ws/](https://stash.ws/)
 - 下载：[https://stash.ws/download](https://stash.ws/download)
-- 版本：5.1.0（2026-12-11）
+- 版本：5.1.1（2026-12-21）
 - 说明：完整兼容 Clash Premium 配置格式。
 
 <a name="client-surge"></a>
