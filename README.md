@@ -6,7 +6,7 @@
 
 主流代理客户端目录，收录基于 Clash、Mihomo、sing-box 或 Concord 的客户端，以及多内核和闭源项目。列出各项目支持的平台，自动核验官方来源和发布版本，持续跟踪维护状态。
 
-核验：最近成功日期 2026-12-21；1 项待成功核验（北京时间，下同）。
+核验：最近成功日期 2026-12-21（北京时间，下同）。
 
 停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。
 
@@ -37,7 +37,7 @@
 
 | 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 发布渠道 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
-| [FlClash](#client-flclash) | ❓ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | [FlClash GitHub 发布页](https://github.com/concord-net/FlClash/releases) |
+| [FlClash](#client-flclash) | 🟢 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | [FlClash GitHub 发布页](https://github.com/concord-net/FlClash/releases) |
 
 ## 多内核客户端
 
@@ -226,7 +226,7 @@
 ### FlClash
 
 - 分类：Concord 内核客户端
-- 状态：❓ 待确认｜配置已变更，待重新核验
+- 状态：🟢 近半年有更新
 - 平台：macOS / Windows / Android / Linux
 - 内核：Concord
 - 官方来源：[https://github.com/concord-net/FlClash](https://github.com/concord-net/FlClash)
