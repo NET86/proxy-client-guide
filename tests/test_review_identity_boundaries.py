@@ -172,14 +172,14 @@ class ReviewIdentityBoundaryTests(unittest.TestCase):
                 self.assertEqual(previous, before)
                 recovered, _, ok = d.audit_github(self.client, missing, None, NOW + dt.timedelta(hours=2), self.api, lambda _: TEXT)
                 self.assertTrue(ok)
-                self.assertEqual(d.effective_category(self.client, recovered), 'mihomo')
+                self.assertEqual(d.effective_category(self.client, recovered), self.client['category'])
 
     def test_confirmed_archive_is_scoped_to_reviewed_repository_identity(self):
         previous = {'source': d.positive_record({}, d.iso(NOW), d.source_scope(self.client),
                     state='archived', confirmed_archived=True)}
         changed = copy.deepcopy(self.client)
         changed['official_repo_id'] += 1
-        self.assertEqual(d.effective_category(changed, previous), 'mihomo')
+        self.assertEqual(d.effective_category(changed, previous), changed['category'])
 
     def test_one_ref_is_resolved_once_for_multiple_evidence_files(self):
         client = copy.deepcopy(self.client)
@@ -194,7 +194,7 @@ class ReviewIdentityBoundaryTests(unittest.TestCase):
     def test_wiki_evidence_records_digest_without_claiming_main_repo_commit(self):
         client = copy.deepcopy(self.client)
         wiki = 'https://raw.githubusercontent.com/wiki/' + client['github_repo'] + '/Cores.md'
-        client['core_evidence'] = [{'url': wiki, 'patterns': ['mihomo']}]
+        client['core_evidence'] = [{'url': wiki, 'patterns': ['Concord']}]
         out, _, ok = d.audit_github(client, {}, None, NOW, self.api, lambda _: TEXT)
         self.assertTrue(ok)
         self.assertFalse(any('/commits/' in url for url in self.calls))

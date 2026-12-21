@@ -80,7 +80,7 @@ class RefreshEvidenceTests(unittest.TestCase):
                 self.assertEqual(bad["observed_evidence"], expected)
                 self.assertEqual(bad["evidence_snapshots"], good["evidence_snapshots"])
                 self.assertEqual(bad["last_success_at"], d.iso(prior))
-                restored = observe({"core_evidence": bad}, NOW, "github.com/metacubex/mihomo/config", current_url)
+                restored = observe({"core_evidence": bad}, NOW, "url = git@github.com:concord-net/concord.git", current_url)
                 self.assertNotIn("observed_evidence", restored)
 
     def test_store_lookup_with_inconsistent_or_ambiguous_count_retains_previous_facts(self):

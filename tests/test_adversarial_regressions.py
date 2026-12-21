@@ -421,7 +421,7 @@ class AdversarialRegressionTests(unittest.TestCase):
                 return self.release_payload()
             return self.repo_payload(client)
         first = d.audit([client], d.empty_observations(), api, lambda _url: "url = git@github.com:concord-net/concord.git", NOW)
-        second = d.audit([client], first, api, lambda _url: "github.com/metacubex/mihomo/", NOW + dt.timedelta(hours=1))
+        second = d.audit([client], first, api, lambda _url: "url = git@github.com:concord-net/concord.git", NOW + dt.timedelta(hours=1))
         self.assertEqual(first, second)
 
     def test_cached_green_health_cannot_hide_scope_mismatch(self):
