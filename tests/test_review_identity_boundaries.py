@@ -12,7 +12,7 @@ import build_readme as d
 
 NOW = dt.datetime(2026, 10, 7, 0, 0, tzinfo=dt.timezone.utc)
 COMMIT = 'a' * 40
-TEXT = 'github.com/metacubex/mihomo/'
+TEXT = 'url = git@github.com:concord-net/concord.git'
 
 
 class ReviewIdentityBoundaryTests(unittest.TestCase):
@@ -92,18 +92,18 @@ class ReviewIdentityBoundaryTests(unittest.TestCase):
         self.assertEqual(out['core_evidence']['evidence_snapshots'], [
             {'url': pinned, 'sha256': hashlib.sha256(TEXT.encode()).hexdigest()}])
 
-    def test_current_flclash_config_evidence_recovers_old_missing_record(self):
+    def test_flclash_concord_evidence_recovers_old_missing_record(self):
         old_client = copy.deepcopy(self.client)
         old_client['core_evidence'][0]['url'] = (
-            'https://raw.githubusercontent.com/chen08209/FlClash/main/core/common.go')
+            'https://raw.githubusercontent.com/chen08209/FlClash/main/core/config.go')
         old, _, ok = d.audit_github(old_client, {}, None, NOW, self.api, lambda _: None)
         self.assertFalse(ok)
         self.assertEqual(old['core_evidence']['state'], 'missing')
         with self.assertRaisesRegex(ValueError, 'core_evidence'):
             d.health_check([old_client], {'clients': {'flclash': old}}, NOW)
 
-        pinned = f'https://raw.githubusercontent.com/chen08209/FlClash/{COMMIT}/core/config.go'
-        content = 'package core\nimport "github.com/metacubex/mihomo/config"\n'
+        pinned = f'https://raw.githubusercontent.com/chen08209/FlClash/{COMMIT}/.gitmodules'
+        content = '[submodule "concord"]\n\tpath = concord\n\t' + TEXT + '\n'
         fetched = []
 
         def fetch(url):
@@ -123,8 +123,8 @@ class ReviewIdentityBoundaryTests(unittest.TestCase):
         d.health_check([self.client], observations, refreshed_at)
         self.assertIn('| [FlClash](#client-flclash) | 🟢 |', d.render_readme([self.client], observations, refreshed_at))
 
-    def test_current_flclash_config_evidence_still_requires_mihomo_import(self):
-        for content, state in ((None, 'missing'), ('package core\nimport "example.com/other"\n', 'mismatch')):
+    def test_flclash_concord_evidence_requires_official_submodule(self):
+        for content, state in ((None, 'missing'), ('url = git@github.com:example/concord.git\n', 'mismatch')):
             with self.subTest(state=state):
                 out, _, ok = d.audit_github(self.client, {}, None, NOW, self.api, lambda _: content)
                 self.assertFalse(ok)
@@ -172,14 +172,14 @@ class ReviewIdentityBoundaryTests(unittest.TestCase):
                 self.assertEqual(previous, before)
                 recovered, _, ok = d.audit_github(self.client, missing, None, NOW + dt.timedelta(hours=2), self.api, lambda _: TEXT)
                 self.assertTrue(ok)
-                self.assertEqual(d.effective_category(self.client, recovered), 'mihomo')
+                self.assertEqual(d.effective_category(self.client, recovered), self.client['category'])
 
     def test_confirmed_archive_is_scoped_to_reviewed_repository_identity(self):
         previous = {'source': d.positive_record({}, d.iso(NOW), d.source_scope(self.client),
                     state='archived', confirmed_archived=True)}
         changed = copy.deepcopy(self.client)
         changed['official_repo_id'] += 1
-        self.assertEqual(d.effective_category(changed, previous), 'mihomo')
+        self.assertEqual(d.effective_category(changed, previous), changed['category'])
 
     def test_one_ref_is_resolved_once_for_multiple_evidence_files(self):
         client = copy.deepcopy(self.client)
@@ -194,7 +194,7 @@ class ReviewIdentityBoundaryTests(unittest.TestCase):
     def test_wiki_evidence_records_digest_without_claiming_main_repo_commit(self):
         client = copy.deepcopy(self.client)
         wiki = 'https://raw.githubusercontent.com/wiki/' + client['github_repo'] + '/Cores.md'
-        client['core_evidence'] = [{'url': wiki, 'patterns': ['mihomo']}]
+        client['core_evidence'] = [{'url': wiki, 'patterns': ['Concord']}]
         out, _, ok = d.audit_github(client, {}, None, NOW, self.api, lambda _: TEXT)
         self.assertTrue(ok)
         self.assertFalse(any('/commits/' in url for url in self.calls))

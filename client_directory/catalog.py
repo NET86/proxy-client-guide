@@ -20,7 +20,7 @@ DEFAULT_OUTPUT = ROOT / "README.md"
 
 PLATFORMS = ("macos", "ios", "tvos", "windows", "android", "linux")
 
-CATEGORY_ORDER = {"mihomo": 0, "sing_box": 1, "multi_core": 2, "proprietary": 3, "legacy": 4}
+CATEGORY_ORDER = {"mihomo": 0, "sing_box": 1, "concord": 2, "multi_core": 3, "proprietary": 4, "legacy": 5}
 
 OBSERVATION_VERSION = 2
 GITHUB_REPOSITORY_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]+")

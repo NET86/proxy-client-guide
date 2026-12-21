@@ -55,7 +55,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(self.by_id), len(self.clients))
 
     def test_scope_is_explicit(self):
-        self.assertEqual(self.by_id["flclash"]["category"], "mihomo")
+        self.assertEqual(self.by_id["flclash"]["category"], "concord")
         self.assertEqual(self.by_id["karing"]["category"], "sing_box")
         self.assertEqual(self.by_id["hiddify"]["category"], "sing_box")
         self.assertEqual(self.by_id["stash"]["category"], "proprietary")
@@ -212,7 +212,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(record["state"], "ok" if expected else "mismatch")
 
     def test_core_labels_follow_display_convention(self):
-        simple = {"Mihomo", "Clash", "sing-box", "Clash（基于 Mihomo）", "未公开"}
+        simple = {"Mihomo", "Clash", "sing-box", "Concord", "Clash（基于 Mihomo）", "未公开"}
         for client in self.clients:
             core = core_description(client, {}, NOW)
             if not core:
@@ -238,6 +238,8 @@ class CatalogTests(unittest.TestCase):
                 expected = "mihomo"
             elif core == "sing-box":
                 expected = "sing_box"
+            elif core == "Concord":
+                expected = "concord"
             elif core == "多内核" or str(core).startswith("多内核（"):
                 expected = "multi_core"
             elif core == "未公开":
@@ -773,7 +775,7 @@ class AuditTests(unittest.TestCase):
 
     @staticmethod
     def evidence(_url):
-        return "Mihomo Clash Premium Clash Rust Meow Smart 内核 embedded mihomo core github.com/metacubex/mihomo/ 内置Mihomo内核 based on Sing-box powered by the Hako kernel based on mihomo github.com/Dreamacro/clash A Graphical user interface of Clash.Meta modified sing-box core Xray sing-box sing-box / universal proxy toolchain"
+        return "Mihomo Clash Premium Clash Rust Meow Smart 内核 embedded mihomo core github.com/metacubex/mihomo/ 内置Mihomo内核 based on Sing-box powered by the Hako kernel based on mihomo github.com/Dreamacro/clash A Graphical user interface of Clash.Meta modified sing-box core Xray sing-box sing-box / universal proxy toolchain\nurl = git@github.com:concord-net/concord.git"
 
     @staticmethod
     def scoped_source(client, **updates):
