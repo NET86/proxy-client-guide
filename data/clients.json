@@ -3,6 +3,7 @@
   "scope": {
     "mihomo": "以 Mihomo、Clash 或其直接派生实现为主要内核的客户端。",
     "sing_box": "以 sing-box 为主要内核的客户端。",
+    "concord": "以 Concord 为主要内核的客户端。",
     "multi_core": "同时支持多个代理内核的客户端。",
     "proprietary": "客户端主体未提供公开源码，内核或实现以官方发布信息为准。",
     "legacy": "已停更、合并或官方来源不可用的历史项目。"
@@ -11,7 +12,7 @@
     {
       "id": "flclash",
       "name": "FlClash",
-      "category": "mihomo",
+      "category": "concord",
       "platforms": {
         "windows": true,
         "macos": true,
@@ -24,12 +25,12 @@
       "github_repo": "chen08209/FlClash",
       "official_repo_id": 678716433,
       "download_url": "https://github.com/chen08209/FlClash/releases",
-      "core": "Mihomo",
+      "core": "Concord",
       "core_evidence": [
         {
-          "url": "https://raw.githubusercontent.com/chen08209/FlClash/main/core/config.go",
+          "url": "https://raw.githubusercontent.com/chen08209/FlClash/main/.gitmodules",
           "patterns": [
-            "github\\.com/metacubex/mihomo/"
+            "(?m)^[ \\t]*url[ \\t]*=[ \\t]*(?:git@github\\.com:|https://github\\.com/)concord-net/concord(?:\\.git)?[ \\t]*\\r?$"
           ]
         }
       ],

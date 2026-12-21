@@ -51,7 +51,7 @@ class AdversarialRegressionTests(unittest.TestCase):
 
     @staticmethod
     def evidence(_url):
-        return "Mihomo github.com/metacubex/mihomo/"
+        return "url = git@github.com:concord-net/concord.git"
 
     @staticmethod
     def app_payload(client, *, seller=None, release_date="2026-09-15T10:00:00Z", version="3"):
@@ -238,7 +238,7 @@ class AdversarialRegressionTests(unittest.TestCase):
             None,
             NOW,
             api,
-            lambda _url: "github.com/metacubex/mihomo/",
+            lambda _url: "url = git@github.com:concord-net/concord.git",
         )
         self.assertFalse(ok)
         self.assertEqual(out["release"]["observation_state"], "error")
@@ -254,7 +254,7 @@ class AdversarialRegressionTests(unittest.TestCase):
             if "/releases/latest" in url:
                 return self.release_payload("v9", "2026-09-15T09:30:00Z", 99)
             return self.repo_payload(client)
-        out, issues, ok = d.audit_github(client, old, None, NOW, api, lambda _url: "github.com/metacubex/mihomo/")
+        out, issues, ok = d.audit_github(client, old, None, NOW, api, lambda _url: "url = git@github.com:concord-net/concord.git")
         self.assertFalse(ok)
         self.assertEqual(out["release"]["state"], "rollback")
         self.assertEqual(out["release"]["version"], "v10")
@@ -295,7 +295,7 @@ class AdversarialRegressionTests(unittest.TestCase):
             if "/releases/latest" in url:
                 return self.release_payload(published="2026-09-16T12:00:00Z")
             return self.repo_payload(client)
-        out, _, ok = d.audit_github(client, old, None, NOW, api, lambda _url: "github.com/metacubex/mihomo/")
+        out, _, ok = d.audit_github(client, old, None, NOW, api, lambda _url: "url = git@github.com:concord-net/concord.git")
         self.assertFalse(ok)
         self.assertEqual(out["release"]["state"], "ok")
         self.assertEqual(out["release"]["observation_state"], "error")
@@ -307,7 +307,7 @@ class AdversarialRegressionTests(unittest.TestCase):
         out, _, ok = d.audit_github(
             client, old, None, NOW,
             lambda *args: self.repo_payload(client, pushed_at="2026-09-16T12:00:00Z"),
-            lambda _url: "github.com/metacubex/mihomo/",
+            lambda _url: "url = git@github.com:concord-net/concord.git",
         )
         self.assertFalse(ok)
         self.assertEqual(out["source"]["state"], "ok")
@@ -391,7 +391,7 @@ class AdversarialRegressionTests(unittest.TestCase):
             if "/releases/latest" in url:
                 return self.release_payload(assets=[])
             return self.repo_payload(client)
-        out, _, ok = d.audit_github(client, old, None, NOW, api, lambda _url: "github.com/metacubex/mihomo/")
+        out, _, ok = d.audit_github(client, old, None, NOW, api, lambda _url: "url = git@github.com:concord-net/concord.git")
         self.assertFalse(ok)
         self.assertEqual(out["release"]["asset_count"], 7)
         self.assertEqual(out["release"]["observed_asset_count"], 0)
@@ -420,7 +420,7 @@ class AdversarialRegressionTests(unittest.TestCase):
             if "/releases/latest" in url:
                 return self.release_payload()
             return self.repo_payload(client)
-        first = d.audit([client], d.empty_observations(), api, lambda _url: "github.com/metacubex/mihomo/", NOW)
+        first = d.audit([client], d.empty_observations(), api, lambda _url: "url = git@github.com:concord-net/concord.git", NOW)
         second = d.audit([client], first, api, lambda _url: "github.com/metacubex/mihomo/", NOW + dt.timedelta(hours=1))
         self.assertEqual(first, second)
 

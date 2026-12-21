@@ -452,7 +452,7 @@ class GithubRediscoveryTests(unittest.TestCase):
             "token",
             NOW,
             api,
-            lambda _url: "github.com/metacubex/mihomo/",
+            lambda _url: "url = git@github.com:concord-net/concord.git",
         )
         self.assertTrue(ok)
         self.assertEqual(issues, [])

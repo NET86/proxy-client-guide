@@ -63,14 +63,14 @@ class RefreshEvidenceTests(unittest.TestCase):
 
     def test_core_diagnostics_identify_failed_read_and_preserve_successful_snapshot(self):
         client = self.catalog["flclash"]
-        previous_url = "https://raw.githubusercontent.com/chen08209/FlClash/" + "1" * 40 + "/core/config.go"
+        previous_url = "https://raw.githubusercontent.com/chen08209/FlClash/" + "1" * 40 + "/.gitmodules"
         current_url = previous_url.replace("1" * 40, "2" * 40)
         prior = NOW - dt.timedelta(hours=1)
 
         def observe(old, at, body, url):
             return d.audit_core_evidence(client, old, at, lambda _: body, resolve_evidence_url=lambda _: url)[0]
 
-        good = observe({}, prior, "github.com/metacubex/mihomo/config", previous_url)
+        good = observe({}, prior, "url = git@github.com:concord-net/concord.git", previous_url)
         for body in (None, "different dependency"):
             with self.subTest(body=body):
                 bad = observe({"core_evidence": good}, NOW, body, current_url)

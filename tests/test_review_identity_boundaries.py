@@ -12,7 +12,7 @@ import build_readme as d
 
 NOW = dt.datetime(2026, 10, 7, 0, 0, tzinfo=dt.timezone.utc)
 COMMIT = 'a' * 40
-TEXT = 'github.com/metacubex/mihomo/'
+TEXT = 'url = git@github.com:concord-net/concord.git'
 
 
 class ReviewIdentityBoundaryTests(unittest.TestCase):
@@ -92,18 +92,18 @@ class ReviewIdentityBoundaryTests(unittest.TestCase):
         self.assertEqual(out['core_evidence']['evidence_snapshots'], [
             {'url': pinned, 'sha256': hashlib.sha256(TEXT.encode()).hexdigest()}])
 
-    def test_current_flclash_config_evidence_recovers_old_missing_record(self):
+    def test_flclash_concord_evidence_recovers_old_missing_record(self):
         old_client = copy.deepcopy(self.client)
         old_client['core_evidence'][0]['url'] = (
-            'https://raw.githubusercontent.com/chen08209/FlClash/main/core/common.go')
+            'https://raw.githubusercontent.com/chen08209/FlClash/main/core/config.go')
         old, _, ok = d.audit_github(old_client, {}, None, NOW, self.api, lambda _: None)
         self.assertFalse(ok)
         self.assertEqual(old['core_evidence']['state'], 'missing')
         with self.assertRaisesRegex(ValueError, 'core_evidence'):
             d.health_check([old_client], {'clients': {'flclash': old}}, NOW)
 
-        pinned = f'https://raw.githubusercontent.com/chen08209/FlClash/{COMMIT}/core/config.go'
-        content = 'package core\nimport "github.com/metacubex/mihomo/config"\n'
+        pinned = f'https://raw.githubusercontent.com/chen08209/FlClash/{COMMIT}/.gitmodules'
+        content = '[submodule "concord"]\n\tpath = concord\n\t' + TEXT + '\n'
         fetched = []
 
         def fetch(url):
@@ -123,8 +123,8 @@ class ReviewIdentityBoundaryTests(unittest.TestCase):
         d.health_check([self.client], observations, refreshed_at)
         self.assertIn('| [FlClash](#client-flclash) | 🟢 |', d.render_readme([self.client], observations, refreshed_at))
 
-    def test_current_flclash_config_evidence_still_requires_mihomo_import(self):
-        for content, state in ((None, 'missing'), ('package core\nimport "example.com/other"\n', 'mismatch')):
+    def test_flclash_concord_evidence_requires_official_submodule(self):
+        for content, state in ((None, 'missing'), ('url = git@github.com:example/concord.git\n', 'mismatch')):
             with self.subTest(state=state):
                 out, _, ok = d.audit_github(self.client, {}, None, NOW, self.api, lambda _: content)
                 self.assertFalse(ok)

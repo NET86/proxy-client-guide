@@ -4,9 +4,9 @@
 
 <!-- 本 README 由 scripts/build_readme.py 从 data/clients.json 与 data/observations.json 生成。 -->
 
-主流代理客户端目录，收录基于 Clash、Mihomo 或 sing-box 的客户端，以及多内核和闭源项目。列出各项目支持的平台，自动核验官方来源和发布版本，持续跟踪维护状态。
+主流代理客户端目录，收录基于 Clash、Mihomo、sing-box 或 Concord 的客户端，以及多内核和闭源项目。列出各项目支持的平台，自动核验官方来源和发布版本，持续跟踪维护状态。
 
-核验：成功记录 2026-12-15 至 2026-12-21（北京时间，下同）。
+核验：最近成功日期 2026-12-21；1 项待成功核验（北京时间，下同）。
 
 停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。
 
@@ -24,7 +24,6 @@
 | [Sparkle](#client-sparkle) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/xishang0128/sparkle) | [Sparkle GitHub 发布页](https://github.com/xishang0128/sparkle/releases) |
 | [ClashX Meta](#client-clashx-meta) | 🟢 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashX.Meta) | [ClashX Meta GitHub 发布页](https://github.com/MetaCubeX/ClashX.Meta/releases) |
 | [Clash Meta for Android](#client-clash-meta-android) | 🟢 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashMetaForAndroid) | [Clash Meta for Android GitHub 发布页](https://github.com/MetaCubeX/ClashMetaForAndroid/releases) |
-| [FlClash](#client-flclash) | ❓ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | [FlClash GitHub 发布页](https://github.com/concord-net/FlClash/releases) |
 
 ## sing-box 内核客户端
 
@@ -33,6 +32,12 @@
 | [Karing](#client-karing) | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/karing) | [Karing GitHub 发布页](https://github.com/KaringX/karing/releases) |
 | [sing-box](#client-sing-box) | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/SagerNet/sing-box) | [sing-box GitHub 发布页](https://github.com/SagerNet/sing-box/releases) |
 | [Hiddify](#client-hiddify) | 🟢 | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/hiddify/hiddify-app) | [Hiddify GitHub 发布页](https://github.com/hiddify/hiddify-app/releases) |
+
+## Concord 内核客户端
+
+| 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 发布渠道 |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
+| [FlClash](#client-flclash) | ❓ | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/concord-net/FlClash) | [FlClash GitHub 发布页](https://github.com/concord-net/FlClash/releases) |
 
 ## 多内核客户端
 
@@ -150,20 +155,6 @@
 - 版本：v1.4.48（2026-11-13）
 - 本版已核验发布包：macOS
 
-<a name="client-flclash"></a>
-
-### FlClash
-
-- 分类：Mihomo / Clash 内核客户端
-- 状态：❓ 待确认｜来源或版本异常
-- 平台：macOS / Windows / Android / Linux
-- 内核：Mihomo
-- 官方来源：[https://github.com/concord-net/FlClash](https://github.com/concord-net/FlClash)
-- 下载：[https://github.com/concord-net/FlClash/releases](https://github.com/concord-net/FlClash/releases)
-- 版本：v0.9.7（2026-12-21）
-- 本版已核验发布包：macOS / Windows / Android / Linux
-- 核验：内核说明不可用；保留原记录。
-
 <a name="client-metacubexd"></a>
 
 ### MetaCubeXD
@@ -229,6 +220,19 @@
 - 下载：[https://github.com/SagerNet/sing-box/releases](https://github.com/SagerNet/sing-box/releases)
 - 版本：v1.14.10（2026-12-18）
 - 本版已核验发布包：macOS / Windows / Android / iOS DEB / Linux
+
+<a name="client-flclash"></a>
+
+### FlClash
+
+- 分类：Concord 内核客户端
+- 状态：❓ 待确认｜配置已变更，待重新核验
+- 平台：macOS / Windows / Android / Linux
+- 内核：Concord
+- 官方来源：[https://github.com/concord-net/FlClash](https://github.com/concord-net/FlClash)
+- 下载：[https://github.com/concord-net/FlClash/releases](https://github.com/concord-net/FlClash/releases)
+- 版本：v0.9.7（2026-12-21）
+- 本版已核验发布包：macOS / Windows / Android / Linux
 
 <a name="client-asteriskmeta"></a>
 
