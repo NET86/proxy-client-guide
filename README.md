@@ -165,7 +165,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/MetaCubeX/metacubexd](https://github.com/MetaCubeX/metacubexd)
 - 下载：[https://github.com/MetaCubeX/metacubexd/releases](https://github.com/MetaCubeX/metacubexd/releases)
-- 版本：v1.281.0（2026-12-22）
+- 版本：v1.281.1（2026-12-22）
 - 本版已核验发布包：macOS / Windows / Linux / Web 界面
 
 <a name="client-sparkle"></a>
@@ -335,7 +335,7 @@
 - 内核：未公开
 - 官方来源：[https://shadowlaunch.com/](https://shadowlaunch.com/)
 - 下载：[https://apps.apple.com/us/app/shadowrocket/id932747118](https://apps.apple.com/us/app/shadowrocket/id932747118)
-- 版本：2.2.93（2026-10-29）
+- 版本：2.2.94（2026-12-22）
 
 <a name="client-stash"></a>
 
