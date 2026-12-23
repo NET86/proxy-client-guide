@@ -8,12 +8,12 @@
         "repo_id": 678716433,
         "owner_id": 361377415,
         "full_name": "concord-net/FlClash",
-        "last_activity_at": "2026-12-20T18:52:49Z",
+        "last_activity_at": "2026-12-23T07:27:31Z",
         "scope": "sha256:57603ccb6b4313954bad34fbefa67748e7704ddee845f950f4f3b673187f7006",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-20T19:52:10Z",
-        "last_success_at": "2026-12-22T21:18:28Z",
+        "observed_at": "2026-12-23T11:16:52Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -56,7 +56,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/concord-net/FlClash/d488ab617865816df06690b39a98f5a14c9b7f46/.gitmodules",
+            "url": "https://raw.githubusercontent.com/concord-net/FlClash/3bd22c49e67c1ae805a6278d102bd317435ad844/.gitmodules",
             "sha256": "331647071cbd53137847a63927372311d0cc7597674997d982cc3eab065b301d"
           }
         ],
@@ -65,8 +65,8 @@
         "scope": "sha256:d872987b7ea73406345eeac5a0690fb0b885ad00ad6682d842acbb75a9ecde37",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-22T21:18:28Z",
-        "observed_at": "2026-12-21T04:12:18Z"
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z"
       }
     },
     "clash-verge-rev": {
@@ -75,12 +75,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-12-22T16:49:04Z",
+        "last_activity_at": "2026-12-23T10:36:49Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-22T21:18:28Z",
-        "last_success_at": "2026-12-22T21:18:28Z",
+        "observed_at": "2026-12-23T11:16:52Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -118,7 +118,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/9ad3c7c8e206ab1203ef507e0ead9f4bbdca8bdd/src-tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/d10c15b1fc4d0c34902287ccdff7d3393ece2369/src-tauri/tauri.conf.json",
             "sha256": "d29edbcbb320860622f4af980a07c24e00fc86dd59215b8e7dd2b21329e228f9"
           }
         ],
@@ -130,8 +130,8 @@
         "scope": "sha256:bb0e812d1dc8a48c4db090202a6f8c04df5e3a8626f0fa04e1d176055532eee5",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-22T21:18:28Z",
-        "observed_at": "2026-12-22T21:18:28Z"
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z"
       }
     },
     "clashmi": {
@@ -140,61 +140,61 @@
         "repo_id": 966153123,
         "owner_id": 131734194,
         "full_name": "KaringX/clashmi",
-        "last_activity_at": "2026-12-22T10:04:15Z",
+        "last_activity_at": "2026-12-23T04:18:18Z",
         "rediscovered_repo": false,
         "scope": "sha256:c6d635e584c29b3325ecd25a64a7a4f1ba14892cdb04034886c005cdd21c7c1d",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-22T21:18:28Z",
-        "observed_at": "2026-12-22T11:12:07Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z",
         "confirmed_archived": false
       },
       "release": {
         "state": "ok",
-        "version": "v1.0.34.2003",
-        "published_at": "2026-12-07T05:34:48Z",
-        "release_id": 471848123,
+        "version": "v1.0.35.3002",
+        "published_at": "2026-12-23T04:18:18Z",
+        "release_id": 493979669,
         "asset_count": 10,
         "scope": "sha256:3afcc460803a2f71177d4512747c5ce13ceea2ae4c10aae56f75aa6d4dd8655c",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-22T21:18:28Z",
-        "observed_at": "2026-12-09T08:30:22Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z",
         "repo_id": 966153123,
         "package_examples": {
           "macOS": {
-            "id": 844042113,
-            "name": "clashmi_1.0.34.2003_macos_universal.dmg",
-            "size": 96166560
+            "id": 925709123,
+            "name": "clashmi_1.0.35.3002_macos_universal.dmg",
+            "size": 95023245
           },
           "Windows": {
-            "id": 844029399,
-            "name": "clashmi_1.0.34.2003_windows_x64.exe",
-            "size": 46337774
+            "id": 925687810,
+            "name": "clashmi_1.0.35.3002_windows_x64.exe",
+            "size": 46371602
           },
           "Android": {
-            "id": 844031862,
-            "name": "clashmi_1.0.34.2003_android_arm.apk",
-            "size": 90914719
+            "id": 925676779,
+            "name": "clashmi_1.0.35.3002_android_arm.apk",
+            "size": 89600079
           },
           "Linux": {
-            "id": 844056788,
-            "name": "clashmi_1.0.34.2003_linux_amd64.AppImage",
-            "size": 62556664
+            "id": 925713786,
+            "name": "clashmi_1.0.35.3002_linux_amd64.AppImage",
+            "size": 62036472
           }
         },
-        "package_scope": "sha256:8ab0fd4c06c6697c4e293d30cdb5158bfb5091dc5f565f6e608da342c96ad51c"
+        "package_scope": "sha256:5cd4f91be2f864f30f735f9aa9baf513a68dbe68301a405a49e9fc9f6d189ff8"
       },
       "core_evidence": {
         "state": "ok",
         "scope": "sha256:539d0dae6ea8918247c0359585c6bfc893a0926135aea89a3b15210b4d6a11bb",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-22T21:18:28Z",
-        "observed_at": "2026-12-22T11:12:07Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/KaringX/clashmi/c6bc0366b712659180d45f3cb825d17c52a58f8f/README.md",
+            "url": "https://raw.githubusercontent.com/KaringX/clashmi/5e21508f68c73d1faaa58f6201fff118f502afcc/README.md",
             "sha256": "e0d095ab05aa831f303e384447772cd97a81cd7dbaf03d1222e48eef79653c0f"
           }
         ],
@@ -325,12 +325,12 @@
         "repo_id": 500719319,
         "owner_id": 84378451,
         "full_name": "MetaCubeX/ClashMetaForAndroid",
-        "last_activity_at": "2026-12-22T16:05:24Z",
+        "last_activity_at": "2026-12-23T08:57:29Z",
         "scope": "sha256:4543876f0b18d44b652905be8ccb5c577ac38a64a5c1dd93a0dbab67be2a9c6a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-22T21:18:28Z",
-        "last_success_at": "2026-12-22T21:18:28Z",
+        "observed_at": "2026-12-23T11:16:52Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -383,12 +383,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-22T22:16:29Z",
+        "last_activity_at": "2026-12-23T11:10:28Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-23T02:00:36Z",
-        "last_success_at": "2026-12-23T02:00:36Z",
+        "observed_at": "2026-12-23T11:16:52Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -426,7 +426,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/e26e193738593a9e231dc3a985685274ef18d32c/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/e1e80c72dca4e3f6761a76753b316425ea1e83a4/backend/tauri/tauri.conf.json",
             "sha256": "76ca73c621e6e0edb1d2819ba5124503d3934cf91529585c7e2e7abe47dc6db3"
           }
         ],
@@ -440,8 +440,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-23T02:00:36Z",
-        "observed_at": "2026-12-23T02:00:36Z"
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z"
       }
     },
     "clash-party": {
@@ -712,12 +712,12 @@
         "repo_id": 1262202400,
         "owner_id": 85885147,
         "full_name": "Asterisk4Magisk/AsteriskMETA",
-        "last_activity_at": "2026-12-22T17:24:23Z",
+        "last_activity_at": "2026-12-23T10:39:27Z",
         "scope": "sha256:8ade34b910b17740edcf145aadfb2b9f8e6994ea9bad5a670fd91760aff0ecc3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-22T21:18:28Z",
-        "last_success_at": "2026-12-22T21:18:28Z",
+        "observed_at": "2026-12-23T11:16:52Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -750,7 +750,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/b6313c8d2405ed58014096b2e6b477cda8428557/app/build.gradle.kts",
+            "url": "https://raw.githubusercontent.com/Asterisk4Magisk/AsteriskMETA/14ca57bb97aa6c2e64df9f4238e78b6a2b7f728c/app/build.gradle.kts",
             "sha256": "cadbaa53bfcbb358cfc0e18b3afb5839d68121894b176f8d799b635075c26e8e"
           }
         ],
@@ -759,8 +759,8 @@
         "scope": "sha256:3ded82275b3579a8557fea9bade166557a7efcec5272ebabe4b0f6f3611ddee1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-22T21:18:28Z",
-        "observed_at": "2026-12-22T21:18:28Z"
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z"
       }
     },
     "hiddify": {
@@ -769,13 +769,13 @@
         "repo_id": 643504282,
         "owner_id": 126981719,
         "full_name": "hiddify/hiddify-app",
-        "last_activity_at": "2026-12-23T00:06:34Z",
+        "last_activity_at": "2026-12-23T10:54:55Z",
         "rediscovered_repo": false,
         "scope": "sha256:6ae09388286d3444b119befaac87e283f2823d1f1789ff6ed6da4525c56605d4",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-23T02:00:36Z",
-        "observed_at": "2026-12-23T02:00:36Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -823,19 +823,19 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-app/51df8c8fff8b2fc1b7a7d40cf83c8da3a3cc66f5/Makefile",
-            "sha256": "add5d1b954eca4ad151cff3b488e5c3a81367ce1dc1e33f8349edd6af3b8ec2f"
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-app/4b910262b03945b4db8fb8adb0ed9b864ae413cd/Makefile",
+            "sha256": "f45112e628ee61b94d2462c26dd0b57863e5069f8ec49023e39510f7f77b1f49"
           },
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/bb574df75ae6f703420e1748657eecc2e9fff9ce/go.mod",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/17b69800650978224a93d4eb6388217edd1d3032/go.mod",
             "repo_id": 679221314,
-            "sha256": "c52a40cbdddf3d842cb76be06130617523519d50997e9739e0852ed90a22ec72"
+            "sha256": "ad84956c386ba31f0185f11d9811fa77324ef60db6efd37c4f7e9668b3e94aea"
           },
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-sing-box/5a7894ca3148a27fc2eab43709dab7c6f13c63e8/go.mod",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-sing-box/d0b99b81ba0bb15d1d5e3d0320e3d88d04f34ea5/go.mod",
             "repo_id": 640544278,
             "sha256": "ef72423e1097fa4aca711221982c5ea12e1564e230b56b2fcd91682b4ce78bd5",
-            "gitlink_url": "https://api.github.com/repos/hiddify/hiddify-core/contents/hiddify-sing-box?ref=bb574df75ae6f703420e1748657eecc2e9fff9ce"
+            "gitlink_url": "https://api.github.com/repos/hiddify/hiddify-core/contents/hiddify-sing-box?ref=17b69800650978224a93d4eb6388217edd1d3032"
           }
         ],
         "repo_id": 643504282,
@@ -843,8 +843,8 @@
         "scope": "sha256:140dca2e660b6961e339c03e116d5e93ac7eecd455e3a031f6343e76db9ff644",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-23T02:00:36Z",
-        "observed_at": "2026-12-23T02:00:36Z"
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z"
       }
     },
     "karing": {
@@ -853,61 +853,61 @@
         "repo_id": 714929749,
         "owner_id": 131734194,
         "full_name": "KaringX/karing",
-        "last_activity_at": "2026-12-22T11:34:27Z",
+        "last_activity_at": "2026-12-23T05:22:23Z",
         "rediscovered_repo": false,
         "scope": "sha256:c39ea26d192b995e29a69563fc67c8c3e7678eb2e92e6d1995c2cca14bb0edab",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-22T21:18:28Z",
-        "observed_at": "2026-12-22T21:18:28Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z",
         "confirmed_archived": false
       },
       "release": {
         "state": "ok",
-        "version": "v1.2.28.3100",
-        "published_at": "2026-12-13T10:06:37Z",
-        "release_id": 480278655,
+        "version": "v1.2.29.3210",
+        "published_at": "2026-12-23T04:20:40Z",
+        "release_id": 493906354,
         "asset_count": 10,
         "scope": "sha256:c6eed4a5f898741cb6973be0bdd74933116914c3875b7bc97693fac885210c19",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-22T21:18:28Z",
-        "observed_at": "2026-12-13T18:55:36Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z",
         "repo_id": 714929749,
         "package_examples": {
           "macOS": {
-            "id": 874115963,
-            "name": "karing_1.2.28.3100_macos_universal.dmg",
-            "size": 121489913
+            "id": 925552531,
+            "name": "karing_1.2.29.3210_macos_universal.dmg",
+            "size": 120900603
           },
           "Windows": {
-            "id": 874055164,
-            "name": "karing_1.2.28.3100_windows_x64.exe",
-            "size": 52417846
+            "id": 925531764,
+            "name": "karing_1.2.29.3210_windows_x64.exe",
+            "size": 52605841
           },
           "Android": {
-            "id": 874044632,
-            "name": "karing_1.2.28.3100_android_arm.apk",
-            "size": 108211178
+            "id": 925535900,
+            "name": "karing_1.2.29.3210_android_arm.apk",
+            "size": 107484314
           },
           "Linux": {
-            "id": 874182252,
-            "name": "karing_1.2.28.3100_linux_amd64.AppImage",
-            "size": 73677304
+            "id": 925956602,
+            "name": "karing_1.2.29.3210_linux_amd64.AppImage",
+            "size": 116922872
           }
         },
-        "package_scope": "sha256:b6a12c9bfe8f51c85125e75b9307f20bd9cca5929d134b2f06c8964907fbdf4f"
+        "package_scope": "sha256:17842eff62f290f4e048139e9a49ad97f2b5bc055dca8d5fa03f3356babf9f81"
       },
       "core_evidence": {
         "state": "ok",
         "scope": "sha256:56368b69986b483d3fd2529393349b100b7e009f53bc7c3a2c9860947b931368",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-22T21:18:28Z",
-        "observed_at": "2026-12-22T11:12:07Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/KaringX/karing/6c2fd6a62d0b346b3ab2fffaf8aea3e79444a127/README.md",
+            "url": "https://raw.githubusercontent.com/KaringX/karing/6d8c00a3996e12badbfca0d78b2c7c15e6a40e03/README.md",
             "sha256": "982a011513629f8ffc4ea31504460798c655e8e7047ae8272a5d95a067472363"
           }
         ],
@@ -921,12 +921,12 @@
         "repo_id": 199570071,
         "owner_id": 31833384,
         "full_name": "2dust/v2rayN",
-        "last_activity_at": "2026-12-22T18:45:33Z",
+        "last_activity_at": "2026-12-23T11:12:03Z",
         "scope": "sha256:16df62b9c2eec50e4de675c72aea322e5cbac09da39c1470ae760e2a6b0f8be1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-22T21:18:28Z",
-        "last_success_at": "2026-12-22T21:18:28Z",
+        "observed_at": "2026-12-23T11:16:52Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
         "confirmed_archived": false
       },
       "release": {
@@ -1282,62 +1282,62 @@
         "repo_id": 509091576,
         "owner_id": 83217677,
         "full_name": "SagerNet/sing-box",
-        "last_activity_at": "2026-12-23T01:12:37Z",
+        "last_activity_at": "2026-12-23T10:08:38Z",
         "rediscovered_repo": false,
         "scope": "sha256:d43580a20948f70665c6a6dc980ed9fee8e5a57efedc0aeb9c3150331bd399d3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-23T02:00:36Z",
-        "observed_at": "2026-12-23T02:00:36Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z",
         "confirmed_archived": false
       },
       "release": {
         "state": "ok",
-        "version": "v1.14.10",
-        "published_at": "2026-12-18T08:28:58Z",
-        "release_id": 487521788,
+        "version": "v1.14.11",
+        "published_at": "2026-12-23T10:07:38Z",
+        "release_id": 494310460,
         "asset_count": 164,
         "scope": "sha256:9211d89c228ddb0377b6dfe44847f46f19c124f4fdcaecac4416b207962445e4",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-22T21:18:28Z",
-        "observed_at": "2026-12-18T10:25:06Z",
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z",
         "repo_id": 509091576,
         "package_examples": {
           "macOS": {
-            "id": 899871921,
-            "name": "SFM-1.14.10-Apple.pkg",
-            "size": 48769086
+            "id": 927007206,
+            "name": "SFM-1.14.11-Apple.pkg",
+            "size": 48760080
           },
           "Windows": {
-            "id": 899872311,
-            "name": "SFW-1.14.10-arm64.exe",
-            "size": 124426664
+            "id": 927007646,
+            "name": "SFW-1.14.11-arm64.exe",
+            "size": 124415200
           },
           "Android": {
-            "id": 899870656,
-            "name": "SFA-1.14.10-arm64-v8a.apk",
-            "size": 37204362
+            "id": 927005842,
+            "name": "SFA-1.14.11-arm64-v8a.apk",
+            "size": 37727920
           },
           "iOS DEB": {
-            "id": 899870902,
-            "name": "SFI-1.14.10-iphoneos-arm64.deb",
-            "size": 30513056
+            "id": 927006382,
+            "name": "SFI-1.14.11-iphoneos-arm64.deb",
+            "size": 30519428
           },
           "Linux": {
-            "id": 899870953,
-            "name": "SFL-1.14.10-aarch64.pkg.tar.zst",
-            "size": 126435621
+            "id": 927006503,
+            "name": "SFL-1.14.11-aarch64.pkg.tar.zst",
+            "size": 126449093
           }
         },
-        "package_scope": "sha256:24587338b63de75d6533928bf80240081fabc9d3988841886236118c5e3d0622"
+        "package_scope": "sha256:9a3ccd70073ec7e1f8d0b6d1d7dfb9889de3b1e80521788464e847cce780bad2"
       },
       "core_evidence": {
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/SagerNet/sing-box/bb9f43bb2623e88f46edb1e6acc4c697a6d12093/go.mod",
-            "sha256": "dd9976947e69e6f276fed83b6761429d132826a8b3ec07dabd3295d8ce43042d"
+            "url": "https://raw.githubusercontent.com/SagerNet/sing-box/ec013e24c229f04e61fe99d8e93d50af51798e98/go.mod",
+            "sha256": "248b8cfa6a807dd72161ac490b531c82234ea32eac67a6d4672aa5fed250f557"
           }
         ],
         "repo_id": 509091576,
@@ -1345,8 +1345,8 @@
         "scope": "sha256:3ca891d48d644239cf4bbcf22f76eff0c3d3437d5e6643c6279a600375f40253",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-23T02:00:36Z",
-        "observed_at": "2026-12-23T02:00:36Z"
+        "last_success_at": "2026-12-23T11:16:52Z",
+        "observed_at": "2026-12-23T11:16:52Z"
       }
     }
   },

@@ -139,7 +139,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/KaringX/clashmi](https://github.com/KaringX/clashmi)
 - 下载：[https://github.com/KaringX/clashmi/releases](https://github.com/KaringX/clashmi/releases)
-- 版本：v1.0.34.2003（2026-12-07）
+- 版本：v1.0.35.3002（2026-12-23）
 - 本版已核验发布包：macOS / Windows / Android / Linux
 
 <a name="client-clashx-meta"></a>
@@ -204,7 +204,7 @@
 - 内核：sing-box
 - 官方来源：[https://github.com/KaringX/karing](https://github.com/KaringX/karing)
 - 下载：[https://github.com/KaringX/karing/releases](https://github.com/KaringX/karing/releases)
-- 版本：v1.2.28.3100（2026-12-13）
+- 版本：v1.2.29.3210（2026-12-23）
 - 本版已核验发布包：macOS / Windows / Android / Linux
 - 说明：支持完整 Clash 和部分 Clash.Meta 配置。
 
@@ -218,7 +218,7 @@
 - 内核：sing-box
 - 官方来源：[https://github.com/SagerNet/sing-box](https://github.com/SagerNet/sing-box)
 - 下载：[https://github.com/SagerNet/sing-box/releases](https://github.com/SagerNet/sing-box/releases)
-- 版本：v1.14.10（2026-12-18）
+- 版本：v1.14.11（2026-12-23）
 - 本版已核验发布包：macOS / Windows / Android / iOS DEB / Linux
 
 <a name="client-flclash"></a>
