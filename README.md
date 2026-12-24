@@ -85,7 +85,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/appshubcc/Bettbox](https://github.com/appshubcc/Bettbox)
 - 下载：[https://github.com/appshubcc/Bettbox/releases](https://github.com/appshubcc/Bettbox/releases)
-- 版本：v1.20.5（2026-12-18）
+- 版本：v1.20.6（2026-12-24）
 - 本版已核验发布包：macOS / Windows / Android / Linux
 
 <a name="client-hako"></a>
@@ -204,7 +204,7 @@
 - 内核：sing-box
 - 官方来源：[https://github.com/KaringX/karing](https://github.com/KaringX/karing)
 - 下载：[https://github.com/KaringX/karing/releases](https://github.com/KaringX/karing/releases)
-- 版本：v1.2.29.3210（2026-12-23）
+- 版本：v1.2.29.3212（2026-12-24）
 - 本版已核验发布包：macOS / Windows / Android / Linux
 - 说明：支持完整 Clash 和部分 Clash.Meta 配置。
 
@@ -311,7 +311,7 @@
 - 内核：未公开
 - 官方来源：[https://docs.nsloon.com/](https://docs.nsloon.com/)
 - 下载：[https://apps.apple.com/us/app/id1373567447](https://apps.apple.com/us/app/id1373567447)
-- 版本：3.5.4（2026-12-10）
+- 版本：3.5.5（2026-12-24）
 
 <a name="client-quantumult-x"></a>
 
