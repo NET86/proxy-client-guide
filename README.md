@@ -6,7 +6,7 @@
 
 主流代理客户端目录，收录基于 Clash、Mihomo、sing-box 或 Concord 的客户端，以及多内核和闭源项目。列出各项目支持的平台，自动核验官方来源和发布版本，持续跟踪维护状态。
 
-核验：最近成功日期 2026-12-24（北京时间，下同）。
+核验：最近成功日期 2026-12-25（北京时间，下同）。
 
 停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。
 
@@ -112,7 +112,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/MetaCubeX/ClashMetaForAndroid](https://github.com/MetaCubeX/ClashMetaForAndroid)
 - 下载：[https://github.com/MetaCubeX/ClashMetaForAndroid/releases](https://github.com/MetaCubeX/ClashMetaForAndroid/releases)
-- 版本：v2.11.38（2026-12-12）
+- 版本：v2.11.39（2026-12-24）
 - 本版已核验发布包：Android
 - 说明：Clash Meta for Android 简称 CMFA，基于 xuhaoyang/ClashForAndroid 开发，由 MetaCubeX 维护。
 
@@ -360,7 +360,7 @@
 - 内核：未公开
 - 官方来源：[https://nssurge.com/](https://nssurge.com/)
 - 下载：[https://apps.apple.com/us/app/surge-5/id1442620678](https://apps.apple.com/us/app/surge-5/id1442620678)
-- 版本：6.1.0（2026-12-16）
+- 版本：6.1.1（2026-12-24）
 
 <a name="client-cfa-legacy"></a>
 
