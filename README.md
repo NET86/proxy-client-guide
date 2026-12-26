@@ -6,7 +6,7 @@
 
 主流代理客户端目录，收录基于 Clash、Mihomo、sing-box 或 Concord 的客户端，以及多内核和闭源项目。列出各项目支持的平台，自动核验官方来源和发布版本，持续跟踪维护状态。
 
-核验：最近成功日期 2026-12-26（北京时间，下同）。
+核验：成功记录 2026-12-26 至 2026-12-27（北京时间，下同）。
 
 停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。
 
@@ -23,15 +23,15 @@
 | [MetaCubeXD](#client-metacubexd) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/MetaCubeX/metacubexd) | [MetaCubeXD GitHub 发布页](https://github.com/MetaCubeX/metacubexd/releases) |
 | [Sparkle](#client-sparkle) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/xishang0128/sparkle) | [Sparkle GitHub 发布页](https://github.com/xishang0128/sparkle/releases) |
 | [ClashX Meta](#client-clashx-meta) | 🟢 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashX.Meta) | [ClashX Meta GitHub 发布页](https://github.com/MetaCubeX/ClashX.Meta/releases) |
-| [Clash Meta for Android](#client-clash-meta-android) | 🟢 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashMetaForAndroid) | [Clash Meta for Android GitHub 发布页](https://github.com/MetaCubeX/ClashMetaForAndroid/releases) |
+| [Clash Meta for Android](#client-clash-meta-android) | ❓ | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/MetaCubeX/ClashMetaForAndroid) | [Clash Meta for Android GitHub 发布页](https://github.com/MetaCubeX/ClashMetaForAndroid/releases) |
 
 ## sing-box 内核客户端
 
 | 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 发布渠道 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
-| [Karing](#client-karing) | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/karing) | [Karing GitHub 发布页](https://github.com/KaringX/karing/releases) |
 | [sing-box](#client-sing-box) | 🟢 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/SagerNet/sing-box) | [sing-box GitHub 发布页](https://github.com/SagerNet/sing-box/releases) |
-| [Hiddify](#client-hiddify) | 🟢 | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/hiddify/hiddify-app) | [Hiddify GitHub 发布页](https://github.com/hiddify/hiddify-app/releases) |
+| [Karing](#client-karing) | ❓ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/KaringX/karing) | [Karing GitHub 发布页](https://github.com/KaringX/karing/releases) |
+| [Hiddify](#client-hiddify) | ❓ | ✅ | ✅ | ❌ | ✅ | ✅ | ✅ | [官方仓库](https://github.com/hiddify/hiddify-app) | [Hiddify GitHub 发布页](https://github.com/hiddify/hiddify-app/releases) |
 
 ## Concord 内核客户端
 
@@ -107,7 +107,7 @@
 ### Clash Meta for Android
 
 - 分类：Mihomo / Clash 内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜核验暂时失败
 - 平台：Android
 - 内核：Mihomo
 - 官方来源：[https://github.com/MetaCubeX/ClashMetaForAndroid](https://github.com/MetaCubeX/ClashMetaForAndroid)
@@ -115,6 +115,7 @@
 - 版本：v2.11.39（2026-12-24）
 - 本版已核验发布包：Android
 - 说明：Clash Meta for Android 简称 CMFA，基于 xuhaoyang/ClashForAndroid 开发，由 MetaCubeX 维护。
+- 核验：内核说明核验失败；最近成功核验 2026-12-26。保留已确认记录。
 
 <a name="client-clash-verge-rev"></a>
 
@@ -186,20 +187,21 @@
 ### Hiddify
 
 - 分类：sing-box 内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜核验暂时失败
 - 平台：macOS / iOS / Windows / Android / Linux
 - 内核：sing-box
 - 官方来源：[https://github.com/hiddify/hiddify-app](https://github.com/hiddify/hiddify-app)
 - 下载：[https://github.com/hiddify/hiddify-app/releases](https://github.com/hiddify/hiddify-app/releases)
 - 版本：v5.9.15（2026-11-19）
 - 本版已核验发布包：macOS / Windows / Android / iOS IPA / Linux
+- 核验：内核说明核验失败；最近成功核验 2026-12-26。保留已确认记录。
 
 <a name="client-karing"></a>
 
 ### Karing
 
 - 分类：sing-box 内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜核验暂时失败
 - 平台：macOS / iOS / tvOS / Windows / Android / Linux
 - 内核：sing-box
 - 官方来源：[https://github.com/KaringX/karing](https://github.com/KaringX/karing)
@@ -207,6 +209,7 @@
 - 版本：v1.2.29.3212（2026-12-24）
 - 本版已核验发布包：macOS / Windows / Android / Linux
 - 说明：支持完整 Clash 和部分 Clash.Meta 配置。
+- 核验：内核说明核验失败；最近成功核验 2026-12-26。保留已确认记录。
 
 <a name="client-sing-box"></a>
 
