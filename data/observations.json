@@ -75,12 +75,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-12-26T18:35:53Z",
+        "last_activity_at": "2026-12-26T21:39:46Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-26T19:59:02Z",
-        "last_success_at": "2026-12-26T19:59:02Z",
+        "observed_at": "2026-12-27T01:17:15Z",
+        "last_success_at": "2026-12-27T01:17:15Z",
         "confirmed_archived": false
       },
       "release": {
@@ -371,13 +371,10 @@
         "repo_id": 500719319,
         "repo_full_name": "MetaCubeX/ClashMetaForAndroid",
         "scope": "sha256:cad145404f9b0e9f2be70465f015945bc82ff0d804fae51c34c78a92394bb9b8",
-        "observation_state": "error",
-        "consecutive_failures": 1,
-        "last_success_at": "2026-12-25T21:11:48Z",
-        "observed_at": "2026-12-25T21:11:48Z",
-        "first_error_at": "2026-12-26T19:59:02Z",
-        "last_error_at": "2026-12-26T19:59:02Z",
-        "error": "HTTP Error 503: Backend.max_conn reached"
+        "observation_state": "fresh",
+        "consecutive_failures": 0,
+        "last_success_at": "2026-12-27T01:17:15Z",
+        "observed_at": "2026-12-27T01:17:15Z"
       }
     },
     "clash-nyanpasu": {
@@ -386,12 +383,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-26T18:23:55Z",
+        "last_activity_at": "2026-12-26T22:16:26Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-26T19:59:02Z",
-        "last_success_at": "2026-12-26T19:59:02Z",
+        "observed_at": "2026-12-27T01:17:15Z",
+        "last_success_at": "2026-12-27T01:17:15Z",
         "confirmed_archived": false
       },
       "release": {
@@ -429,7 +426,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/2df65b30da739bc0ff7466ba0af31360b7593e54/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/af929432a4fc716422997a2dec43481255c8d1e2/backend/tauri/tauri.conf.json",
             "sha256": "76ca73c621e6e0edb1d2819ba5124503d3934cf91529585c7e2e7abe47dc6db3"
           }
         ],
@@ -443,8 +440,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-26T19:59:02Z",
-        "observed_at": "2026-12-26T19:59:02Z"
+        "last_success_at": "2026-12-27T01:17:15Z",
+        "observed_at": "2026-12-27T01:17:15Z"
       }
     },
     "clash-party": {
@@ -826,31 +823,28 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-app/4e1d36f0289512b61255cfdb89a610305e6753fc/Makefile",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-app/018fb088429240a704c4ed4964dda3c4f8bcbb74/Makefile",
             "sha256": "f45112e628ee61b94d2462c26dd0b57863e5069f8ec49023e39510f7f77b1f49"
           },
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/0a0d403af1491d57cfbeb03fce04c2a6f22d4728/go.mod",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/ee3bb22b663f6c665ed961e4c03bd2ed3a6019b2/go.mod",
             "repo_id": 679221314,
-            "sha256": "3f9a8424def59f48eb85f69d074b05b137053573dd2bf9f15345581afaca81cf"
+            "sha256": "ee58974f8c547218c61204b916391770b8a47a7c21ff360f8c1efe7812123209"
           },
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-sing-box/c44e968b2463758aadcbb66957d6e99e0cbfaef0/go.mod",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-sing-box/ab6fea6500d0a37d49c090830e2a487c9cd98986/go.mod",
             "repo_id": 640544278,
-            "sha256": "5df4b23a29ee4475e26ce2179eda968be4c4ee426bdc65a15774fc721255939d",
-            "gitlink_url": "https://api.github.com/repos/hiddify/hiddify-core/contents/hiddify-sing-box?ref=0a0d403af1491d57cfbeb03fce04c2a6f22d4728"
+            "sha256": "aaed3912efdf807912987d4b51fc3a3eed462df17df2c522c58e7adebb3d1003",
+            "gitlink_url": "https://api.github.com/repos/hiddify/hiddify-core/contents/hiddify-sing-box?ref=ee3bb22b663f6c665ed961e4c03bd2ed3a6019b2"
           }
         ],
         "repo_id": 643504282,
         "repo_full_name": "hiddify/hiddify-app",
         "scope": "sha256:140dca2e660b6961e339c03e116d5e93ac7eecd455e3a031f6343e76db9ff644",
-        "observation_state": "error",
-        "consecutive_failures": 1,
-        "last_success_at": "2026-12-26T02:06:47Z",
-        "observed_at": "2026-12-26T02:06:47Z",
-        "first_error_at": "2026-12-26T19:59:02Z",
-        "last_error_at": "2026-12-26T19:59:02Z",
-        "error": "HTTP Error 503: Backend.max_conn reached"
+        "observation_state": "fresh",
+        "consecutive_failures": 0,
+        "last_success_at": "2026-12-27T01:17:15Z",
+        "observed_at": "2026-12-27T01:17:15Z"
       }
     },
     "karing": {
@@ -907,10 +901,10 @@
       "core_evidence": {
         "state": "ok",
         "scope": "sha256:56368b69986b483d3fd2529393349b100b7e009f53bc7c3a2c9860947b931368",
-        "observation_state": "error",
-        "consecutive_failures": 1,
-        "last_success_at": "2026-12-25T21:11:48Z",
-        "observed_at": "2026-12-25T11:24:26Z",
+        "observation_state": "fresh",
+        "consecutive_failures": 0,
+        "last_success_at": "2026-12-27T01:17:15Z",
+        "observed_at": "2026-12-27T01:17:15Z",
         "evidence_snapshots": [
           {
             "url": "https://raw.githubusercontent.com/KaringX/karing/04d402495bb3e276ad6d189729e9c1f580cb8289/README.md",
@@ -918,10 +912,7 @@
           }
         ],
         "repo_id": 714929749,
-        "repo_full_name": "KaringX/karing",
-        "first_error_at": "2026-12-26T19:59:02Z",
-        "last_error_at": "2026-12-26T19:59:02Z",
-        "error": "HTTP Error 503: Backend.max_conn reached"
+        "repo_full_name": "KaringX/karing"
       }
     },
     "v2rayn": {
@@ -1361,12 +1352,10 @@
   },
   "health": {
     "attempted": 27,
-    "succeeded": 24,
-    "coverage": 0.8889,
-    "anomalies": [
-      "audit coverage 24/27 below 95%"
-    ],
+    "succeeded": 27,
+    "coverage": 1.0,
+    "anomalies": [],
     "attempted_last_run": 27,
-    "succeeded_last_run": 24
+    "succeeded_last_run": 27
   }
 }
