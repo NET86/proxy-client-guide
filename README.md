@@ -98,7 +98,7 @@
 - 内核：Clash（基于 Mihomo）
 - 官方来源：[https://github.com/ProjectClash/Clash](https://github.com/ProjectClash/Clash)
 - 下载：[https://apps.apple.com/app/id6794257189](https://apps.apple.com/app/id6794257189)
-- 版本：1.0.21（2026-12-15）
+- 版本：1.0.22（2026-12-27）
 - 官网：[https://clash.md/](https://clash.md/)
 - 说明：原 Hako 已更名为 Clash。旧源码仓库已归档，现由 ProjectClash 维护内核与 Apple 平台客户端源码。
 

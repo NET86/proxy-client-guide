@@ -75,12 +75,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-12-26T21:39:46Z",
+        "last_activity_at": "2026-12-27T02:40:11Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-27T01:17:15Z",
-        "last_success_at": "2026-12-27T01:17:15Z",
+        "observed_at": "2026-12-27T11:00:17Z",
+        "last_success_at": "2026-12-27T11:00:17Z",
         "confirmed_archived": false
       },
       "release": {
@@ -118,7 +118,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/754c2db529390bdd78d85836abc48bf6132ccd28/src-tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/65ec8cdea56d4c609493d3566d8ac7885315f9d8/src-tauri/tauri.conf.json",
             "sha256": "d29edbcbb320860622f4af980a07c24e00fc86dd59215b8e7dd2b21329e228f9"
           }
         ],
@@ -130,8 +130,8 @@
         "scope": "sha256:bb0e812d1dc8a48c4db090202a6f8c04df5e3a8626f0fa04e1d176055532eee5",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-26T19:59:02Z",
-        "observed_at": "2026-12-26T10:52:17Z"
+        "last_success_at": "2026-12-27T11:00:17Z",
+        "observed_at": "2026-12-27T11:00:17Z"
       }
     },
     "clashmi": {
@@ -207,24 +207,24 @@
         "state": "ok",
         "seller": "OmniWide Media Limited",
         "track_id": 6794257189,
-        "last_activity_at": "2026-12-15T06:52:23Z",
+        "last_activity_at": "2026-12-27T03:29:18Z",
         "scope": "sha256:4d4e51a481203322259a4fc4a6554561be8146968d1e9de68fbad623451fef5a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-26T19:59:02Z",
-        "observed_at": "2026-12-15T07:27:17Z"
+        "last_success_at": "2026-12-27T11:00:17Z",
+        "observed_at": "2026-12-27T11:00:17Z"
       },
       "release": {
         "state": "ok",
-        "version": "1.0.21",
-        "published_at": "2026-12-15T06:52:23Z",
+        "version": "1.0.22",
+        "published_at": "2026-12-27T03:29:18Z",
         "seller": "OmniWide Media Limited",
         "track_id": 6794257189,
         "scope": "sha256:1bc03a3b458728c6982287164117d9fc197490d8771fe3557e474209d8fc6d92",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-26T19:59:02Z",
-        "observed_at": "2026-12-15T07:27:17Z"
+        "last_success_at": "2026-12-27T11:00:17Z",
+        "observed_at": "2026-12-27T11:00:17Z"
       },
       "core_evidence": {
         "state": "ok",
@@ -383,12 +383,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-26T22:16:26Z",
+        "last_activity_at": "2026-12-27T10:41:09Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-27T01:17:15Z",
-        "last_success_at": "2026-12-27T01:17:15Z",
+        "observed_at": "2026-12-27T11:00:17Z",
+        "last_success_at": "2026-12-27T11:00:17Z",
         "confirmed_archived": false
       },
       "release": {
@@ -426,7 +426,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/af929432a4fc716422997a2dec43481255c8d1e2/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/6ea4cfc95dc4cba867123389fdb7d81b487f5d8b/backend/tauri/tauri.conf.json",
             "sha256": "76ca73c621e6e0edb1d2819ba5124503d3934cf91529585c7e2e7abe47dc6db3"
           }
         ],
@@ -440,8 +440,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-27T01:17:15Z",
-        "observed_at": "2026-12-27T01:17:15Z"
+        "last_success_at": "2026-12-27T11:00:17Z",
+        "observed_at": "2026-12-27T11:00:17Z"
       }
     },
     "clash-party": {
@@ -769,13 +769,13 @@
         "repo_id": 643504282,
         "owner_id": 126981719,
         "full_name": "hiddify/hiddify-app",
-        "last_activity_at": "2026-12-26T18:43:59Z",
+        "last_activity_at": "2026-12-27T07:59:37Z",
         "rediscovered_repo": false,
         "scope": "sha256:6ae09388286d3444b119befaac87e283f2823d1f1789ff6ed6da4525c56605d4",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-26T19:59:02Z",
-        "observed_at": "2026-12-26T19:59:02Z",
+        "last_success_at": "2026-12-27T11:00:17Z",
+        "observed_at": "2026-12-27T11:00:17Z",
         "confirmed_archived": false
       },
       "release": {
@@ -823,8 +823,8 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-app/018fb088429240a704c4ed4964dda3c4f8bcbb74/Makefile",
-            "sha256": "f45112e628ee61b94d2462c26dd0b57863e5069f8ec49023e39510f7f77b1f49"
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-app/e02cc6332d36aee82e79e539a90079b6f1775965/Makefile",
+            "sha256": "88dbf61c4d9760348e0ef9ae94092f2cfa259f3f93a03d8c9212c55dec7db045"
           },
           {
             "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/ee3bb22b663f6c665ed961e4c03bd2ed3a6019b2/go.mod",
@@ -843,8 +843,8 @@
         "scope": "sha256:140dca2e660b6961e339c03e116d5e93ac7eecd455e3a031f6343e76db9ff644",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-27T01:17:15Z",
-        "observed_at": "2026-12-27T01:17:15Z"
+        "last_success_at": "2026-12-27T11:00:17Z",
+        "observed_at": "2026-12-27T11:00:17Z"
       }
     },
     "karing": {
