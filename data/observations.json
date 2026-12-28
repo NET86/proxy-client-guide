@@ -75,12 +75,12 @@
         "repo_id": 721767116,
         "owner_id": 152534467,
         "full_name": "clash-verge-rev/clash-verge-rev",
-        "last_activity_at": "2026-12-27T15:19:01Z",
+        "last_activity_at": "2026-12-28T01:23:11Z",
         "scope": "sha256:6608a10ac7543fdd27b4d85912f9b6d8b96eb7e6646b2771f2ead053daec8b89",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-27T20:28:48Z",
-        "last_success_at": "2026-12-27T20:28:48Z",
+        "observed_at": "2026-12-28T01:58:40Z",
+        "last_success_at": "2026-12-28T01:58:40Z",
         "confirmed_archived": false
       },
       "release": {
@@ -118,7 +118,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/65ec8cdea56d4c609493d3566d8ac7885315f9d8/src-tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/019b22dc5cee21b918ba03f4a3983a5732477aea/src-tauri/tauri.conf.json",
             "sha256": "d29edbcbb320860622f4af980a07c24e00fc86dd59215b8e7dd2b21329e228f9"
           }
         ],
@@ -130,8 +130,8 @@
         "scope": "sha256:bb0e812d1dc8a48c4db090202a6f8c04df5e3a8626f0fa04e1d176055532eee5",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-27T20:28:48Z",
-        "observed_at": "2026-12-27T11:00:17Z"
+        "last_success_at": "2026-12-28T01:58:40Z",
+        "observed_at": "2026-12-28T01:58:40Z"
       }
     },
     "clashmi": {
@@ -383,12 +383,12 @@
         "repo_id": 716838500,
         "owner_id": 159686715,
         "full_name": "libnyanpasu/clash-nyanpasu",
-        "last_activity_at": "2026-12-27T10:41:09Z",
+        "last_activity_at": "2026-12-27T22:36:57Z",
         "scope": "sha256:7a9a9e89b5bd4d43ccba3146ff42230a0c80bf2f119925cb77fd6cf9860d765a",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-27T11:00:17Z",
-        "last_success_at": "2026-12-27T20:28:48Z",
+        "observed_at": "2026-12-28T01:58:40Z",
+        "last_success_at": "2026-12-28T01:58:40Z",
         "confirmed_archived": false
       },
       "release": {
@@ -426,7 +426,7 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/6ea4cfc95dc4cba867123389fdb7d81b487f5d8b/backend/tauri/tauri.conf.json",
+            "url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/a80340105b461af118239ec25386aec79dfdc0f0/backend/tauri/tauri.conf.json",
             "sha256": "76ca73c621e6e0edb1d2819ba5124503d3934cf91529585c7e2e7abe47dc6db3"
           }
         ],
@@ -440,8 +440,8 @@
         "scope": "sha256:89fde4a66b7155ab2dda71fc949723b6f08687c956e0efb4f90efaa196eb406f",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-27T20:28:48Z",
-        "observed_at": "2026-12-27T11:00:17Z"
+        "last_success_at": "2026-12-28T01:58:40Z",
+        "observed_at": "2026-12-28T01:58:40Z"
       }
     },
     "clash-party": {
@@ -769,13 +769,13 @@
         "repo_id": 643504282,
         "owner_id": 126981719,
         "full_name": "hiddify/hiddify-app",
-        "last_activity_at": "2026-12-27T19:51:31Z",
+        "last_activity_at": "2026-12-28T00:11:04Z",
         "rediscovered_repo": false,
         "scope": "sha256:6ae09388286d3444b119befaac87e283f2823d1f1789ff6ed6da4525c56605d4",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-27T20:28:48Z",
-        "observed_at": "2026-12-27T20:28:48Z",
+        "last_success_at": "2026-12-28T01:58:40Z",
+        "observed_at": "2026-12-28T01:58:40Z",
         "confirmed_archived": false
       },
       "release": {
@@ -823,19 +823,19 @@
         "state": "ok",
         "evidence_snapshots": [
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-app/1a022124f3920b36c0ca5bc4e3e568da107d23c4/Makefile",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-app/96f8f931b0d1bad0fae5c8d956c2eb3e64b2ec1e/Makefile",
             "sha256": "88dbf61c4d9760348e0ef9ae94092f2cfa259f3f93a03d8c9212c55dec7db045"
           },
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/cc1ce6743f32e5f9f9bb796a4f46f01291fd43c5/go.mod",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-core/0d4552f2d96587678d3baed1ddff43f8b8dc116b/go.mod",
             "repo_id": 679221314,
-            "sha256": "4f3ec182d908fc29812fcb6b32593a6133690f6c0004094dc61ad2028ae28b53"
+            "sha256": "d353fc3bec3fcfca707c9b8103264f76e2968296b695c8488b41fe179dcb98f6"
           },
           {
-            "url": "https://raw.githubusercontent.com/hiddify/hiddify-sing-box/f061806368daa3b68b05c63c6525e3a0c87858ae/go.mod",
+            "url": "https://raw.githubusercontent.com/hiddify/hiddify-sing-box/536eb5915e00055b23469742f2481a57aa168a6c/go.mod",
             "repo_id": 640544278,
             "sha256": "aaed3912efdf807912987d4b51fc3a3eed462df17df2c522c58e7adebb3d1003",
-            "gitlink_url": "https://api.github.com/repos/hiddify/hiddify-core/contents/hiddify-sing-box?ref=cc1ce6743f32e5f9f9bb796a4f46f01291fd43c5"
+            "gitlink_url": "https://api.github.com/repos/hiddify/hiddify-core/contents/hiddify-sing-box?ref=0d4552f2d96587678d3baed1ddff43f8b8dc116b"
           }
         ],
         "repo_id": 643504282,
@@ -843,8 +843,8 @@
         "scope": "sha256:140dca2e660b6961e339c03e116d5e93ac7eecd455e3a031f6343e76db9ff644",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-27T20:28:48Z",
-        "observed_at": "2026-12-27T20:28:48Z"
+        "last_success_at": "2026-12-28T01:58:40Z",
+        "observed_at": "2026-12-28T01:58:40Z"
       }
     },
     "karing": {
@@ -921,12 +921,12 @@
         "repo_id": 199570071,
         "owner_id": 31833384,
         "full_name": "2dust/v2rayN",
-        "last_activity_at": "2026-12-26T11:18:18Z",
+        "last_activity_at": "2026-12-28T00:51:42Z",
         "scope": "sha256:16df62b9c2eec50e4de675c72aea322e5cbac09da39c1470ae760e2a6b0f8be1",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "observed_at": "2026-12-26T19:59:02Z",
-        "last_success_at": "2026-12-27T20:28:48Z",
+        "observed_at": "2026-12-28T01:58:40Z",
+        "last_success_at": "2026-12-28T01:58:40Z",
         "confirmed_archived": false
       },
       "release": {
@@ -1282,13 +1282,13 @@
         "repo_id": 509091576,
         "owner_id": 83217677,
         "full_name": "SagerNet/sing-box",
-        "last_activity_at": "2026-12-24T11:45:54Z",
+        "last_activity_at": "2026-12-27T23:26:50Z",
         "rediscovered_repo": false,
         "scope": "sha256:d43580a20948f70665c6a6dc980ed9fee8e5a57efedc0aeb9c3150331bd399d3",
         "observation_state": "fresh",
         "consecutive_failures": 0,
-        "last_success_at": "2026-12-27T20:28:48Z",
-        "observed_at": "2026-12-24T21:10:44Z",
+        "last_success_at": "2026-12-28T01:58:40Z",
+        "observed_at": "2026-12-28T01:58:40Z",
         "confirmed_archived": false
       },
       "release": {
