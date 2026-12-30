@@ -244,7 +244,7 @@
 - 内核：多内核（Mihomo / Meow）
 - 官方来源：[https://github.com/Asterisk4Magisk/AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)
 - 下载：[https://github.com/Asterisk4Magisk/AsteriskMETA/releases](https://github.com/Asterisk4Magisk/AsteriskMETA/releases)
-- 版本：v1.3.6（2026-12-25）
+- 版本：v1.3.7（2026-12-30）
 - 本版已核验发布包：默认版 APK / Meow 版 APK
 - 说明：每个 APK 仅内置一个内核；带 -meow 后缀的版本使用 Meow，覆盖安装可切换内核。
 
