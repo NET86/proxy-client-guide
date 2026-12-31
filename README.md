@@ -178,7 +178,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/xishang0128/sparkle](https://github.com/xishang0128/sparkle)
 - 下载：[https://github.com/xishang0128/sparkle/releases](https://github.com/xishang0128/sparkle/releases)
-- 版本：1.26.11（2026-12-01）
+- 版本：1.26.12（2026-12-31）
 - 本版已核验发布包：macOS / Windows / Linux
 
 <a name="client-hiddify"></a>
@@ -218,7 +218,7 @@
 - 内核：sing-box
 - 官方来源：[https://github.com/SagerNet/sing-box](https://github.com/SagerNet/sing-box)
 - 下载：[https://github.com/SagerNet/sing-box/releases](https://github.com/SagerNet/sing-box/releases)
-- 版本：v1.14.12（2026-12-28）
+- 版本：v1.14.13（2026-12-31）
 - 本版已核验发布包：macOS / Windows / Android / iOS DEB / Linux
 
 <a name="client-flclash"></a>
@@ -244,7 +244,7 @@
 - 内核：多内核（Mihomo / Meow）
 - 官方来源：[https://github.com/Asterisk4Magisk/AsteriskMETA](https://github.com/Asterisk4Magisk/AsteriskMETA)
 - 下载：[https://github.com/Asterisk4Magisk/AsteriskMETA/releases](https://github.com/Asterisk4Magisk/AsteriskMETA/releases)
-- 版本：v1.3.7（2026-12-30）
+- 版本：v1.3.9（2026-12-31）
 - 本版已核验发布包：默认版 APK / Meow 版 APK
 - 说明：每个 APK 仅内置一个内核；带 -meow 后缀的版本使用 Meow，覆盖安装可切换内核。
 
