@@ -43,10 +43,10 @@
 
 | 客户端 | 状态 | macOS | iOS | tvOS | Windows | Android | Linux | 官方来源 | 发布渠道 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- |
-| [Clash Nyanpasu](#client-clash-nyanpasu) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/libnyanpasu/clash-nyanpasu) | [Clash Nyanpasu GitHub 发布页](https://github.com/libnyanpasu/clash-nyanpasu/releases) |
 | [Clash-Party](#client-clash-party) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/mihomo-party-org/clash-party) | [Clash-Party GitHub 发布页](https://github.com/mihomo-party-org/clash-party/releases) |
 | [v2rayN](#client-v2rayn) | 🟢 | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/2dust/v2rayN) | [v2rayN GitHub 发布页](https://github.com/2dust/v2rayN/releases) |
 | [AsteriskMETA](#client-asteriskmeta) | 🟢 | ❌ | ❌ | ❌ | ❌ | ✅ | ❌ | [官方仓库](https://github.com/Asterisk4Magisk/AsteriskMETA) | [AsteriskMETA GitHub 发布页](https://github.com/Asterisk4Magisk/AsteriskMETA/releases) |
+| [Clash Nyanpasu](#client-clash-nyanpasu) | ❓ | ✅ | ❌ | ❌ | ✅ | ❌ | ✅ | [官方仓库](https://github.com/libnyanpasu/clash-nyanpasu) | [Clash Nyanpasu GitHub 发布页](https://github.com/libnyanpasu/clash-nyanpasu/releases) |
 
 ## 闭源客户端
 
@@ -253,14 +253,15 @@
 ### Clash Nyanpasu
 
 - 分类：多内核客户端
-- 状态：🟢 近半年有更新
+- 状态：❓ 待确认｜来源或版本异常
 - 平台：macOS / Windows / Linux
-- 内核：多内核（Mihomo / Clash Rust / Meow）
+- 内核：多内核（Mihomo / Clash Rust / Meow）（上次成功核验）
 - 官方来源：[https://github.com/libnyanpasu/clash-nyanpasu](https://github.com/libnyanpasu/clash-nyanpasu)
 - 下载：[https://github.com/libnyanpasu/clash-nyanpasu/releases](https://github.com/libnyanpasu/clash-nyanpasu/releases)
 - 版本：v2.0.1（2026-10-31）
 - 本版已核验发布包：macOS / Windows / Linux
 - 说明：内核列表以官方主分支为准；已发布的 v2.0.1 仍包含 Clash Premium。
+- 核验：内核说明发生变化；保留原记录。
 
 <a name="client-clash-party"></a>
 
