@@ -6,7 +6,7 @@
 
 主流代理客户端目录，收录基于 Clash、Mihomo、sing-box 或 Concord 的客户端，以及多内核和闭源项目。列出各项目支持的平台，自动核验官方来源和发布版本，持续跟踪维护状态。
 
-核验：最近成功日期 2027-01-01（北京时间，下同）。
+核验：成功记录 2027-01-01 至 2027-01-02（北京时间，下同）。
 
 停更或归档客户端的旧版本和来源记录见[历史项目](#历史项目)。
 
@@ -85,7 +85,7 @@
 - 内核：Mihomo
 - 官方来源：[https://github.com/appshubcc/Bettbox](https://github.com/appshubcc/Bettbox)
 - 下载：[https://github.com/appshubcc/Bettbox/releases](https://github.com/appshubcc/Bettbox/releases)
-- 版本：v1.20.6（2026-12-24）
+- 版本：v1.20.7（2027-01-01）
 - 本版已核验发布包：macOS / Windows / Android / Linux
 
 <a name="client-hako"></a>
