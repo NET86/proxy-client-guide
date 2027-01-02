@@ -191,7 +191,7 @@
 - 内核：sing-box
 - 官方来源：[https://github.com/hiddify/hiddify-app](https://github.com/hiddify/hiddify-app)
 - 下载：[https://github.com/hiddify/hiddify-app/releases](https://github.com/hiddify/hiddify-app/releases)
-- 版本：v6.4.0（2027-01-01）
+- 版本：v6.5.0（2027-01-02）
 - 本版已核验发布包：macOS / Windows / Android / iOS IPA / Linux
 
 <a name="client-karing"></a>
